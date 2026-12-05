@@ -1,0 +1,120 @@
+@font-face {
+  font-family: Quicksand;
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/quicksand/files/quicksand-latin-wght-normal.woff2") format("woff2");
+}
+:root {
+  --glass-hero-bg: linear-gradient(135deg,rgba(88,144,230,.54),rgba(124,172,246,.38));
+  --glass-pill-bg: rgba(58,86,134,.46);
+  --glass-pill-hover: rgba(86,128,198,.62);
+  --glass-panel-bg: rgba(44,68,110,.58);
+  --glass-blur: blur(18px) saturate(130%);
+  --glass-border: 1.5px solid rgba(255,255,255,.48);
+  --glass-shadow: 0 10px 28px rgba(18,38,78,.22);
+  --text-primary: #fff;
+  --text-secondary: rgba(235,245,255,.84);
+  --accent-sun: #ffd166;
+  --accent-mint: #6ee7b7;
+  --accent-coral: #fda4af;
+  --radius-hero: 24px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+  --soft-shadow: 0 1px 4px rgba(16,36,74,.38);
+  --inset-rim: inset 0 1px 0 rgba(255,255,255,.30);
+  font-family: Quicksand,Nunito,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei UI",sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-synthesis: none;
+  background: #fffdf8;
+}
+* {box-sizing:border-box}
+html,body,#root,.cabin {width:100%;height:100%;margin:0;overflow:hidden}
+button,input,select,textarea {font:inherit;color:inherit;letter-spacing:0}
+button {cursor:pointer;background:none;border:0}
+button:disabled {cursor:default;opacity:.48}
+:where(button,textarea,input,select,a):focus-visible {outline:3px solid #ffedb0;outline-offset:3px}
+h1,h2,h3,p {margin:0}
+svg {flex-shrink:0}
+.cabin {
+  --edge:clamp(16px,2.5vw,38px);
+  --bottom:clamp(16px,3vh,30px);
+  position:relative; isolation:isolate; background-color:#d0deda;
+  background-image:linear-gradient(150deg,#ffffff16,transparent 55%,#1f3c4c14);
+  transition:background-color .9s ease;
+}
+.cabin[data-phase=dusk] {background-color:#b7a0a5}
+.cabin[data-phase=night] {background-color:#1e344f;background-image:linear-gradient(152deg,#1d305313,#2d4d6528 65%,#0b1d3426)}
+.cabin.at-title {background:#fffdf8}
+.world {position:absolute;inset:0;overflow:hidden;touch-action:none}
+.world canvas {display:block;width:100%;height:100%;outline:0}
+.glass,.water-tool,.action-dock button,.room-drawer,.toast {
+  border:var(--glass-border);box-shadow:var(--inset-rim),var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  color:var(--text-primary);text-shadow:var(--soft-shadow);
+}
+.glass,.water-tool,.action-dock button {background:var(--glass-pill-bg);border-radius:var(--radius-pill)}
+.room-interface {position:absolute;inset:0;pointer-events:none;z-index:2;transition:opacity .26s ease,transform .26s ease}
+.room-interface.in-story {opacity:0;transform:scale(1.03)}
+.room-interface :where(button,select,input,textarea) {pointer-events:auto}
+.entry-mist {position:absolute;inset:0;pointer-events:none;z-index:18;background:#fffdf8;backdrop-filter:blur(4px);opacity:0;animation:morning-mist .7s both}
+.room-interface .clock-area,.room-interface .top-tools,.room-interface .profile,.room-interface .room-actions {animation:hud-arrival .35s both}
+.arriving .room-interface :is(.clock-area,.top-tools,.profile,.room-actions) {animation-delay:.38s}
+@keyframes morning-mist {0%,25%{opacity:0}44%,54%{opacity:.97}100%{opacity:0}}
+@keyframes hud-arrival {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.room-error,.toast {position:absolute;z-index:30;left:50%;display:flex;align-items:center;gap:12px;transform:translateX(-50%);border-radius:24px;font-size:14px}
+.room-error {top:48%;padding:15px 20px}
+.toast {bottom:clamp(86px,12vh,140px);width:max-content;max-width:min(430px,90vw);padding:10px 17px;background:var(--glass-panel-bg);pointer-events:none}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.spin {animation:spin .9s linear infinite}
+@keyframes spin {to{transform:rotate(360deg)}}
+@media(max-width:700px) {
+  .cabin {--edge:max(12px,env(safe-area-inset-left));--bottom:max(13px,env(safe-area-inset-bottom))}
+  .toast {bottom:142px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+  .entry-mist {display:none}
+}
+
+/* V3.3 海盐绘本与搪瓷糖果 */
+:root {
+  --paper-bg:linear-gradient(180deg,#FFFDF7 0%,#F6FAFF 100%);
+  --paper-border:2.5px solid #B6D4F0;
+  --paper-lip:0 4px 0 #8BB3DA,0 14px 32px rgba(20,42,78,.18);
+  --ink-primary:#21395C;--ink-secondary:#5B7599;
+  --ribbon-bg:linear-gradient(135deg,#233D72 0%,#365A9E 100%);--ribbon-gold:#F3C96B;
+  --candy-blue-bg:linear-gradient(180deg,#65BAF7 0%,#3E94DF 100%);--candy-blue-lip:#2666A6;
+  --candy-pink-bg:linear-gradient(180deg,#FF9EBB 0%,#F0749B 100%);
+  --candy-gold-bg:linear-gradient(180deg,#FFD670 0%,#F2A93B 100%);
+  --text-primary:var(--ink-primary);--text-secondary:var(--ink-secondary);--soft-shadow:none;
+  --glass-panel-bg:var(--paper-bg);--glass-pill-bg:linear-gradient(180deg,#fffdf7,#eaf4ff);
+  --glass-pill-hover:linear-gradient(180deg,#fffef9,#dcedfc);--glass-hero-bg:var(--candy-blue-bg);
+  --glass-border:var(--paper-border);--glass-shadow:var(--paper-lip);--glass-blur:none;
+  --inset-rim:inset 0 1px 0 #fff;--accent-sun:#B58124;--accent-mint:#39816F;
+}
+.cabin[data-phase="night"] {--paper-bg:linear-gradient(180deg,#F6F3EA 0%,#EAEFF8 100%);--paper-lip:0 4px 0 #5B7BA6,0 14px 32px rgba(14,28,52,.24)}
+.ui-sprite {display:inline-block;width:24px;height:24px;object-fit:contain;flex:none;vertical-align:middle;user-select:none;pointer-events:none}
+.ui-sprite-bow {width:38px;height:26px}.ui-sprite-whale {width:28px;height:28px}
+.cabin :is(.glass,.room-drawer,.toast) {color:var(--ink-primary);text-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cabin :is(.water-tool,.action-dock :where(button),.primary,.soft-btn,.danger,.item-action,.send,.job-accept,.memory-open,.memory-trash,.memory-files :where(button),.save-load-modal :where(nav button),.title-choice,.title-back,.build-origin :where(button),.build-layer :where(button),.build-exit,.build-follow-tools :where(button),.story-commands :where(button),.story-choices :where(button),.story-log-close) {
+  --button-lip:#8BB3DA;position:relative;border:2px solid #fff;background:linear-gradient(180deg,#fffefa,#eaf3ff);color:var(--ink-primary);
+  box-shadow:0 4px 0 var(--button-lip),inset 0 1px 0 #fff,0 7px 13px #21395c17;text-shadow:none;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.cabin :is(.water-tool,.action-dock :where(button),.primary,.soft-btn,.danger,.item-action,.send,.job-accept,.memory-open,.memory-trash,.memory-files :where(button),.save-load-modal :where(nav button),.title-choice,.title-back,.build-origin :where(button),.build-layer :where(button),.build-exit,.build-follow-tools :where(button),.story-commands :where(button),.story-choices :where(button),.story-log-close)::before {
+  content:'';position:absolute;left:9px;top:5px;width:13px;height:3px;border-radius:999px;background:#ffffffd9;transform:rotate(-18deg);pointer-events:none;
+}
+.cabin :is(.water-tool,.action-dock :where(button),.primary,.soft-btn,.danger,.item-action,.send,.job-accept,.memory-open,.memory-files :where(button),.save-load-modal :where(nav button),.title-choice,.title-back,.build-origin :where(button),.build-layer :where(button),.build-exit,.build-follow-tools :where(button),.story-commands :where(button),.story-choices :where(button),.story-log-close):hover:not(:disabled) {transform:translateY(-2px);filter:brightness(1.035)}
+.cabin :is(.water-tool,.action-dock :where(button),.primary,.soft-btn,.danger,.item-action,.send,.job-accept,.memory-open,.memory-files :where(button),.save-load-modal :where(nav button),.title-choice,.title-back,.build-origin :where(button),.build-layer :where(button),.build-exit,.build-follow-tools :where(button),.story-commands :where(button),.story-choices :where(button),.story-log-close):active:not(:disabled) {transform:translateY(3px);box-shadow:0 1px 0 var(--button-lip),inset 0 1px 0 #fff}
+.cabin :is(.primary,.send,.job-accept,.item-action,.memory-open) {--button-lip:var(--candy-blue-lip);background:var(--candy-blue-bg);color:#fff}
+.cabin .danger {--button-lip:#B9567B;background:var(--candy-pink-bg);color:#fff}
+.cabin button:disabled {filter:saturate(.55);cursor:default}
+.toast {background:var(--paper-bg);border:var(--paper-border);box-shadow:var(--paper-lip);color:var(--ink-primary);animation:toast-sticker .32s cubic-bezier(.22,1.12,.35,1) both}
+.toast::before {content:'';width:26px;height:26px;flex:none;background:center/contain no-repeat url('/assets/ui/sprites/cursor_mini_whale.webp')}
+@keyframes toast-sticker {from{opacity:0;translate:0 9px;scale:.95}to{opacity:1;translate:0 0;scale:1}}
+
+:is(.room-drawer,.title-subpanel,.save-load-modal,.build-ribbon,.story-log)::after {content:'';position:absolute;inset:6px;border:1.5px dashed #CFE2F6;border-radius:20px;pointer-events:none}
+
+.cabin :is(.primary,.send,.job-accept,.item-action,.memory-open):hover:not(:disabled){background:var(--candy-blue-bg);filter:brightness(1.05)}

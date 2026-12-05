@@ -1,0 +1,55 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "columns": 2,
+    "hud": {
+      "clockGap": 889,
+      "tools": 5,
+      "dockButtons": 6,
+      "roomPosition": "absolute",
+      "font": "Quicksand, Nunito, \"HarmonyOS Sans SC\", \"PingFang SC\", \"Microsoft YaHei UI\", sans-serif",
+      "extraWidth": 0
+    },
+    "shop": {
+      "file": "playtest-shop.jpg",
+      "bytes": 114785,
+      "quality": 80
+    },
+    "errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "columns": 2,
+    "hud": {
+      "clockGap": 18,
+      "tools": 5,
+      "dockButtons": 6,
+      "roomPosition": "absolute",
+      "font": "Quicksand, Nunito, \"HarmonyOS Sans SC\", \"PingFang SC\", \"Microsoft YaHei UI\", sans-serif",
+      "extraWidth": 0
+    },
+    "errors": []
+  },
+  {
+    "viewport": [
+      320,
+      698
+    ],
+    "columns": 2,
+    "hud": {
+      "clockGap": 34,
+      "tools": 5,
+      "dockButtons": 6,
+      "roomPosition": "absolute",
+      "font": "Quicksand, Nunito, \"HarmonyOS Sans SC\", \"PingFang SC\", \"Microsoft YaHei UI\", sans-serif",
+      "extraWidth": 0
+    },
+    "errors": []
+  }
+]

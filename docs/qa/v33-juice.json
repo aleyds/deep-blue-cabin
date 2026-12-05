@@ -1,0 +1,101 @@
+[
+  {
+    "scenario": "normal",
+    "keyboardOrigin": {
+      "x": 900,
+      "y": 527.5,
+      "price": 36
+    },
+    "lastCoinBounceRetainedAt120ms": true,
+    "sounds": [
+      "stamp",
+      "levelup",
+      "coin",
+      "coin"
+    ],
+    "paperEntranceAudit": [
+      {
+        "at": 450,
+        "opacity": 1,
+        "sameEntrance": true
+      },
+      {
+        "at": 550,
+        "opacity": 1,
+        "sameEntrance": true
+      },
+      {
+        "at": 650,
+        "opacity": 1,
+        "sameEntrance": true
+      }
+    ],
+    "nativeDialogVisiblePixels": 517,
+    "nativeDialogClickPassed": true,
+    "unmountedResources": {
+      "timers": 0,
+      "rafs": 0
+    },
+    "consoleErrors": []
+  },
+  {
+    "scenario": "reduced",
+    "reducedFadeDuration": "0.16s",
+    "keyboardOrigin": {
+      "x": 900,
+      "y": 527.5,
+      "price": 36
+    },
+    "sounds": [
+      "stamp",
+      "coin",
+      "levelup"
+    ],
+    "nativeDialogVisiblePixels": 45,
+    "nativeDialogClickPassed": true,
+    "unmountedResources": {
+      "timers": 0,
+      "rafs": 0
+    },
+    "consoleErrors": []
+  },
+  {
+    "scenario": "no-popover",
+    "keyboardOrigin": {
+      "x": 900,
+      "y": 527.5,
+      "price": 36
+    },
+    "lastCoinBounceRetainedAt120ms": true,
+    "sounds": [
+      "stamp",
+      "levelup",
+      "coin",
+      "coin"
+    ],
+    "paperEntranceAudit": [
+      {
+        "at": 450,
+        "opacity": 1,
+        "sameEntrance": true
+      },
+      {
+        "at": 550,
+        "opacity": 1,
+        "sameEntrance": true
+      },
+      {
+        "at": 650,
+        "opacity": 1,
+        "sameEntrance": true
+      }
+    ],
+    "nativeDialogVisiblePixels": 441,
+    "nativeDialogClickPassed": true,
+    "unmountedResources": {
+      "timers": 0,
+      "rafs": 0
+    },
+    "consoleErrors": []
+  }
+]

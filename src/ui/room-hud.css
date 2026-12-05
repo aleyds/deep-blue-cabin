@@ -1,0 +1,120 @@
+.clock-area,.top-tools,.profile,.room-actions,.focus-chip {position:absolute;z-index:2}
+.clock-area {top:var(--bottom);left:var(--edge);pointer-events:auto}
+.clock {display:flex;align-items:center;gap:12px;min-height:61px;padding:7px 13px 7px 8px}
+.sky-toggle {width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #fff6;background:#e3f0ff19;transition:background .2s}
+.sky-toggle svg {width:26px;height:26px;stroke-width:1.8;filter:drop-shadow(0 0 5px #ffe4a980)}
+.sky-day {color:#ffe09a}.sky-dusk {color:#ffc499}.sky-night {color:#d4e8ff}
+.sky-toggle:hover,.water-tool:hover,.water-tool[aria-pressed=true],.action-dock button:hover {background:var(--glass-pill-hover)}
+.time-readout {display:flex;flex-direction:column;align-items:flex-start}
+.time-readout span {font-size:11px;font-weight:600}
+.time-readout time {font-size:24px;font-weight:700;line-height:1;white-space:nowrap}
+.clock-speed {display:flex;align-items:center;gap:2px;padding-left:8px;border-left:1px solid #ffffff4a}
+.clock-speed button {width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#ecf6ffdb}
+.clock-speed button[aria-pressed=true] {background:#b1d8f34d;color:white;box-shadow:inset 0 0 0 1px #fff8}
+.top-tools {top:var(--bottom);right:var(--edge);display:flex;gap:8px}
+.water-tool {height:42px;width:42px;display:grid;place-items:center;transition:transform .18s ease,background .2s}
+.water-tool svg {height:19px;width:19px}
+.water-tool:hover {transform:translateY(-2px)}
+.water-tool[aria-pressed=true] {color:#baffde}
+.sky-menu {position:absolute;top:calc(100% + 9px);left:0;display:grid;min-width:140px;padding:7px;border-radius:24px;background:var(--glass-panel-bg)}
+.sky-menu button {display:flex;align-items:center;gap:9px;padding:8px 11px;min-height:34px;border-radius:var(--radius-pill);font-size:13px;text-align:left}
+.sky-menu button[aria-pressed=true],.sky-menu button:hover {background:#d6ebff2d}
+.sky-menu button svg:last-child:not(:first-child) {margin-left:auto;color:var(--accent-mint)}
+.profile {left:var(--edge);bottom:var(--bottom);height:76px;display:flex;align-items:center;pointer-events:auto}
+.profile-portrait {position:absolute;left:0;top:2px;width:72px;height:72px;border-radius:50%;object-fit:cover;background:#b9d3e8;border:3px solid #fff8eb;box-shadow:0 0 0 2px #90c8f4,inset 0 1px 1px #fff,0 1px 13px #85ccedab}
+.profile-tail {padding:9px 17px 9px 44px;margin-left:42px;min-height:57px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.profile-identity,.resources,.resources span {display:flex;align-items:center;gap:7px}
+.profile-identity h2 {font-size:16px;font-weight:750;white-space:nowrap}
+.mood {display:inline-flex;align-items:center;white-space:nowrap;background:#254f535c;color:#c5ffda;border:1px solid #a4edce59;border-radius:var(--radius-pill);font-size:10px;padding:2px 7px}
+.resources {gap:14px;font-size:12px;font-weight:700}
+.resources span {gap:5px}
+.resources svg {width:13px;height:13px;color:var(--accent-sun)}
+.resources span+span svg {color:#bce3ff}
+.hud-bond {display:inline-flex;align-items:center;gap:3px;white-space:nowrap;min-height:22px;padding:1px 7px;background:#735f8a85;border:1px solid #f6e4f584;border-radius:999px;font-size:11px;font-weight:700;color:#fff2f8}
+.resources .hud-bond svg{color:#ffc6de;width:12px;height:12px;fill:#d2a2c244}
+.wake {flex:none;white-space:nowrap;min-height:26px;padding:2px 10px;border-radius:var(--radius-pill);border:1px solid #d4fff3a3;background:#37707096;color:#e5fff0;font-size:12px;font-weight:700}
+.wake:hover,.wake:focus-visible {background:#417f7c}
+.room-actions {right:var(--edge);bottom:var(--bottom);display:grid;justify-items:end;gap:11px}
+.needs {width:296px;border-radius:22px;padding:11px 15px;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;pointer-events:auto}
+.need {position:relative;display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:3px 5px;font-size:12px}
+.need svg {color:var(--jelly-b)}
+.need output {grid-row:1;grid-column:3;opacity:0;font-size:10px;color:var(--text-secondary);transition:opacity .15s}
+.need:hover output,.need:focus-within output {opacity:1}
+.need progress {grid-column:1/-1;display:block;width:100%;height:8px;border:0;border-radius:var(--radius-pill);overflow:hidden;appearance:none;background:#19375052}
+.need progress::-webkit-progress-bar {border-radius:var(--radius-pill);background:#19375052;box-shadow:inset 0 1px 3px #142c4352}
+.need progress::-webkit-progress-value {border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--jelly-a),var(--jelly-b));box-shadow:inset 0 1.5px 1px #ffffff91}
+.need progress::-moz-progress-bar {border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--jelly-a),var(--jelly-b))}
+.action-dock {display:flex;gap:7px;align-items:center}
+.action-dock button {position:relative;display:grid;justify-items:center;align-content:center;gap:2px;width:54px;height:54px;border-radius:20px;font-size:11px;font-weight:650;transition:transform .2s ease,background .2s,box-shadow .2s}
+.action-dock button svg {width:21px;height:21px;stroke-width:1.65}
+.action-dock button:nth-child(1) svg {color:#ffe0ae}
+.action-dock button:nth-child(2) svg {color:#c6eafa}
+.action-dock button:nth-child(3) svg {color:#c5ebc7}
+.action-dock button:nth-child(4) svg {color:#ffdaaa}
+.action-dock button:nth-child(5) svg {color:#e7d6ff}
+.action-dock button:nth-child(6) svg {color:#ffd5df}
+.action-dock button:hover,.action-dock button:focus-visible {transform:translateY(-4px);box-shadow:inset 0 1px 2px #fff9,0 6px 18px #80acdc6b}
+.action-dock button i {width:6px;height:6px;border-radius:50%;background:var(--accent-mint);position:absolute;right:9px;top:7px}
+.focus-chip {top:calc(var(--bottom) + 54px);right:var(--edge);padding:6px 13px;display:flex;align-items:center;gap:7px;font-size:13px}
+@media(max-width:700px) {
+  .clock-area,.top-tools {top:max(13px,env(safe-area-inset-top))}
+  .clock {padding:5px;gap:6px;min-height:45px}
+  .sky-toggle {width:32px;height:32px}.sky-toggle svg {width:20px;height:20px}
+  .time-readout span {font-size:10px}.time-readout time {font-size:18px}
+  .clock-speed {padding-left:3px;gap:0}.clock-speed button {width:20px;height:23px}
+  .top-tools {gap:5px}.top-tools .water-tool {width:33px;height:33px}.top-tools .water-tool svg {width:16px;height:16px}
+  .profile {height:55px;bottom:calc(var(--bottom) + 65px)}
+  .profile-portrait {width:48px;height:48px;top:4px;border-width:2px}
+  .profile-tail {min-height:42px;margin-left:25px;padding:6px 10px 6px 29px;gap:1px}
+  .profile-identity {gap:4px}.profile-identity h2 {font-size:13px}.mood {font-size:9px;padding:1px 4px}
+  .resources {gap:9px;font-size:10px}.resources svg {width:11px;height:11px}
+  .room-actions {left:var(--edge);right:var(--edge);gap:12px}
+  .needs {position:absolute;right:0;bottom:60px;width:min(43vw,200px);padding:8px 11px;gap:5px 10px;border-radius:22px}
+  .need {grid-template-columns:12px 1fr;gap:1px 3px;font-size:10px}.need svg {width:12px;height:12px}
+  .need progress {height:6px}.need output {display:none}
+  .action-dock {width:100%;justify-content:space-evenly;gap:5px}.action-dock button {height:46px;width:46px;min-width:0;border-radius:18px;font-size:10px}
+  .resources{gap:6px}.hud-bond{min-height:19px;padding:0 4px;font-size:10px}
+  .action-dock button svg {height:18px;width:18px}
+  .wake {min-height:23px;padding:2px 6px;font-size:11px}.focus-chip {top:55px}
+}
+@media(max-width:405px) {
+  .profile:has(.wake) {bottom:calc(var(--bottom) + 114px)}
+}
+@media(max-width:365px) {
+  .profile {bottom:calc(var(--bottom) + 112px)}
+  .top-tools {width:111px;flex-wrap:wrap;justify-content:flex-end;gap:5px}.top-tools .water-tool {width:33px;height:33px}
+  .clock {gap:3px}.clock-speed button {width:18px}.profile-tail{padding-right:7px}.needs{width:42vw}
+}
+@media(max-height:550px) and (min-width:701px) {
+  .clock,.needs {padding-top:6px;padding-bottom:6px}
+  .profile {height:54px}.profile-portrait {height:52px;width:52px}
+  .profile-tail {min-height:44px;margin-left:24px;padding-left:38px}
+}
+
+/* V3.3 搪瓷小屋工具与马卡龙船坞 */
+.cabin .clock,.cabin .profile-tail,.cabin .needs {background:var(--paper-bg);border:var(--paper-border);box-shadow:var(--paper-lip);color:var(--ink-primary)}
+.sky-toggle {background:var(--candy-gold-bg);border:2px solid #fff;box-shadow:0 3px 0 #C79543;color:#80551D}
+.sky-toggle svg {filter:none}.sky-night {background:linear-gradient(180deg,#D9D8FB,#B9BFEB);color:#495A89}.sky-dusk {color:#996539}
+.clock-speed {border-left:1.5px solid #CFE0EF}.clock-speed button {color:var(--ink-secondary)}
+.clock-speed button[aria-pressed=true] {color:#fff;background:var(--candy-blue-bg);box-shadow:0 2px 0 #2666A6}
+.sky-menu {background:var(--paper-bg);color:var(--ink-primary)}.sky-menu button[aria-pressed=true],.sky-menu button:hover {background:#DDEEF9}
+.cabin .water-tool[aria-pressed=true] {background:var(--candy-blue-bg);--button-lip:#2666A6;color:#fff}
+.mood {background:#DEF4E9;border:1px solid #B0D4C5;color:#347A65}
+.resources .ui-sprite-coin,.resources .ui-sprite-heart {width:20px;height:20px}.resources [data-hud="coins"] {color:#A66D1D}
+.cabin .hud-bond {background:var(--candy-pink-bg);border:2px solid #fff;box-shadow:0 3px 0 #BA567D;color:#713951;padding:0 8px;min-height:26px}
+.wake {background:linear-gradient(180deg,#E6FAF0,#C0E8D8);border:2px solid #fff;box-shadow:0 3px 0 #75B59F;color:#2C6654}
+.wake:hover,.wake:focus-visible {background:#D8F2E6}
+.cabin .morning-wake {color:#855B22!important;background:var(--candy-gold-bg)!important;box-shadow:0 3px 0 #C99642}
+.need svg {color:#577DA2}.need progress {height:10px;background:#DEEBF7}
+.need progress::-webkit-progress-bar {background:#DCE9F5;box-shadow:inset 0 2px 2px #91ACC947}
+.need progress::-webkit-progress-value {box-shadow:inset 0 2px 0 #ffffffc9}
+.cabin .action-dock button {--dock-pad:#F9DBB7;background:linear-gradient(180deg,#fffefa,#ECF4FB);color:#365978}
+.action-dock button:nth-child(2) {--dock-pad:#CDEDFB}.action-dock button:nth-child(3) {--dock-pad:#D3F0DA}
+.action-dock button:nth-child(4) {--dock-pad:#FFE5AE}.action-dock button:nth-child(5) {--dock-pad:#E6DCF9}.action-dock button:nth-child(6) {--dock-pad:#FFDCE6}
+.cabin .action-dock button svg {color:#4B7097;background:var(--dock-pad);padding:4px;width:29px;height:29px;box-sizing:border-box;border-radius:11px}
+.cabin .action-dock button[aria-pressed=true] {background:var(--candy-blue-bg);--button-lip:#2666A6;color:#fff}
+.cabin .action-dock button[aria-pressed=true] svg {background:#ffffffbf;color:#316591}
+@media(max-width:700px){.resources .ui-sprite-coin,.resources .ui-sprite-heart{width:18px;height:18px}.cabin .hud-bond{padding:0 4px;min-height:22px}.cabin .action-dock button svg{width:25px;height:25px;padding:4px}.need progress{height:9px}}
+
+.cabin:has(.room-drawer) .needs {opacity:0;pointer-events:none;transition:opacity .15s ease}
+@media(max-width:700px){.cabin .top-tools{max-width:calc(100vw - 200px)}}

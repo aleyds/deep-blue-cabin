@@ -1,0 +1,174 @@
+{
+  "url": "http://127.0.0.1:5186",
+  "time": "2026-11-25T23:08:49.565286+08:00",
+  "screenshots": {
+    "playtest-manual-save.jpg": {
+      "bytes": 76559,
+      "quality": 80
+    },
+    "playtest-work-vignette.jpg": {
+      "bytes": 159572,
+      "quality": 80
+    },
+    "playtest-work-stamp.jpg": {
+      "bytes": 60770,
+      "quality": 80
+    },
+    "playtest-manual-save-mobile.jpg": {
+      "bytes": 47915,
+      "quality": 80
+    },
+    "playtest-work-vignette-mobile.jpg": {
+      "bytes": 41389,
+      "quality": 80
+    },
+    "playtest-work-stamp-mobile.jpg": {
+      "bytes": 35361,
+      "quality": 80
+    }
+  },
+  "version": "V3.2",
+  "stageAudit": {
+    "playtest-work-vignette": {
+      "box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "border": "0px",
+      "art": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    "playtest-work-stamp": {
+      "box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "border": "0px",
+      "art": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    "playtest-work-vignette-mobile": {
+      "box": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "border": "0px",
+      "art": [
+        0,
+        312.2578125,
+        390,
+        219.484375
+      ]
+    },
+    "playtest-work-stamp-mobile": {
+      "box": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "border": "0px",
+      "art": [
+        0,
+        98,
+        390,
+        219.484375
+      ]
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "branchSaveLoad": {
+      "midLine": {
+        "id": "ch01_morning",
+        "index": 0,
+        "typed": 3,
+        "answer": null
+      },
+      "choicesRestored": true,
+      "secondChoice": 1,
+      "autoIsolated": true
+    },
+    "galleryReplay": {
+      "active3d": true,
+      "rewardFree": true
+    },
+    "work": {
+      "coins": 70,
+      "energyCost": 12,
+      "minutes": 30,
+      "chapterAfterCollect": true
+    },
+    "night": {
+      "closed": true,
+      "fullEnergyStayedAsleep": true,
+      "morning": "07:00"
+    },
+    "offlineTools": {
+      "chips": 4,
+      "realStateChanged": true
+    },
+    "consoleErrors": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "branchSaveLoad": {
+      "midLine": {
+        "id": "ch01_morning",
+        "index": 0,
+        "typed": 6,
+        "answer": null
+      },
+      "choicesRestored": true,
+      "secondChoice": 1,
+      "autoIsolated": true
+    },
+    "galleryReplay": {
+      "active3d": true,
+      "rewardFree": true
+    },
+    "work": {
+      "coins": 70,
+      "energyCost": 12,
+      "minutes": 30,
+      "chapterAfterCollect": true
+    },
+    "night": {
+      "closed": true,
+      "fullEnergyStayedAsleep": true,
+      "morning": "07:00"
+    },
+    "offlineTools": {
+      "chips": 4,
+      "realStateChanged": true
+    },
+    "consoleErrors": []
+  },
+  "passed": true,
+  "unitTests": 209,
+  "typecheck": true,
+  "build": true,
+  "preservedModuleHashesUnchanged": true,
+  "originalAssetsUnchanged": true,
+  "rendererReport": "v32-renderer.json"
+}

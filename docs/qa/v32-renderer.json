@@ -1,0 +1,2379 @@
+[
+  {
+    "scenario": "mesh",
+    "renderer": "mesh",
+    "fixedBackgroundPatches": 4,
+    "actualCharacterPixelsChanged": true,
+    "settledMix": 1.0,
+    "settledPoseSamples": [
+      {
+        "region": "left_hand",
+        "x": 549,
+        "y": 519,
+        "mask": 0.16711520284391956,
+        "sourceDelta": 186,
+        "ghostDelta": 154.91657227103096,
+        "frameA": [
+          220,
+          185,
+          210
+        ],
+        "frameB": [
+          34,
+          43,
+          87
+        ],
+        "actualRGB": [
+          34,
+          43,
+          87
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 584,
+        "y": 549,
+        "mask": 0.14641472973479952,
+        "sourceDelta": 166,
+        "ghostDelta": 141.69515486402327,
+        "frameA": [
+          38,
+          25,
+          43
+        ],
+        "frameB": [
+          204,
+          169,
+          188
+        ],
+        "actualRGB": [
+          203,
+          169,
+          187
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 552,
+        "y": 506,
+        "mask": 0.280360308658789,
+        "sourceDelta": 178,
+        "ghostDelta": 128.09586505873554,
+        "frameA": [
+          229,
+          189,
+          212
+        ],
+        "frameB": [
+          51,
+          66,
+          123
+        ],
+        "actualRGB": [
+          52,
+          66,
+          123
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 553,
+        "y": 537,
+        "mask": 0.08091862390114013,
+        "sourceDelta": 139,
+        "ghostDelta": 127.75231127774153,
+        "frameA": [
+          229,
+          197,
+          215
+        ],
+        "frameB": [
+          90,
+          88,
+          143
+        ],
+        "actualRGB": [
+          90,
+          88,
+          144
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 556,
+        "y": 499,
+        "mask": 0.3660714995316535,
+        "sourceDelta": 185,
+        "ghostDelta": 117.2767725866441,
+        "frameA": [
+          232,
+          199,
+          216
+        ],
+        "frameB": [
+          47,
+          64,
+          129
+        ],
+        "actualRGB": [
+          47,
+          64,
+          129
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 543,
+        "y": 528,
+        "mask": 0.08228345780270818,
+        "sourceDelta": 127,
+        "ghostDelta": 116.55000085905606,
+        "frameA": [
+          164,
+          157,
+          201
+        ],
+        "frameB": [
+          37,
+          48,
+          96
+        ],
+        "actualRGB": [
+          37,
+          48,
+          96
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 592,
+        "y": 548,
+        "mask": 0.19171138081695283,
+        "sourceDelta": 144,
+        "ghostDelta": 116.3935611623588,
+        "frameA": [
+          62,
+          52,
+          66
+        ],
+        "frameB": [
+          206,
+          165,
+          177
+        ],
+        "actualRGB": [
+          206,
+          165,
+          178
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 545,
+        "y": 542,
+        "mask": 0.03069318579960756,
+        "sourceDelta": 118,
+        "ghostDelta": 114.37820407564631,
+        "frameA": [
+          161,
+          158,
+          199
+        ],
+        "frameB": [
+          43,
+          58,
+          106
+        ],
+        "actualRGB": [
+          44,
+          58,
+          105
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 839,
+        "y": 568,
+        "mask": 0.06205725806512541,
+        "sourceDelta": 145,
+        "ghostDelta": 136.00169758055682,
+        "frameA": [
+          43,
+          57,
+          105
+        ],
+        "frameB": [
+          188,
+          185,
+          211
+        ],
+        "actualRGB": [
+          188,
+          185,
+          212
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 844,
+        "y": 576,
+        "mask": 0.01760912598863784,
+        "sourceDelta": 121,
+        "ghostDelta": 118.86929575537482,
+        "frameA": [
+          45,
+          75,
+          141
+        ],
+        "frameB": [
+          166,
+          173,
+          205
+        ],
+        "actualRGB": [
+          167,
+          172,
+          205
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 840,
+        "y": 532,
+        "mask": 0.3352399048579543,
+        "sourceDelta": 176,
+        "ghostDelta": 116.99777674500004,
+        "frameA": [
+          251,
+          244,
+          243
+        ],
+        "frameB": [
+          76,
+          68,
+          119
+        ],
+        "actualRGB": [
+          78,
+          72,
+          120
+        ],
+        "bError": 4
+      },
+      {
+        "region": "right_hand",
+        "x": 803,
+        "y": 573,
+        "mask": 0.1366984332045199,
+        "sourceDelta": 133,
+        "ghostDelta": 114.81910838379885,
+        "frameA": [
+          44,
+          36,
+          82
+        ],
+        "frameB": [
+          177,
+          164,
+          180
+        ],
+        "actualRGB": [
+          178,
+          164,
+          180
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 818,
+        "y": 557,
+        "mask": 0.21752828605234176,
+        "sourceDelta": 137,
+        "ghostDelta": 107.19862481082917,
+        "frameA": [
+          131,
+          89,
+          108
+        ],
+        "frameB": [
+          233,
+          226,
+          228
+        ],
+        "actualRGB": [
+          233,
+          226,
+          228
+        ],
+        "bError": 0
+      },
+      {
+        "region": "right_hand",
+        "x": 843,
+        "y": 518,
+        "mask": 0.4481694225736981,
+        "sourceDelta": 189,
+        "ghostDelta": 104.29597913357107,
+        "frameA": [
+          250,
+          244,
+          255
+        ],
+        "frameB": [
+          61,
+          55,
+          99
+        ],
+        "actualRGB": [
+          62,
+          56,
+          99
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 835,
+        "y": 520,
+        "mask": 0.4813674722453325,
+        "sourceDelta": 188,
+        "ghostDelta": 97.50291521787749,
+        "frameA": [
+          255,
+          252,
+          253
+        ],
+        "frameB": [
+          67,
+          71,
+          141
+        ],
+        "actualRGB": [
+          67,
+          72,
+          141
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 814,
+        "y": 535,
+        "mask": 0.45212273049228147,
+        "sourceDelta": 167,
+        "ghostDelta": 91.495504007789,
+        "frameA": [
+          251,
+          247,
+          243
+        ],
+        "frameB": [
+          123,
+          80,
+          100
+        ],
+        "actualRGB": [
+          125,
+          82,
+          101
+        ],
+        "bError": 2
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 749,
+        "y": 555,
+        "mask": 0.45979849803620787,
+        "sourceDelta": 152,
+        "ghostDelta": 82.11062829849641,
+        "frameA": [
+          71,
+          66,
+          102
+        ],
+        "frameB": [
+          223,
+          195,
+          211
+        ],
+        "actualRGB": [
+          222,
+          195,
+          211
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 751,
+        "y": 547,
+        "mask": 0.5474631421170814,
+        "sourceDelta": 155,
+        "ghostDelta": 70.14321297185239,
+        "frameA": [
+          76,
+          68,
+          94
+        ],
+        "frameB": [
+          231,
+          201,
+          217
+        ],
+        "actualRGB": [
+          231,
+          201,
+          216
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 741,
+        "y": 552,
+        "mask": 0.5065334036799882,
+        "sourceDelta": 135,
+        "ghostDelta": 66.61799050320158,
+        "frameA": [
+          77,
+          59,
+          87
+        ],
+        "frameB": [
+          173,
+          180,
+          222
+        ],
+        "actualRGB": [
+          174,
+          179,
+          222
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 769,
+        "y": 552,
+        "mask": 0.44835188704534024,
+        "sourceDelta": 108,
+        "ghostDelta": 59.577996199103254,
+        "frameA": [
+          147,
+          105,
+          125
+        ],
+        "frameB": [
+          236,
+          213,
+          220
+        ],
+        "actualRGB": [
+          236,
+          213,
+          219
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 778,
+        "y": 558,
+        "mask": 0.3560610270660096,
+        "sourceDelta": 91,
+        "ghostDelta": 58.59844653699312,
+        "frameA": [
+          168,
+          117,
+          142
+        ],
+        "frameB": [
+          235,
+          208,
+          224
+        ],
+        "actualRGB": [
+          235,
+          208,
+          223
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 656,
+        "y": 554,
+        "mask": 0.40377862261287567,
+        "sourceDelta": 98,
+        "ghostDelta": 58.429694983938184,
+        "frameA": [
+          159,
+          154,
+          201
+        ],
+        "frameB": [
+          61,
+          68,
+          129
+        ],
+        "actualRGB": [
+          62,
+          68,
+          129
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 769,
+        "y": 561,
+        "mask": 0.3491291417102662,
+        "sourceDelta": 87,
+        "ghostDelta": 56.62576467120684,
+        "frameA": [
+          149,
+          141,
+          187
+        ],
+        "frameB": [
+          236,
+          207,
+          223
+        ],
+        "actualRGB": [
+          236,
+          209,
+          224
+        ],
+        "bError": 2
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 648,
+        "y": 556,
+        "mask": 0.3562229542190124,
+        "sourceDelta": 86,
+        "ghostDelta": 55.36482593716493,
+        "frameA": [
+          146,
+          144,
+          197
+        ],
+        "frameB": [
+          60,
+          73,
+          137
+        ],
+        "actualRGB": [
+          60,
+          72,
+          136
+        ],
+        "bError": 1
+      }
+    ],
+    "settledMaxBPixelError": 4,
+    "temporaryScreenshot": {
+      "file": "v32-renderer-mesh-temp.jpg",
+      "bytes": 165610,
+      "quality": 80
+    },
+    "consoleErrors": []
+  },
+  {
+    "scenario": "reduced",
+    "renderer": "layered",
+    "bothDecodedFrames": [
+      "/assets/jobs/job_aquarium_proofread.webp",
+      "/assets/jobs/job_aquarium_proofread_b.webp"
+    ],
+    "fixedBackgroundPatches": 4,
+    "actualCharacterPixelsChanged": true,
+    "settledMix": 1.0,
+    "settledPoseSamples": [
+      {
+        "region": "left_hand",
+        "x": 549,
+        "y": 519,
+        "mask": 0.16711520284391956,
+        "sourceDelta": 186,
+        "ghostDelta": 154.91657227103096,
+        "frameA": [
+          220,
+          185,
+          210
+        ],
+        "frameB": [
+          34,
+          43,
+          87
+        ],
+        "actualRGB": [
+          34,
+          43,
+          87
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 584,
+        "y": 549,
+        "mask": 0.14641472973479952,
+        "sourceDelta": 166,
+        "ghostDelta": 141.69515486402327,
+        "frameA": [
+          38,
+          25,
+          43
+        ],
+        "frameB": [
+          204,
+          169,
+          188
+        ],
+        "actualRGB": [
+          203,
+          168,
+          187
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 552,
+        "y": 506,
+        "mask": 0.280360308658789,
+        "sourceDelta": 178,
+        "ghostDelta": 128.09586505873554,
+        "frameA": [
+          229,
+          189,
+          212
+        ],
+        "frameB": [
+          51,
+          66,
+          123
+        ],
+        "actualRGB": [
+          52,
+          67,
+          123
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 553,
+        "y": 537,
+        "mask": 0.08091862390114013,
+        "sourceDelta": 139,
+        "ghostDelta": 127.75231127774153,
+        "frameA": [
+          229,
+          197,
+          215
+        ],
+        "frameB": [
+          90,
+          88,
+          143
+        ],
+        "actualRGB": [
+          90,
+          87,
+          143
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 556,
+        "y": 499,
+        "mask": 0.3660714995316535,
+        "sourceDelta": 185,
+        "ghostDelta": 117.2767725866441,
+        "frameA": [
+          232,
+          199,
+          216
+        ],
+        "frameB": [
+          47,
+          64,
+          129
+        ],
+        "actualRGB": [
+          47,
+          64,
+          129
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 543,
+        "y": 528,
+        "mask": 0.08228345780270818,
+        "sourceDelta": 127,
+        "ghostDelta": 116.55000085905606,
+        "frameA": [
+          164,
+          157,
+          201
+        ],
+        "frameB": [
+          37,
+          48,
+          96
+        ],
+        "actualRGB": [
+          37,
+          48,
+          96
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 592,
+        "y": 548,
+        "mask": 0.19171138081695283,
+        "sourceDelta": 144,
+        "ghostDelta": 116.3935611623588,
+        "frameA": [
+          62,
+          52,
+          66
+        ],
+        "frameB": [
+          206,
+          165,
+          177
+        ],
+        "actualRGB": [
+          204,
+          164,
+          176
+        ],
+        "bError": 2
+      },
+      {
+        "region": "left_hand",
+        "x": 545,
+        "y": 542,
+        "mask": 0.03069318579960756,
+        "sourceDelta": 118,
+        "ghostDelta": 114.37820407564631,
+        "frameA": [
+          161,
+          158,
+          199
+        ],
+        "frameB": [
+          43,
+          58,
+          106
+        ],
+        "actualRGB": [
+          44,
+          59,
+          107
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 839,
+        "y": 568,
+        "mask": 0.06205725806512541,
+        "sourceDelta": 145,
+        "ghostDelta": 136.00169758055682,
+        "frameA": [
+          43,
+          57,
+          105
+        ],
+        "frameB": [
+          188,
+          185,
+          211
+        ],
+        "actualRGB": [
+          186,
+          184,
+          209
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 844,
+        "y": 576,
+        "mask": 0.01760912598863784,
+        "sourceDelta": 121,
+        "ghostDelta": 118.86929575537482,
+        "frameA": [
+          45,
+          75,
+          141
+        ],
+        "frameB": [
+          166,
+          173,
+          205
+        ],
+        "actualRGB": [
+          165,
+          171,
+          204
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 840,
+        "y": 532,
+        "mask": 0.3352399048579543,
+        "sourceDelta": 176,
+        "ghostDelta": 116.99777674500004,
+        "frameA": [
+          251,
+          244,
+          243
+        ],
+        "frameB": [
+          76,
+          68,
+          119
+        ],
+        "actualRGB": [
+          77,
+          70,
+          119
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 803,
+        "y": 573,
+        "mask": 0.1366984332045199,
+        "sourceDelta": 133,
+        "ghostDelta": 114.81910838379885,
+        "frameA": [
+          44,
+          36,
+          82
+        ],
+        "frameB": [
+          177,
+          164,
+          180
+        ],
+        "actualRGB": [
+          177,
+          164,
+          180
+        ],
+        "bError": 0
+      },
+      {
+        "region": "right_hand",
+        "x": 818,
+        "y": 557,
+        "mask": 0.21752828605234176,
+        "sourceDelta": 137,
+        "ghostDelta": 107.19862481082917,
+        "frameA": [
+          131,
+          89,
+          108
+        ],
+        "frameB": [
+          233,
+          226,
+          228
+        ],
+        "actualRGB": [
+          233,
+          226,
+          228
+        ],
+        "bError": 0
+      },
+      {
+        "region": "right_hand",
+        "x": 843,
+        "y": 518,
+        "mask": 0.4481694225736981,
+        "sourceDelta": 189,
+        "ghostDelta": 104.29597913357107,
+        "frameA": [
+          250,
+          244,
+          255
+        ],
+        "frameB": [
+          61,
+          55,
+          99
+        ],
+        "actualRGB": [
+          63,
+          58,
+          102
+        ],
+        "bError": 3
+      },
+      {
+        "region": "right_hand",
+        "x": 835,
+        "y": 520,
+        "mask": 0.4813674722453325,
+        "sourceDelta": 188,
+        "ghostDelta": 97.50291521787749,
+        "frameA": [
+          255,
+          252,
+          253
+        ],
+        "frameB": [
+          67,
+          71,
+          141
+        ],
+        "actualRGB": [
+          67,
+          72,
+          141
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 814,
+        "y": 535,
+        "mask": 0.45212273049228147,
+        "sourceDelta": 167,
+        "ghostDelta": 91.495504007789,
+        "frameA": [
+          251,
+          247,
+          243
+        ],
+        "frameB": [
+          123,
+          80,
+          100
+        ],
+        "actualRGB": [
+          127,
+          83,
+          102
+        ],
+        "bError": 4
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 749,
+        "y": 555,
+        "mask": 0.45979849803620787,
+        "sourceDelta": 152,
+        "ghostDelta": 82.11062829849641,
+        "frameA": [
+          71,
+          66,
+          102
+        ],
+        "frameB": [
+          223,
+          195,
+          211
+        ],
+        "actualRGB": [
+          223,
+          195,
+          211
+        ],
+        "bError": 0
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 751,
+        "y": 547,
+        "mask": 0.5474631421170814,
+        "sourceDelta": 155,
+        "ghostDelta": 70.14321297185239,
+        "frameA": [
+          76,
+          68,
+          94
+        ],
+        "frameB": [
+          231,
+          201,
+          217
+        ],
+        "actualRGB": [
+          230,
+          200,
+          216
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 741,
+        "y": 552,
+        "mask": 0.5065334036799882,
+        "sourceDelta": 135,
+        "ghostDelta": 66.61799050320158,
+        "frameA": [
+          77,
+          59,
+          87
+        ],
+        "frameB": [
+          173,
+          180,
+          222
+        ],
+        "actualRGB": [
+          172,
+          179,
+          221
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 769,
+        "y": 552,
+        "mask": 0.44835188704534024,
+        "sourceDelta": 108,
+        "ghostDelta": 59.577996199103254,
+        "frameA": [
+          147,
+          105,
+          125
+        ],
+        "frameB": [
+          236,
+          213,
+          220
+        ],
+        "actualRGB": [
+          236,
+          213,
+          220
+        ],
+        "bError": 0
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 778,
+        "y": 558,
+        "mask": 0.3560610270660096,
+        "sourceDelta": 91,
+        "ghostDelta": 58.59844653699312,
+        "frameA": [
+          168,
+          117,
+          142
+        ],
+        "frameB": [
+          235,
+          208,
+          224
+        ],
+        "actualRGB": [
+          235,
+          208,
+          223
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 656,
+        "y": 554,
+        "mask": 0.40377862261287567,
+        "sourceDelta": 98,
+        "ghostDelta": 58.429694983938184,
+        "frameA": [
+          159,
+          154,
+          201
+        ],
+        "frameB": [
+          61,
+          68,
+          129
+        ],
+        "actualRGB": [
+          66,
+          72,
+          133
+        ],
+        "bError": 5
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 769,
+        "y": 561,
+        "mask": 0.3491291417102662,
+        "sourceDelta": 87,
+        "ghostDelta": 56.62576467120684,
+        "frameA": [
+          149,
+          141,
+          187
+        ],
+        "frameB": [
+          236,
+          207,
+          223
+        ],
+        "actualRGB": [
+          232,
+          202,
+          217
+        ],
+        "bError": 6
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 648,
+        "y": 556,
+        "mask": 0.3562229542190124,
+        "sourceDelta": 86,
+        "ghostDelta": 55.36482593716493,
+        "frameA": [
+          146,
+          144,
+          197
+        ],
+        "frameB": [
+          60,
+          73,
+          137
+        ],
+        "actualRGB": [
+          60,
+          72,
+          136
+        ],
+        "bError": 1
+      }
+    ],
+    "settledMaxBPixelError": 6,
+    "temporaryScreenshot": {
+      "file": "v32-renderer-reduced-temp.jpg",
+      "bytes": 166037,
+      "quality": 80
+    },
+    "consoleErrors": []
+  },
+  {
+    "scenario": "no-webgl",
+    "renderer": "layered",
+    "bothDecodedFrames": [
+      "/assets/jobs/job_aquarium_proofread.webp",
+      "/assets/jobs/job_aquarium_proofread_b.webp"
+    ],
+    "fixedBackgroundPatches": 4,
+    "actualCharacterPixelsChanged": true,
+    "settledMix": 1.0,
+    "settledPoseSamples": [
+      {
+        "region": "left_hand",
+        "x": 549,
+        "y": 519,
+        "mask": 0.16711520284391956,
+        "sourceDelta": 186,
+        "ghostDelta": 154.91657227103096,
+        "frameA": [
+          220,
+          185,
+          210
+        ],
+        "frameB": [
+          34,
+          43,
+          87
+        ],
+        "actualRGB": [
+          34,
+          43,
+          87
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 584,
+        "y": 549,
+        "mask": 0.14641472973479952,
+        "sourceDelta": 166,
+        "ghostDelta": 141.69515486402327,
+        "frameA": [
+          38,
+          25,
+          43
+        ],
+        "frameB": [
+          204,
+          169,
+          188
+        ],
+        "actualRGB": [
+          203,
+          168,
+          187
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 552,
+        "y": 506,
+        "mask": 0.280360308658789,
+        "sourceDelta": 178,
+        "ghostDelta": 128.09586505873554,
+        "frameA": [
+          229,
+          189,
+          212
+        ],
+        "frameB": [
+          51,
+          66,
+          123
+        ],
+        "actualRGB": [
+          52,
+          67,
+          123
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 553,
+        "y": 537,
+        "mask": 0.08091862390114013,
+        "sourceDelta": 139,
+        "ghostDelta": 127.75231127774153,
+        "frameA": [
+          229,
+          197,
+          215
+        ],
+        "frameB": [
+          90,
+          88,
+          143
+        ],
+        "actualRGB": [
+          90,
+          87,
+          143
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 556,
+        "y": 499,
+        "mask": 0.3660714995316535,
+        "sourceDelta": 185,
+        "ghostDelta": 117.2767725866441,
+        "frameA": [
+          232,
+          199,
+          216
+        ],
+        "frameB": [
+          47,
+          64,
+          129
+        ],
+        "actualRGB": [
+          47,
+          64,
+          129
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 543,
+        "y": 528,
+        "mask": 0.08228345780270818,
+        "sourceDelta": 127,
+        "ghostDelta": 116.55000085905606,
+        "frameA": [
+          164,
+          157,
+          201
+        ],
+        "frameB": [
+          37,
+          48,
+          96
+        ],
+        "actualRGB": [
+          37,
+          48,
+          96
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 592,
+        "y": 548,
+        "mask": 0.19171138081695283,
+        "sourceDelta": 144,
+        "ghostDelta": 116.3935611623588,
+        "frameA": [
+          62,
+          52,
+          66
+        ],
+        "frameB": [
+          206,
+          165,
+          177
+        ],
+        "actualRGB": [
+          204,
+          164,
+          176
+        ],
+        "bError": 2
+      },
+      {
+        "region": "left_hand",
+        "x": 545,
+        "y": 542,
+        "mask": 0.03069318579960756,
+        "sourceDelta": 118,
+        "ghostDelta": 114.37820407564631,
+        "frameA": [
+          161,
+          158,
+          199
+        ],
+        "frameB": [
+          43,
+          58,
+          106
+        ],
+        "actualRGB": [
+          44,
+          59,
+          107
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 839,
+        "y": 568,
+        "mask": 0.06205725806512541,
+        "sourceDelta": 145,
+        "ghostDelta": 136.00169758055682,
+        "frameA": [
+          43,
+          57,
+          105
+        ],
+        "frameB": [
+          188,
+          185,
+          211
+        ],
+        "actualRGB": [
+          186,
+          184,
+          209
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 844,
+        "y": 576,
+        "mask": 0.01760912598863784,
+        "sourceDelta": 121,
+        "ghostDelta": 118.86929575537482,
+        "frameA": [
+          45,
+          75,
+          141
+        ],
+        "frameB": [
+          166,
+          173,
+          205
+        ],
+        "actualRGB": [
+          165,
+          171,
+          204
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 840,
+        "y": 532,
+        "mask": 0.3352399048579543,
+        "sourceDelta": 176,
+        "ghostDelta": 116.99777674500004,
+        "frameA": [
+          251,
+          244,
+          243
+        ],
+        "frameB": [
+          76,
+          68,
+          119
+        ],
+        "actualRGB": [
+          77,
+          70,
+          119
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 803,
+        "y": 573,
+        "mask": 0.1366984332045199,
+        "sourceDelta": 133,
+        "ghostDelta": 114.81910838379885,
+        "frameA": [
+          44,
+          36,
+          82
+        ],
+        "frameB": [
+          177,
+          164,
+          180
+        ],
+        "actualRGB": [
+          177,
+          164,
+          180
+        ],
+        "bError": 0
+      },
+      {
+        "region": "right_hand",
+        "x": 818,
+        "y": 557,
+        "mask": 0.21752828605234176,
+        "sourceDelta": 137,
+        "ghostDelta": 107.19862481082917,
+        "frameA": [
+          131,
+          89,
+          108
+        ],
+        "frameB": [
+          233,
+          226,
+          228
+        ],
+        "actualRGB": [
+          233,
+          226,
+          228
+        ],
+        "bError": 0
+      },
+      {
+        "region": "right_hand",
+        "x": 843,
+        "y": 518,
+        "mask": 0.4481694225736981,
+        "sourceDelta": 189,
+        "ghostDelta": 104.29597913357107,
+        "frameA": [
+          250,
+          244,
+          255
+        ],
+        "frameB": [
+          61,
+          55,
+          99
+        ],
+        "actualRGB": [
+          63,
+          58,
+          102
+        ],
+        "bError": 3
+      },
+      {
+        "region": "right_hand",
+        "x": 835,
+        "y": 520,
+        "mask": 0.4813674722453325,
+        "sourceDelta": 188,
+        "ghostDelta": 97.50291521787749,
+        "frameA": [
+          255,
+          252,
+          253
+        ],
+        "frameB": [
+          67,
+          71,
+          141
+        ],
+        "actualRGB": [
+          67,
+          72,
+          141
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 814,
+        "y": 535,
+        "mask": 0.45212273049228147,
+        "sourceDelta": 167,
+        "ghostDelta": 91.495504007789,
+        "frameA": [
+          251,
+          247,
+          243
+        ],
+        "frameB": [
+          123,
+          80,
+          100
+        ],
+        "actualRGB": [
+          127,
+          83,
+          102
+        ],
+        "bError": 4
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 749,
+        "y": 555,
+        "mask": 0.45979849803620787,
+        "sourceDelta": 152,
+        "ghostDelta": 82.11062829849641,
+        "frameA": [
+          71,
+          66,
+          102
+        ],
+        "frameB": [
+          223,
+          195,
+          211
+        ],
+        "actualRGB": [
+          223,
+          195,
+          211
+        ],
+        "bError": 0
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 751,
+        "y": 547,
+        "mask": 0.5474631421170814,
+        "sourceDelta": 155,
+        "ghostDelta": 70.14321297185239,
+        "frameA": [
+          76,
+          68,
+          94
+        ],
+        "frameB": [
+          231,
+          201,
+          217
+        ],
+        "actualRGB": [
+          230,
+          200,
+          216
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 741,
+        "y": 552,
+        "mask": 0.5065334036799882,
+        "sourceDelta": 135,
+        "ghostDelta": 66.61799050320158,
+        "frameA": [
+          77,
+          59,
+          87
+        ],
+        "frameB": [
+          173,
+          180,
+          222
+        ],
+        "actualRGB": [
+          172,
+          179,
+          221
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 769,
+        "y": 552,
+        "mask": 0.44835188704534024,
+        "sourceDelta": 108,
+        "ghostDelta": 59.577996199103254,
+        "frameA": [
+          147,
+          105,
+          125
+        ],
+        "frameB": [
+          236,
+          213,
+          220
+        ],
+        "actualRGB": [
+          236,
+          213,
+          220
+        ],
+        "bError": 0
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 778,
+        "y": 558,
+        "mask": 0.3560610270660096,
+        "sourceDelta": 91,
+        "ghostDelta": 58.59844653699312,
+        "frameA": [
+          168,
+          117,
+          142
+        ],
+        "frameB": [
+          235,
+          208,
+          224
+        ],
+        "actualRGB": [
+          235,
+          208,
+          223
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 656,
+        "y": 554,
+        "mask": 0.40377862261287567,
+        "sourceDelta": 98,
+        "ghostDelta": 58.429694983938184,
+        "frameA": [
+          159,
+          154,
+          201
+        ],
+        "frameB": [
+          61,
+          68,
+          129
+        ],
+        "actualRGB": [
+          66,
+          72,
+          133
+        ],
+        "bError": 5
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 769,
+        "y": 561,
+        "mask": 0.3491291417102662,
+        "sourceDelta": 87,
+        "ghostDelta": 56.62576467120684,
+        "frameA": [
+          149,
+          141,
+          187
+        ],
+        "frameB": [
+          236,
+          207,
+          223
+        ],
+        "actualRGB": [
+          232,
+          202,
+          217
+        ],
+        "bError": 6
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 648,
+        "y": 556,
+        "mask": 0.3562229542190124,
+        "sourceDelta": 86,
+        "ghostDelta": 55.36482593716493,
+        "frameA": [
+          146,
+          144,
+          197
+        ],
+        "frameB": [
+          60,
+          73,
+          137
+        ],
+        "actualRGB": [
+          60,
+          72,
+          136
+        ],
+        "bError": 1
+      }
+    ],
+    "settledMaxBPixelError": 6,
+    "temporaryScreenshot": {
+      "file": "v32-renderer-no-webgl-temp.jpg",
+      "bytes": 166037,
+      "quality": 80
+    },
+    "consoleErrors": []
+  },
+  {
+    "scenario": "context-loss",
+    "renderer": "mesh",
+    "fixedBackgroundPatches": 4,
+    "actualCharacterPixelsChanged": true,
+    "afterContextLoss": "layered",
+    "settledMix": 1.0,
+    "settledPoseSamples": [
+      {
+        "region": "left_hand",
+        "x": 549,
+        "y": 519,
+        "mask": 0.16711520284391956,
+        "sourceDelta": 186,
+        "ghostDelta": 154.91657227103096,
+        "frameA": [
+          220,
+          185,
+          210
+        ],
+        "frameB": [
+          34,
+          43,
+          87
+        ],
+        "actualRGB": [
+          34,
+          43,
+          87
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 584,
+        "y": 549,
+        "mask": 0.14641472973479952,
+        "sourceDelta": 166,
+        "ghostDelta": 141.69515486402327,
+        "frameA": [
+          38,
+          25,
+          43
+        ],
+        "frameB": [
+          204,
+          169,
+          188
+        ],
+        "actualRGB": [
+          203,
+          168,
+          187
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 552,
+        "y": 506,
+        "mask": 0.280360308658789,
+        "sourceDelta": 178,
+        "ghostDelta": 128.09586505873554,
+        "frameA": [
+          229,
+          189,
+          212
+        ],
+        "frameB": [
+          51,
+          66,
+          123
+        ],
+        "actualRGB": [
+          52,
+          67,
+          123
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 553,
+        "y": 537,
+        "mask": 0.08091862390114013,
+        "sourceDelta": 139,
+        "ghostDelta": 127.75231127774153,
+        "frameA": [
+          229,
+          197,
+          215
+        ],
+        "frameB": [
+          90,
+          88,
+          143
+        ],
+        "actualRGB": [
+          90,
+          87,
+          143
+        ],
+        "bError": 1
+      },
+      {
+        "region": "left_hand",
+        "x": 556,
+        "y": 499,
+        "mask": 0.3660714995316535,
+        "sourceDelta": 185,
+        "ghostDelta": 117.2767725866441,
+        "frameA": [
+          232,
+          199,
+          216
+        ],
+        "frameB": [
+          47,
+          64,
+          129
+        ],
+        "actualRGB": [
+          47,
+          64,
+          129
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 543,
+        "y": 528,
+        "mask": 0.08228345780270818,
+        "sourceDelta": 127,
+        "ghostDelta": 116.55000085905606,
+        "frameA": [
+          164,
+          157,
+          201
+        ],
+        "frameB": [
+          37,
+          48,
+          96
+        ],
+        "actualRGB": [
+          37,
+          48,
+          96
+        ],
+        "bError": 0
+      },
+      {
+        "region": "left_hand",
+        "x": 592,
+        "y": 548,
+        "mask": 0.19171138081695283,
+        "sourceDelta": 144,
+        "ghostDelta": 116.3935611623588,
+        "frameA": [
+          62,
+          52,
+          66
+        ],
+        "frameB": [
+          206,
+          165,
+          177
+        ],
+        "actualRGB": [
+          204,
+          164,
+          176
+        ],
+        "bError": 2
+      },
+      {
+        "region": "left_hand",
+        "x": 545,
+        "y": 542,
+        "mask": 0.03069318579960756,
+        "sourceDelta": 118,
+        "ghostDelta": 114.37820407564631,
+        "frameA": [
+          161,
+          158,
+          199
+        ],
+        "frameB": [
+          43,
+          58,
+          106
+        ],
+        "actualRGB": [
+          44,
+          59,
+          107
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 839,
+        "y": 568,
+        "mask": 0.06205725806512541,
+        "sourceDelta": 145,
+        "ghostDelta": 136.00169758055682,
+        "frameA": [
+          43,
+          57,
+          105
+        ],
+        "frameB": [
+          188,
+          185,
+          211
+        ],
+        "actualRGB": [
+          186,
+          184,
+          209
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 844,
+        "y": 576,
+        "mask": 0.01760912598863784,
+        "sourceDelta": 121,
+        "ghostDelta": 118.86929575537482,
+        "frameA": [
+          45,
+          75,
+          141
+        ],
+        "frameB": [
+          166,
+          173,
+          205
+        ],
+        "actualRGB": [
+          165,
+          171,
+          204
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 840,
+        "y": 532,
+        "mask": 0.3352399048579543,
+        "sourceDelta": 176,
+        "ghostDelta": 116.99777674500004,
+        "frameA": [
+          251,
+          244,
+          243
+        ],
+        "frameB": [
+          76,
+          68,
+          119
+        ],
+        "actualRGB": [
+          77,
+          70,
+          119
+        ],
+        "bError": 2
+      },
+      {
+        "region": "right_hand",
+        "x": 803,
+        "y": 573,
+        "mask": 0.1366984332045199,
+        "sourceDelta": 133,
+        "ghostDelta": 114.81910838379885,
+        "frameA": [
+          44,
+          36,
+          82
+        ],
+        "frameB": [
+          177,
+          164,
+          180
+        ],
+        "actualRGB": [
+          177,
+          164,
+          180
+        ],
+        "bError": 0
+      },
+      {
+        "region": "right_hand",
+        "x": 818,
+        "y": 557,
+        "mask": 0.21752828605234176,
+        "sourceDelta": 137,
+        "ghostDelta": 107.19862481082917,
+        "frameA": [
+          131,
+          89,
+          108
+        ],
+        "frameB": [
+          233,
+          226,
+          228
+        ],
+        "actualRGB": [
+          233,
+          226,
+          228
+        ],
+        "bError": 0
+      },
+      {
+        "region": "right_hand",
+        "x": 843,
+        "y": 518,
+        "mask": 0.4481694225736981,
+        "sourceDelta": 189,
+        "ghostDelta": 104.29597913357107,
+        "frameA": [
+          250,
+          244,
+          255
+        ],
+        "frameB": [
+          61,
+          55,
+          99
+        ],
+        "actualRGB": [
+          63,
+          58,
+          102
+        ],
+        "bError": 3
+      },
+      {
+        "region": "right_hand",
+        "x": 835,
+        "y": 520,
+        "mask": 0.4813674722453325,
+        "sourceDelta": 188,
+        "ghostDelta": 97.50291521787749,
+        "frameA": [
+          255,
+          252,
+          253
+        ],
+        "frameB": [
+          67,
+          71,
+          141
+        ],
+        "actualRGB": [
+          67,
+          72,
+          141
+        ],
+        "bError": 1
+      },
+      {
+        "region": "right_hand",
+        "x": 814,
+        "y": 535,
+        "mask": 0.45212273049228147,
+        "sourceDelta": 167,
+        "ghostDelta": 91.495504007789,
+        "frameA": [
+          251,
+          247,
+          243
+        ],
+        "frameB": [
+          123,
+          80,
+          100
+        ],
+        "actualRGB": [
+          127,
+          83,
+          102
+        ],
+        "bError": 4
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 749,
+        "y": 555,
+        "mask": 0.45979849803620787,
+        "sourceDelta": 152,
+        "ghostDelta": 82.11062829849641,
+        "frameA": [
+          71,
+          66,
+          102
+        ],
+        "frameB": [
+          223,
+          195,
+          211
+        ],
+        "actualRGB": [
+          223,
+          195,
+          211
+        ],
+        "bError": 0
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 751,
+        "y": 547,
+        "mask": 0.5474631421170814,
+        "sourceDelta": 155,
+        "ghostDelta": 70.14321297185239,
+        "frameA": [
+          76,
+          68,
+          94
+        ],
+        "frameB": [
+          231,
+          201,
+          217
+        ],
+        "actualRGB": [
+          230,
+          200,
+          216
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 741,
+        "y": 552,
+        "mask": 0.5065334036799882,
+        "sourceDelta": 135,
+        "ghostDelta": 66.61799050320158,
+        "frameA": [
+          77,
+          59,
+          87
+        ],
+        "frameB": [
+          173,
+          180,
+          222
+        ],
+        "actualRGB": [
+          172,
+          179,
+          221
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 769,
+        "y": 552,
+        "mask": 0.44835188704534024,
+        "sourceDelta": 108,
+        "ghostDelta": 59.577996199103254,
+        "frameA": [
+          147,
+          105,
+          125
+        ],
+        "frameB": [
+          236,
+          213,
+          220
+        ],
+        "actualRGB": [
+          236,
+          213,
+          220
+        ],
+        "bError": 0
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 778,
+        "y": 558,
+        "mask": 0.3560610270660096,
+        "sourceDelta": 91,
+        "ghostDelta": 58.59844653699312,
+        "frameA": [
+          168,
+          117,
+          142
+        ],
+        "frameB": [
+          235,
+          208,
+          224
+        ],
+        "actualRGB": [
+          235,
+          208,
+          223
+        ],
+        "bError": 1
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 656,
+        "y": 554,
+        "mask": 0.40377862261287567,
+        "sourceDelta": 98,
+        "ghostDelta": 58.429694983938184,
+        "frameA": [
+          159,
+          154,
+          201
+        ],
+        "frameB": [
+          61,
+          68,
+          129
+        ],
+        "actualRGB": [
+          66,
+          72,
+          133
+        ],
+        "bError": 5
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 769,
+        "y": 561,
+        "mask": 0.3491291417102662,
+        "sourceDelta": 87,
+        "ghostDelta": 56.62576467120684,
+        "frameA": [
+          149,
+          141,
+          187
+        ],
+        "frameB": [
+          236,
+          207,
+          223
+        ],
+        "actualRGB": [
+          232,
+          202,
+          217
+        ],
+        "bError": 6
+      },
+      {
+        "region": "collar_and_apron",
+        "x": 648,
+        "y": 556,
+        "mask": 0.3562229542190124,
+        "sourceDelta": 86,
+        "ghostDelta": 55.36482593716493,
+        "frameA": [
+          146,
+          144,
+          197
+        ],
+        "frameB": [
+          60,
+          73,
+          137
+        ],
+        "actualRGB": [
+          60,
+          72,
+          136
+        ],
+        "bError": 1
+      }
+    ],
+    "settledMaxBPixelError": 6,
+    "temporaryScreenshot": {
+      "file": "v32-renderer-context-loss-temp.jpg",
+      "bytes": 166037,
+      "quality": 80
+    },
+    "consoleErrors": []
+  }
+]

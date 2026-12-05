@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:5192",
+  "generated": "2026-11-25T19:28:56.688733+08:00",
+  "checks": {
+    "mobile.boot": {
+      "passed": true,
+      "loadedGlb": [
+        "amber_lamp.glb",
+        "cloud_chair.glb",
+        "dafeiyu.glb",
+        "oak_desk.glb",
+        "oak_nightstand.glb",
+        "sleeping_quilt.glb",
+        "whale_bed.glb"
+      ],
+      "objects": 17
+    },
+    "mobile.touch": {
+      "passed": true,
+      "touchPetAndFeed": true,
+      "touchDragAndCommit": true,
+      "wakeInsideAndTappable": true,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "mobile": {
+        "file": "playtest-mobile.jpg",
+        "bytes": 36755,
+        "centerRgbStd": 34.75
+      }
+    }
+  },
+  "consoleErrors": {
+    "mobile": []
+  },
+  "evidence": "Player actions via pointer, buttons or file import. The engine debug API is read-only."
+}

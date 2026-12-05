@@ -1,0 +1,72 @@
+{
+  "url": "http://127.0.0.1:5192",
+  "testedAt": "2026-11-25T19:43:37.763009+08:00",
+  "input": "UI except isolated V1 localStorage seed",
+  "errors": [],
+  "titleScreenshot": {
+    "file": "playtest-title.jpg",
+    "bytes": 165770,
+    "quality": 80
+  },
+  "firstVisit": {
+    "slots": 0,
+    "continueHidden": true,
+    "keyboardReadAndEscape": true,
+    "settingsDidNotCreateSave": true
+  },
+  "continueAfterReload": {
+    "sky": "dusk",
+    "speed": 0,
+    "plumbob": false,
+    "thumbnail": {
+      "bytes": 5034,
+      "dimensions": "320x180",
+      "rgbStd": 26.97
+    }
+  },
+  "memoryScreenshot": {
+    "file": "playtest-memory.jpg",
+    "bytes": 153743,
+    "quality": 80
+  },
+  "backupAndDelete": {
+    "filename": "深蓝小屋-记忆槽1.json",
+    "importedV1ToSlot": 2,
+    "day": 2,
+    "coins": 643,
+    "thumbnail": {
+      "bytes": 4778,
+      "dimensions": "320x180",
+      "rgbStd": 41.15
+    },
+    "cancelKeptSlot": true,
+    "deletePreservedSibling": true
+  },
+  "fullSlots": {
+    "occupied": 4,
+    "newRequiresConfirm": true,
+    "newCoins": 300,
+    "siblingsUnchanged": true
+  },
+  "twoTabs": {
+    "bothRemainedInRoom": true,
+    "latePagehideKeptNewerSlot": true
+  },
+  "legacyMigration": {
+    "movedOnceTo": 1,
+    "coins": 714,
+    "aiSettingsPreserved": true,
+    "deletedFileDidNotResurrectOnReload": true
+  },
+  "touch": {
+    "viewport": "390x844",
+    "fourthSlotReachable": true,
+    "confirmedCancel": true,
+    "screenshot": {
+      "file": "playtest-title-mobile.jpg",
+      "bytes": 54356,
+      "quality": 80
+    }
+  },
+  "passed": true
+}

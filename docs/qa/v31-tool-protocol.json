@@ -1,0 +1,44 @@
+{
+  "url": "http://127.0.0.1:5186",
+  "time": "2026-11-25T22:59:25.286051+08:00",
+  "provider": "synthetic browser route",
+  "rounds": [
+    {
+      "schemas": 7,
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "schemas": 7,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool",
+        "tool",
+        "tool"
+      ]
+    },
+    {
+      "schemas": 0,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "assistant",
+        "tool"
+      ]
+    }
+  ],
+  "actionChips": 4,
+  "inventoryChangedOnce": true,
+  "consoleErrors": [],
+  "passed": true
+}

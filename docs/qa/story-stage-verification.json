@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:5192",
+  "generated": "2026-11-25T19:33:12.386160+08:00",
+  "routes": 10,
+  "meshSamples": {
+    "blinkMs": 133,
+    "submitMedianMs": 0,
+    "submitP95Ms": 0.19999999972060323,
+    "samples": 1105,
+    "cacheLoads": 6
+  },
+  "metric": "CPU time of the requestAnimationFrame draw callback, Chrome headless with WebGL2.",
+  "fallback": [
+    "reduced motion",
+    "unavailable WebGL2",
+    "context loss"
+  ],
+  "consoleErrors": []
+}

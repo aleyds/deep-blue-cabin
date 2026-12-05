@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:5192",
+  "generated": "2026-11-25T19:28:56.688733+08:00",
+  "checks": {
+    "polish.boot": {
+      "passed": true,
+      "loadedGlb": [
+        "amber_lamp.glb",
+        "cloud_chair.glb",
+        "dafeiyu.glb",
+        "oak_desk.glb",
+        "oak_nightstand.glb",
+        "sleeping_quilt.glb",
+        "whale_bed.glb"
+      ],
+      "objects": 17
+    },
+    "polish.expressions": {
+      "passed": true,
+      "naturalBlink": true,
+      "lowEnergyAndHunger": true,
+      "highMoodSway": true,
+      "foods": [
+        "dried_fish",
+        "soda",
+        "cocoa",
+        "whale_cake"
+      ],
+      "happy": {
+        "file": "playtest-happy-eat.jpg",
+        "bytes": 163631,
+        "centerRgbStd": 61.97
+      }
+    }
+  },
+  "consoleErrors": {
+    "polish": []
+  },
+  "evidence": "Player actions via pointer, buttons or file import. The engine debug API is read-only."
+}

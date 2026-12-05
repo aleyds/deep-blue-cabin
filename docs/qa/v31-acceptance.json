@@ -1,0 +1,129 @@
+{
+  "url": "http://127.0.0.1:5186",
+  "time": "2026-11-25T21:55:33.145294+08:00",
+  "screenshots": {
+    "playtest-galgame-dialogue.jpg": {
+      "bytes": 96287,
+      "quality": 80
+    },
+    "playtest-manual-save.jpg": {
+      "bytes": 74418,
+      "quality": 80
+    },
+    "playtest-gallery-replay-dialogue.jpg": {
+      "bytes": 94927,
+      "quality": 80
+    },
+    "playtest-work-vignette.jpg": {
+      "bytes": 87799,
+      "quality": 80
+    },
+    "playtest-work-stamp.jpg": {
+      "bytes": 68639,
+      "quality": 80
+    },
+    "playtest-ai-tools.jpg": {
+      "bytes": 99443,
+      "quality": 80
+    },
+    "playtest-galgame-dialogue-mobile.jpg": {
+      "bytes": 55329,
+      "quality": 80
+    },
+    "playtest-manual-save-mobile.jpg": {
+      "bytes": 46446,
+      "quality": 80
+    },
+    "playtest-gallery-replay-dialogue-mobile.jpg": {
+      "bytes": 55276,
+      "quality": 80
+    },
+    "playtest-work-vignette-mobile.jpg": {
+      "bytes": 38026,
+      "quality": 80
+    },
+    "playtest-work-stamp-mobile.jpg": {
+      "bytes": 37834,
+      "quality": 80
+    },
+    "playtest-ai-tools-mobile.jpg": {
+      "bytes": 42165,
+      "quality": 80
+    }
+  },
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "branchSaveLoad": {
+      "midLine": {
+        "id": "ch01_morning",
+        "index": 0,
+        "typed": 3,
+        "answer": null
+      },
+      "choicesRestored": true,
+      "secondChoice": 1,
+      "autoIsolated": true
+    },
+    "galleryReplay": {
+      "active3d": true,
+      "rewardFree": true
+    },
+    "work": {
+      "coins": 70,
+      "energyCost": 12,
+      "minutes": 30,
+      "chapterAfterCollect": true
+    },
+    "night": {
+      "closed": true,
+      "fullEnergyStayedAsleep": true,
+      "morning": "07:00"
+    },
+    "offlineTools": {
+      "chips": 4,
+      "realStateChanged": true
+    },
+    "consoleErrors": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "branchSaveLoad": {
+      "midLine": {
+        "id": "ch01_morning",
+        "index": 0,
+        "typed": 7,
+        "answer": null
+      },
+      "choicesRestored": true,
+      "secondChoice": 1,
+      "autoIsolated": true
+    },
+    "galleryReplay": {
+      "active3d": true,
+      "rewardFree": true
+    },
+    "work": {
+      "coins": 56,
+      "energyCost": 12,
+      "minutes": 30,
+      "chapterAfterCollect": true
+    },
+    "night": {
+      "closed": true,
+      "fullEnergyStayedAsleep": true,
+      "morning": "07:00"
+    },
+    "offlineTools": {
+      "chips": 4,
+      "realStateChanged": true
+    },
+    "consoleErrors": []
+  },
+  "passed": true
+}

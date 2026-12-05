@@ -1,0 +1,24 @@
+.cabin-audio{display:grid;gap:14px;color:var(--text-primary,#fff);font-size:14px;}
+.cabin-audio .cabin-audio-now,.cabin-audio .cabin-audio-row,.cabin-audio .cabin-audio-level,.cabin-audio .cabin-audio-actions{display:flex;align-items:center;gap:11px;}
+.cabin-audio .cabin-audio-now{justify-content:space-between;padding:2px 1px 10px;border-bottom:1px solid #e3f1ff38;}
+.cabin-audio-song,.cabin-audio-song>span{display:flex;align-items:center;gap:12px;min-width:0;}
+.cabin-audio-song>span{align-items:flex-start;flex-direction:column;gap:2px;}
+.cabin-audio-song strong{overflow-wrap:anywhere;font-size:17px;line-height:1.25;}
+.cabin-audio-song small{font-size:11px;color:var(--text-secondary,#e5f1fa);}
+.cabin-audio .cabin-audio-round,.cabin-audio-actions button,.cabin-audio select{background:var(--glass-pill-bg,rgba(58,86,134,.46));border:1px solid #dfecff75;border-radius:999px;color:#fff;font:inherit;}
+.cabin-audio .cabin-audio-round{width:36px;height:36px;display:grid;place-items:center;flex:none;cursor:pointer;}
+.cabin-audio-row label,.cabin-audio-level span{display:flex;align-items:center;gap:7px;min-width:82px;color:var(--text-secondary,#e5f1fa);}
+.cabin-audio select{min-width:0;max-width:68%;margin-left:auto;padding:7px 12px;cursor:pointer;}
+.cabin-audio select option{background:#314c6b;color:white;}
+.cabin-audio input[type=range]{width:0;min-width:35px;flex:1;accent-color:#99dce6;cursor:pointer;}
+.cabin-audio-level output{font-size:12px;min-width:35px;text-align:right;font-variant-numeric:tabular-nums;}
+.cabin-audio .cabin-audio-actions{gap:7px;flex-wrap:wrap;}
+.cabin-audio-actions button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 10px;cursor:pointer;font-size:12px;}
+.cabin-audio-actions button[aria-pressed=true]{background:#6a9fb9a8;border-color:#bdfde8;}
+.cabin-audio button:hover{background:var(--glass-pill-hover,rgba(86,128,198,.62));}
+.cabin-audio-notice{margin:0;color:#fff0c2;font-size:12px;overflow-wrap:anywhere;}
+
+/* V3.3 留声机奶油控制件 */
+.cabin-audio .cabin-audio-now {border-color:#C6DCEC}.cabin-audio .cabin-audio-round,.cabin-audio-actions button,.cabin-audio select {background:var(--paper-bg);color:var(--ink-primary);border:1.5px solid #BDD6EB;box-shadow:0 3px 0 #B0CCE4}
+.cabin-audio select option {background:#FFFDF6;color:var(--ink-primary)}.cabin-audio input[type=range] {accent-color:#70AED7}
+.cabin-audio-actions button[aria-pressed=true] {background:#DBF2E7;border-color:#A8D0BB;color:#3E7D65}.cabin-audio-notice {color:#A57B34}

@@ -1,0 +1,91 @@
+{
+  "build": "production preview",
+  "service": "loopback-only test fixtures",
+  "checks": [
+    "本地代理",
+    "浏览器直连",
+    "游戏存档导出排除凭证",
+    "真实超时后离线回复"
+  ],
+  "received": [
+    {
+      "mode": "proxy",
+      "kind": "test",
+      "path": "/v1/chat/completions",
+      "method": "POST",
+      "authorized": true
+    },
+    {
+      "mode": "proxy",
+      "kind": "chat",
+      "path": "/v1/chat/completions",
+      "method": "POST",
+      "authorized": true
+    },
+    {
+      "mode": "direct",
+      "kind": "test",
+      "path": "/v1/chat/completions",
+      "method": "POST",
+      "authorized": true
+    },
+    {
+      "mode": "direct",
+      "kind": "chat",
+      "path": "/v1/chat/completions",
+      "method": "POST",
+      "authorized": true
+    },
+    {
+      "mode": "direct",
+      "kind": "chat",
+      "path": "/v1/chat/completions",
+      "method": "POST",
+      "authorized": true
+    }
+  ],
+  "longReply": {
+    "fixtureDelaySeconds": 11.5,
+    "observedSeconds": 12.62,
+    "fullReplyCharacters": 215,
+    "bubbleCharacters": 58,
+    "wholeReplyMatches": true,
+    "bubbleExcerptMatches": true
+  },
+  "timeoutSeconds": 25.9,
+  "pageErrors": 0,
+  "sameOriginHosts": {
+    "localhost": 200,
+    "127.0.0.1": 200,
+    "10.0.0.2": 200,
+    "172.16.0.1": 200,
+    "172.31.255.1": 200,
+    "192.168.1.2": 200
+  },
+  "rejectedRequestStatus": {
+    "different origin": 403,
+    "cross-site fetch": 403,
+    "public address": 403
+  },
+  "blockedRequestsReachedUpstream": 0,
+  "sameOriginRedirects": [
+    {
+      "status": 301,
+      "completionStatus": 200,
+      "method": "POST",
+      "bodyAndAuthorizationPreserved": true
+    },
+    {
+      "status": 307,
+      "completionStatus": 200,
+      "method": "POST",
+      "bodyAndAuthorizationPreserved": true
+    },
+    {
+      "status": 308,
+      "completionStatus": 200,
+      "method": "POST",
+      "bodyAndAuthorizationPreserved": true
+    }
+  ]
+}

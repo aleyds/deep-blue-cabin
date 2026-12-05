@@ -1,0 +1,446 @@
+{
+  "url": "http://127.0.0.1:5186",
+  "time": "2026-11-26T01:15:41.762974+08:00",
+  "version": "V3.4",
+  "screenshots": {
+    "playtest-galgame-dialogue.jpg": {
+      "bytes": 96732,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "playtest-manual-save.jpg": {
+      "bytes": 86308,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "playtest-gallery-replay-dialogue.jpg": {
+      "bytes": 100356,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "playtest-work-vignette.jpg": {
+      "bytes": 158144,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "playtest-work-stamp.jpg": {
+      "bytes": 138182,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "playtest-ai-tools.jpg": {
+      "bytes": 104580,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "playtest-galgame-dialogue-mobile.jpg": {
+      "bytes": 56403,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    "playtest-manual-save-mobile.jpg": {
+      "bytes": 54981,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    "playtest-gallery-replay-dialogue-mobile.jpg": {
+      "bytes": 57088,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    "playtest-work-vignette-mobile.jpg": {
+      "bytes": 42259,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    "playtest-work-stamp-mobile.jpg": {
+      "bytes": 59441,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    "playtest-ai-tools-mobile.jpg": {
+      "bytes": 45886,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    "playtest-voice-settings.jpg": {
+      "bytes": 125994,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "playtest-chat-voice.jpg": {
+      "bytes": 92706,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "playtest-voice-settings-mobile.jpg": {
+      "bytes": 47011,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    "playtest-chat-voice-mobile.jpg": {
+      "bytes": 40816,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ]
+    }
+  },
+  "passed": true,
+  "baselineDesktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "branchSaveLoad": {
+      "midLine": {
+        "id": "ch01_morning",
+        "index": 0,
+        "typed": 2,
+        "answer": null
+      },
+      "choicesRestored": true,
+      "secondChoice": 1,
+      "autoIsolated": true
+    },
+    "galleryReplay": {
+      "active3d": true,
+      "rewardFree": true
+    },
+    "work": {
+      "coins": 56,
+      "energyCost": 12,
+      "minutes": 30,
+      "chapterAfterCollect": true
+    },
+    "night": {
+      "closed": true,
+      "fullEnergyStayedAsleep": true,
+      "morning": "07:00"
+    },
+    "offlineTools": {
+      "chips": 4,
+      "realStateChanged": true
+    },
+    "consoleErrors": []
+  },
+  "baselineMobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "branchSaveLoad": {
+      "midLine": {
+        "id": "ch01_morning",
+        "index": 0,
+        "typed": 7,
+        "answer": null
+      },
+      "choicesRestored": true,
+      "secondChoice": 1,
+      "autoIsolated": true
+    },
+    "galleryReplay": {
+      "active3d": true,
+      "rewardFree": true
+    },
+    "work": {
+      "coins": 56,
+      "energyCost": 12,
+      "minutes": 30,
+      "chapterAfterCollect": true
+    },
+    "night": {
+      "closed": true,
+      "fullEnergyStayedAsleep": true,
+      "morning": "07:00"
+    },
+    "offlineTools": {
+      "chips": 4,
+      "realStateChanged": true
+    },
+    "consoleErrors": []
+  },
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "titleGreetings": {
+      "ordinary": 7,
+      "shy": true
+    },
+    "storyVoice": {
+      "realWaveform": true,
+      "continuedAfterTextSkip": true,
+      "replay": true,
+      "autoWaited": true,
+      "breathingPauseMs": 414,
+      "mouthStates": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "decodedPack": {
+      "count": 69,
+      "durationRangeSeconds": [
+        1.881,
+        9.221
+      ]
+    },
+    "allStoryLines": {
+      "mappedAndPlayed": 45,
+      "chapters": 5,
+      "bothReplies": true
+    },
+    "workVoice": {
+      "jobs": 4,
+      "keyboardReplayDidNotCollect": true
+    },
+    "roomVoice": {
+      "feeding": true,
+      "petting": null,
+      "pettingProbe": "development projection verified separately"
+    },
+    "chatTts": {
+      "automaticRequests": 0,
+      "clickedRequests": 1,
+      "cachedReplayRequests": 0,
+      "keyExcludedFromSave": true,
+      "closedStoppedVoice": true,
+      "service": "local route fixture"
+    },
+    "singleVoice": {
+      "maximumActive": 1,
+      "started": 90,
+      "stopped": 90,
+      "bgmDuckFactor": 0.75
+    },
+    "consoleErrors": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "titleGreetings": {
+      "ordinary": 3,
+      "shy": true
+    },
+    "storyVoice": {
+      "realWaveform": true,
+      "continuedAfterTextSkip": true,
+      "replay": true,
+      "autoWaited": true,
+      "breathingPauseMs": 419,
+      "mouthStates": [
+        "1",
+        "2"
+      ]
+    },
+    "workVoice": {
+      "jobs": 1,
+      "keyboardReplayDidNotCollect": true
+    },
+    "roomVoice": {
+      "feeding": true,
+      "petting": null,
+      "pettingProbe": "development projection verified separately"
+    },
+    "chatTts": {
+      "automaticRequests": 0,
+      "clickedRequests": 1,
+      "cachedReplayRequests": 0,
+      "keyExcludedFromSave": true,
+      "closedStoppedVoice": true,
+      "service": "local route fixture"
+    },
+    "singleVoice": {
+      "maximumActive": 1,
+      "started": 13,
+      "stopped": 13,
+      "bgmDuckFactor": 0.75
+    },
+    "consoleErrors": []
+  },
+  "verification": {
+    "verifiedAt": "2026-11-26T01:25:59.631329+08:00",
+    "unitTests": {
+      "command": "pnpm.cmd test",
+      "filesPassed": 24,
+      "testsPassed": 344,
+      "failed": 0
+    },
+    "typecheck": {
+      "command": "tsc --noEmit (pnpm.cmd build)",
+      "passed": true
+    },
+    "build": {
+      "command": "pnpm.cmd build",
+      "passed": true,
+      "productionBundle": "/assets/index-BNic4TyE.js",
+      "previewVersion": "0.3.4",
+      "sourceIsCurrent": true,
+      "bundleSha256": "5ea97afdaf00cd3ec7cda4fdc9353dd301c9845a748138dd640aa9b367eed863"
+    },
+    "browser": {
+      "url": "http://127.0.0.1:5186",
+      "voiceCommand": "python -X utf8 tests/e2e/v34_acceptance.py http://127.0.0.1:5186 --voice-only",
+      "exitCode": 0,
+      "baseline": "both production baseline exercises passed; checkpoint retained",
+      "consoleErrors": []
+    },
+    "assets": {
+      "localMp3Files": 69,
+      "totalBytes": 3005025,
+      "validHeaders": true,
+      "browserDecoded": 69,
+      "storyLinesPlayed": 45,
+      "jobs": 4,
+      "titleGreetings": 8,
+      "barks": 12
+    },
+    "preservation": {
+      "checked": 121,
+      "byteIdentical": 115,
+      "voiceUiIncrementFiles": [
+        "src\\ui\\story\\LivePortrait.tsx",
+        "src\\ui\\story\\portraitMesh.ts",
+        "src\\ui\\story\\story.css",
+        "src\\ui\\story\\StoryStage.tsx",
+        "src\\ui\\work\\work-stage.css",
+        "src\\ui\\work\\WorkStageModal.tsx"
+      ],
+      "allCoreBridgeUnchanged": true,
+      "portraitFramesUnchanged": true,
+      "layeredCelFunctionUnchanged": true,
+      "workCanvasUnchanged": true,
+      "workMotionUnchanged": true,
+      "existingWorkCssPreserved": true,
+      "shaders": {
+        "vertexShader": {
+          "unchanged": true,
+          "sha256": "ffc1a274feb7eef873bd39714e63479361070aed68d61edc0a7381bad0f06048"
+        },
+        "fragmentShader": {
+          "unchanged": true,
+          "sha256": "2b3a72afee8da7e57b1ee2a0545a501aa651d0b6de66f99ee21746f3b86558db"
+        }
+      },
+      "allLocalAssetsUnchanged": true
+    },
+    "contracts": {
+      "filesChecked": 8,
+      "baselineElements": 73,
+      "baselineAttributes": 99,
+      "currentAttributes": 111,
+      "method": "TypeScript JSX AST",
+      "missingOrChanged": [],
+      "dataSpeakingRemainsBoolean": true
+    },
+    "voiceFallback": {
+      "unitTestsPassed": 99,
+      "webAudioRms": true,
+      "htmlAudioFallback": true,
+      "mutedSettles": true,
+      "ownerScopedStop": true,
+      "loadingTimeout": true,
+      "bgmDuckFactor": 0.75,
+      "bgmRestoreMs": 400,
+      "defaultVoiceVolume": 0.88,
+      "volumePersisted": true
+    },
+    "portraitBrowser": {
+      "realLocalMp3": true,
+      "peakLevel": 0.994,
+      "distinctRmsLevels": 24,
+      "earlyFullTextKeepsSpeaking": true,
+      "naturalEndClosesMouth": true,
+      "autoEndPauseMs": 420,
+      "meshStates": [
+        0,
+        1,
+        2
+      ],
+      "layeredSingleOpaqueMouth": true,
+      "closingMemoryDoesNotReplay": true,
+      "loadReplaysCurrentLine": true,
+      "consoleErrors": []
+    },
+    "developmentRoomInteractions": {
+      "url": "http://127.0.0.1:5192",
+      "actualCharacterClick": true,
+      "petMp3Requests": 1,
+      "feedMp3Requests": 1,
+      "autoCloseBagKeepsVoice": true,
+      "feedPeakLevel": 0.993136955,
+      "fullBellyRefusalAddsNoVoice": true,
+      "consoleErrors": []
+    },
+    "tts": {
+      "defaultDisabled": true,
+      "automaticRequests": 0,
+      "firstClickRequests": 1,
+      "sameSentenceRepeatRequests": 0,
+      "cancelOnClose": true,
+      "lateResponseDoesNotPlay": true,
+      "credentialsExcludedFromGameSave": true,
+      "service": "local MP3 route fixture",
+      "realFishServiceValidated": false,
+      "devPreviewProxyConfigured": true
+    },
+    "screenshots": {
+      "count": 16,
+      "quality": 80,
+      "maxBytes": 158144,
+      "allUnder350000Bytes": true
+    }
+  }
+}

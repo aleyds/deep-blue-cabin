@@ -1,0 +1,107 @@
+{
+  "url": "http://127.0.0.1:5192",
+  "generated": "2026-11-25T19:28:56.688733+08:00",
+  "checks": {
+    "desktop.boot": {
+      "passed": true,
+      "loadedGlb": [
+        "amber_lamp.glb",
+        "cloud_chair.glb",
+        "dafeiyu.glb",
+        "oak_desk.glb",
+        "oak_nightstand.glb",
+        "sleeping_quilt.glb",
+        "whale_bed.glb"
+      ],
+      "objects": 17
+    },
+    "desktop.atmospheres": {
+      "passed": true,
+      "day": {
+        "file": "playtest-day.jpg",
+        "bytes": 109009,
+        "centerRgbStd": 39.37
+      },
+      "night": {
+        "file": "playtest-night.jpg",
+        "bytes": 111905,
+        "centerRgbStd": 34.06
+      },
+      "close": {
+        "file": "playtest-close.jpg",
+        "bytes": 165858,
+        "centerRgbStd": 50.41
+      },
+      "dayNightMeanPixelDifference": 79.13,
+      "roofMarginPx": 47.5,
+      "outsideLuminanceDay": 220.0,
+      "outsideLuminanceNight": 49.0
+    },
+    "desktop.character": {
+      "passed": true,
+      "sleepSurfaceTriangles": 13181,
+      "standingMeshHidden": true,
+      "sleepPetReturnedToSleep": true,
+      "wakeInline": true,
+      "earnedCoins": 1,
+      "sleep": {
+        "file": "playtest-sleep.jpg",
+        "bytes": 125957,
+        "centerRgbStd": 50.65
+      }
+    },
+    "desktop.shop": {
+      "passed": true,
+      "price": 12,
+      "hungerBefore": 71.1,
+      "hungerAfter": 89.1
+    },
+    "desktop.focus": {
+      "passed": true,
+      "durationMinutes": 15,
+      "wallClockDeadlineSurvivedReload": true,
+      "remainingAfterReload": "14:58",
+      "cancelClearsTimer": true
+    },
+    "desktop.chatbot": {
+      "passed": true,
+      "offlineReply": "窗边有一块阳光，分你一半。"
+    },
+    "desktop.construction": {
+      "passed": true,
+      "collisionRejected": true,
+      "reloadedPosition": {
+        "id": "nightstand",
+        "kind": "oak_nightstand",
+        "rot": 2,
+        "x": 2,
+        "z": 6
+      },
+      "draggedTo": [
+        3,
+        6
+      ],
+      "explicitCommit": true,
+      "overheadHidden": true,
+      "ribbon": {
+        "file": "playtest-build-ribbon.jpg",
+        "bytes": 109180,
+        "centerRgbStd": 39.77
+      }
+    },
+    "desktop.wall_and_surface": {
+      "passed": true,
+      "wallSwitched": "right",
+      "occupiedSlotRejected": true,
+      "newSlot": "desk.left",
+      "storedWithParent": [
+        "computer",
+        "succulent"
+      ]
+    }
+  },
+  "consoleErrors": {
+    "desktop": []
+  },
+  "evidence": "Player actions via pointer, buttons or file import. The engine debug API is read-only."
+}

@@ -1,0 +1,33 @@
+.work-board,.bond-journal{display:grid;gap:12px;min-width:0}
+.work-summary,.work-summary span,.work-snack,.work-snack button,.job-active-heading,.job-costs,.job-costs span,.job-pay,.job-pay span,.job-accept,.bond-heading{display:flex;align-items:center}
+.work-summary{justify-content:space-between;gap:10px;font-size:13px;color:#eff7ff}.work-summary span,.work-snack button,.job-active-heading{gap:7px}
+.work-summary svg{width:16px;height:16px}.work-summary span:last-child{color:var(--accent-sun)}
+.job-list{display:grid;gap:8px}.job-entry{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:9px;padding:11px 9px;border:1px solid #e2f2ff60;border-radius:18px;background:#2e4a6d59}
+.job-marker,.bond-stamp{display:grid;place-items:center;width:40px;height:44px;border-radius:15px;color:#d0f2eb;background:#769f963b}
+.tone-jellyfish_radio .job-marker{color:#e7d1f5;background:#a18fac44}.tone-seabed_illust .job-marker{color:#ffd3c6;background:#b38a7e44}.tone-tide_patisserie .job-marker{color:#ffe3ab;background:#b29a5f44}
+.job-copy h3,.job-active h3,.bond-journal h3{margin:0;font-size:14px;line-height:1.45}.job-costs,.job-pay{flex-wrap:wrap;gap:4px 9px;margin-top:3px;font-size:11px;color:#e0ecf8}
+.job-costs span,.job-pay span{gap:3px;white-space:nowrap}.job-costs svg,.job-pay svg{width:12px;height:12px}.job-pay{color:#ffe2a5}.job-pay span:nth-child(2){color:#ffd4e3}
+.job-accept,.work-snack button{border-radius:999px;padding:6px 9px;gap:3px;min-height:30px;border:1px solid #e7f7ff8c;background:#9bbdb849;color:#fff;font-size:12px}
+.job-reason{grid-column:2/-1;color:#ffe1c5;font-size:11px}.job-accept:disabled{opacity:.78;background:#4d607477}
+.work-snack{justify-content:space-between;gap:8px;font-size:12px;color:#ffe8d6}.job-active{padding:0 0 10px;border-bottom:1px solid #e9f4ff4d}
+.job-active-heading output{margin-left:auto;font-size:12px;color:#ffe2a5;white-space:nowrap}.job-active .soft-btn{margin:8px 0 0 auto;padding:4px 9px;font-size:11px}
+.bond-heading{flex-wrap:wrap;gap:9px}.bond-stamp{color:#ffd4dd;background:#cf94ac3d}.bond-heading small,.bond-record small{font-size:11px;color:#ffe2ae}.bond-heading span{margin-left:auto;font-size:12px;color:#e5f3ff}.bond-heading progress{margin:0}
+.bond-records{display:grid}.bond-record{display:grid;grid-template-columns:27px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid #ddf0ff42}
+.bond-symbol{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;color:#cdede6;background:#a9c5c530}.bond-symbol svg{width:14px;height:14px}
+.bond-record.locked .bond-symbol{color:#dde6f0;background:#8192a336}.bond-record p{font-size:12px;color:#dce8f7;line-height:1.5;margin:3px 0 0}.bond-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+@media(max-width:365px){.job-entry{grid-template-columns:30px minmax(0,1fr) auto;gap:6px}.job-marker{width:29px;height:34px}.job-marker svg{width:18px}.job-accept{padding:5px 6px;font-size:11px}}
+
+/* V3.3 海风委托与羁绊绘本 */
+.work-summary,.work-snack,.job-costs,.bond-heading span,.bond-record p {color:var(--ink-secondary)}
+.work-summary span:last-child,.job-pay,.job-active-heading output {color:#A87825}.job-pay span:nth-child(2) {color:#B4557B}
+.work-summary .ui-sprite {width:22px;height:22px}.job-pay .ui-sprite {width:18px;height:18px}
+.job-entry {background:#FFFFFF;border:2px solid #D5E6F7;box-shadow:0 3px 0 #BFD6EE}
+.job-marker {background:#DCF1E9;color:#558B79}.tone-jellyfish_radio .job-marker{background:#E9DFF5;color:#826D9D}
+.tone-seabed_illust .job-marker{background:#FBE6DF;color:#B27B66}.tone-tide_patisserie .job-marker{background:#FFF0CD;color:#AD852D}
+.cabin .job-accept:disabled {background:#EDF1F6;color:#6F8197;--button-lip:#B9C8D8}
+.job-reason {color:#986548}.job-active {border-color:#CEE0F1}.work-snack button{color:#416D65;background:#E2F5ED;border:1.5px solid #B4DACC;box-shadow:0 3px 0 #A1CCBA}
+.work-closed {background:#EEF1FB;color:#596B8D;border:1.5px solid #BCCCE5;box-shadow:0 3px 0 #BDD0E7}
+.bond-stamp {background:#FFE7EF;box-shadow:0 3px 0 #E4BAC9}.bond-stamp .ui-sprite {width:35px;height:35px}
+.bond-heading small,.bond-record small {color:#AF7C31}.bond-record{border-color:#D6E5F2}.bond-symbol{background:#E1F2EB;color:#548775}
+.bond-record.locked .bond-symbol{background:#EDF1F6;color:#879AAF}
+.bond-actions button {background:#EEF7FF;border:1.5px solid #C4DCEF;box-shadow:0 2px 0 #B6D1E7;color:#466F97}

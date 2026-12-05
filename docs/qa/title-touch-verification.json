@@ -1,0 +1,127 @@
+{
+  "url": "http://127.0.0.1:5186",
+  "testedAt": "2026-11-25T20:05:35.539300+08:00",
+  "checks": {
+    "1440x900": {
+      "input": "mouse",
+      "points": [
+        {
+          "x": 847.5469466238877,
+          "y": 362.83397359193424,
+          "error": 4.327781939741609e-05,
+          "filter": "none"
+        },
+        {
+          "x": 819.3303813146965,
+          "y": 489.6564587325323,
+          "error": 2.9385105333820134e-05,
+          "filter": "none"
+        },
+        {
+          "x": 1089.2825924840076,
+          "y": 553.34838776927,
+          "error": 4.1932433712480675e-05,
+          "filter": "none"
+        }
+      ],
+      "keyboardPlushAnchor": true,
+      "threeTapLine": true,
+      "greetingLifetimeMs": 3205,
+      "nonrepeating": true,
+      "bubbleBounds": {
+        "menu": 0,
+        "face": 0,
+        "logo": 0,
+        "inside": true
+      },
+      "firstMotes": 6,
+      "symbols": [
+        "♡",
+        "♪",
+        "✦"
+      ],
+      "maxHalo": 0.20997843851855194,
+      "ringStrokes": 0,
+      "boxMounts": 2,
+      "backgroundScaleRate": 0.0036172695449153756,
+      "chimes": [
+        523,
+        587,
+        659,
+        784,
+        880
+      ],
+      "pearl": "rgba(255, 252, 246, 0.86)",
+      "screenshot": {
+        "file": "playtest-title-touch.jpg",
+        "bytes": 169241,
+        "quality": 80
+      }
+    },
+    "390x844": {
+      "input": "touch",
+      "points": [
+        {
+          "x": 847.8814092616269,
+          "y": 362.5645445429682,
+          "error": 7.693115847773729e-06,
+          "filter": "none"
+        },
+        {
+          "x": 819.8640748574074,
+          "y": 490.30832470701614,
+          "error": 4.58004459213238e-06,
+          "filter": "none"
+        },
+        {
+          "x": 899.1204970995057,
+          "y": 398.9230404958346,
+          "error": 1.3921073680593242e-05,
+          "filter": "none"
+        }
+      ],
+      "keyboardPlushAnchor": true,
+      "threeTapLine": true,
+      "greetingLifetimeMs": 3201,
+      "nonrepeating": true,
+      "bubbleBounds": {
+        "menu": 0,
+        "face": 0,
+        "logo": 0,
+        "inside": true
+      },
+      "firstMotes": 8,
+      "symbols": [
+        "♡",
+        "♪",
+        "✦"
+      ],
+      "maxHalo": 0.20999681038522766,
+      "ringStrokes": 0,
+      "boxMounts": 2,
+      "backgroundScaleRate": 0.003187721369567503,
+      "chimes": [
+        523,
+        587,
+        659,
+        784,
+        880
+      ],
+      "pearl": "rgba(255, 252, 246, 0.86)",
+      "screenshot": {
+        "file": "playtest-title-touch-mobile.jpg",
+        "bytes": 55120,
+        "quality": 80
+      }
+    }
+  },
+  "audioArpeggios": {
+    "coldNew": 1,
+    "continue": 1,
+    "load": 1,
+    "fullSlotCancelled": 0,
+    "fullSlotConfirmed": 1
+  },
+  "errors": [],
+  "passed": true
+}

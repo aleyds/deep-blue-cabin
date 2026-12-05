@@ -1,0 +1,532 @@
+{
+  "url": "http://127.0.0.1:5186",
+  "time": "2026-11-26T00:21:02.215982+08:00",
+  "version": "V3.3",
+  "screenshots": {
+    "playtest-galgame-dialogue.jpg": {
+      "bytes": 101511,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-manual-save.jpg": {
+      "bytes": 86288,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-gallery-replay-dialogue.jpg": {
+      "bytes": 99793,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-work-vignette.jpg": {
+      "bytes": 162006,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-work-stamp.jpg": {
+      "bytes": 143366,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-ai-tools.jpg": {
+      "bytes": 106805,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-galgame-dialogue-mobile.jpg": {
+      "bytes": 56955,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-manual-save-mobile.jpg": {
+      "bytes": 55088,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-gallery-replay-dialogue-mobile.jpg": {
+      "bytes": 56549,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-work-vignette-mobile.jpg": {
+      "bytes": 42543,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-work-stamp-mobile.jpg": {
+      "bytes": 60276,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-ai-tools-mobile.jpg": {
+      "bytes": 45881,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-title.jpg": {
+      "bytes": 132727,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-day.jpg": {
+      "bytes": 88473,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-shop.jpg": {
+      "bytes": 85248,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-work-panel.jpg": {
+      "bytes": 86517,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-night.jpg": {
+      "bytes": 93126,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-build-ribbon.jpg": {
+      "bytes": 94697,
+      "quality": 80,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "format": "JPEG"
+    },
+    "playtest-title-mobile.jpg": {
+      "bytes": 53415,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-day-mobile.jpg": {
+      "bytes": 40382,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-shop-mobile.jpg": {
+      "bytes": 37763,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-work-panel-mobile.jpg": {
+      "bytes": 39633,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-night-mobile.jpg": {
+      "bytes": 44921,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "playtest-build-ribbon-mobile.jpg": {
+      "bytes": 46691,
+      "quality": 80,
+      "dimensions": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    }
+  },
+  "composition": {
+    "desktop": {
+      "art": [
+        -242.81597900390625,
+        -50.399993896484375,
+        1459.199951171875,
+        820.800048828125
+      ],
+      "paper": [
+        796.484375,
+        103.765625,
+        440,
+        512.46875
+      ],
+      "blur": "none",
+      "paperBlur": "none",
+      "transform": "matrix(1.14, 0, 0, 1.14, -153.216, 0)",
+      "seal": "/assets/ui/sprites/seal_whale_complete.webp",
+      "text": "海风委托手账笺\n海洋馆图鉴校对 · 今日出勤记录\n委托达成\n金币报酬\n+56\n羁绊经验 +10\nLv.2\n\n🎉 羁绊升至 Lv.2！\n\n「校对完啦！原来翻车鱼小时候只有米粒那么大～」\n\n收下报酬"
+    },
+    "mobile": {
+      "art": [
+        0,
+        67.4921875,
+        390,
+        219.484375
+      ],
+      "paper": [
+        0,
+        354.46875,
+        390,
+        489.515625
+      ],
+      "blur": "none",
+      "paperBlur": "none",
+      "transform": "matrix(1, 0, 0, 1, -195, -109.742)",
+      "seal": "/assets/ui/sprites/seal_whale_complete.webp",
+      "text": "海风委托手账笺\n海洋馆图鉴校对 · 今日出勤记录\n委托达成\n金币报酬\n+56\n羁绊经验 +10\nLv.2\n\n🎉 羁绊升至 Lv.2！\n\n「校对完啦！原来翻车鱼小时候只有米粒那么大～」\n\n收下报酬"
+    }
+  },
+  "baselineDesktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "branchSaveLoad": {
+      "midLine": {
+        "id": "ch01_morning",
+        "index": 0,
+        "typed": 3,
+        "answer": null
+      },
+      "choicesRestored": true,
+      "secondChoice": 1,
+      "autoIsolated": true
+    },
+    "galleryReplay": {
+      "active3d": true,
+      "rewardFree": true
+    },
+    "work": {
+      "coins": 56,
+      "energyCost": 12,
+      "minutes": 30,
+      "chapterAfterCollect": true
+    },
+    "night": {
+      "closed": true,
+      "fullEnergyStayedAsleep": true,
+      "morning": "07:00"
+    },
+    "offlineTools": {
+      "chips": 4,
+      "realStateChanged": true
+    },
+    "consoleErrors": []
+  },
+  "baselineMobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "branchSaveLoad": {
+      "midLine": {
+        "id": "ch01_morning",
+        "index": 0,
+        "typed": 7,
+        "answer": null
+      },
+      "choicesRestored": true,
+      "secondChoice": 1,
+      "autoIsolated": true
+    },
+    "galleryReplay": {
+      "active3d": true,
+      "rewardFree": true
+    },
+    "work": {
+      "coins": 56,
+      "energyCost": 12,
+      "minutes": 30,
+      "chapterAfterCollect": true
+    },
+    "night": {
+      "closed": true,
+      "fullEnergyStayedAsleep": true,
+      "morning": "07:00"
+    },
+    "offlineTools": {
+      "chips": 4,
+      "realStateChanged": true
+    },
+    "consoleErrors": []
+  },
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "collectClosedMs": 125,
+    "coinBurst": {
+      "count": 8,
+      "walletBounced": true,
+      "cleanup": true
+    },
+    "bondLevelUp": {
+      "confetti": 20,
+      "hearts": 5,
+      "cleanup": true
+    },
+    "focusReward": {
+      "count": 6,
+      "coins": 75,
+      "naturalDeadline": true
+    },
+    "juiceEvents": [
+      "tapSparkle",
+      "tapSparkle",
+      "purchase",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "stamp",
+      "tapSparkle",
+      "coinBurst",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "bondLevelUp",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "coinBurst",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle"
+    ],
+    "consoleErrors": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "collectClosedMs": 125,
+    "coinBurst": {
+      "count": 8,
+      "walletBounced": true,
+      "cleanup": true
+    },
+    "bondLevelUp": {
+      "confetti": 20,
+      "hearts": 5,
+      "cleanup": true
+    },
+    "focusReward": {
+      "count": 6,
+      "coins": 75,
+      "naturalDeadline": true
+    },
+    "juiceEvents": [
+      "tapSparkle",
+      "tapSparkle",
+      "purchase",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "stamp",
+      "tapSparkle",
+      "coinBurst",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "bondLevelUp",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "coinBurst",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle",
+      "tapSparkle"
+    ],
+    "consoleErrors": []
+  },
+  "passed": true,
+  "verification": {
+    "verifiedAt": "2026-11-26T00:24:03.429256+08:00",
+    "unitTests": {
+      "command": "pnpm.cmd test",
+      "filesPassed": 20,
+      "testsPassed": 223,
+      "failed": 0
+    },
+    "typecheck": {
+      "command": "tsc --noEmit (via pnpm.cmd build)",
+      "passed": true
+    },
+    "build": {
+      "command": "pnpm.cmd build",
+      "passed": true,
+      "productionBundle": "/assets/index-5xDbl2Ch.js",
+      "productionStyle": "/assets/index-C_BFT-sS.css",
+      "bundleSha256": "c4b8e3d3b27c457ac3f3ada1c7e3f3b8a50bc0b0874066b6702094e8ff4f0fd2",
+      "sourceIsCurrent": true,
+      "previewServesVersion": "0.3.3"
+    },
+    "browser": {
+      "command": "python tests/e2e/v33_acceptance.py http://127.0.0.1:5186",
+      "exitCode": 0,
+      "desktop": [
+        1280,
+        720
+      ],
+      "mobile": [
+        390,
+        844
+      ],
+      "consoleErrors": []
+    },
+    "effects": {
+      "report": "v33-juice.json",
+      "command": "python tests/e2e/v33_juice.py http://127.0.0.1:5192",
+      "scenarios": [
+        "normal",
+        "reduced",
+        "no-popover"
+      ],
+      "passed": true,
+      "nativeDialogClickPassed": true,
+      "unmountedTimers": 0,
+      "unmountedRafs": 0,
+      "consoleErrors": []
+    },
+    "preservation": {
+      "checked": 35,
+      "matched": 35,
+      "coreBridgeCamera": 9,
+      "renderers": 5,
+      "jobFrames": 8,
+      "portraitFrames": 7,
+      "sprites": 6,
+      "mismatches": []
+    },
+    "contracts": {
+      "filesChecked": 21,
+      "baselineElements": 153,
+      "baselineAttributes": 204,
+      "currentSyntacticAttributes": 210,
+      "method": "TypeScript JSX AST; whitespace-normalized expressions; decorative SVG replacement checked against UiSprite aria-hidden=true",
+      "missingOrChanged": []
+    },
+    "maximumBond": {
+      "xp": 250,
+      "level": 5,
+      "modes": [
+        "normal",
+        "reduced"
+      ],
+      "progress": [
+        1,
+        1
+      ],
+      "starPosition": "100%",
+      "mobileCollectButtonY": [
+        769,
+        818
+      ],
+      "consoleErrors": []
+    },
+    "screenshots": {
+      "count": 24,
+      "quality": 80,
+      "maxBytes": 162006,
+      "limitBytes": 350000,
+      "allUnderLimit": true
+    }
+  }
+}

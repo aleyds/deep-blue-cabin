@@ -1,0 +1,58 @@
+{
+  "url": "http://127.0.0.1:5186",
+  "time": "2026-11-25T20:07:19.606594+08:00",
+  "screenshots": {
+    "dialogue": {
+      "file": "playtest-galgame-dialogue.jpg",
+      "bytes": 105261,
+      "quality": 80
+    },
+    "work": {
+      "file": "playtest-work-panel.jpg",
+      "bytes": 116909,
+      "quality": 80
+    },
+    "event": {
+      "file": "playtest-event-cg.jpg",
+      "bytes": 170528,
+      "quality": 80
+    },
+    "gallery": {
+      "file": "playtest-title-gallery.jpg",
+      "bytes": 183746,
+      "quality": 80
+    }
+  },
+  "consoleErrors": [],
+  "firstBranch": "A\n有你在，小屋一点也不空呀",
+  "paidJob": {
+    "coins": 56,
+    "xp": 30,
+    "jobsCompleted": 1
+  },
+  "secondBranch": "B\n小心烫嘴，要不要帮你吹吹？",
+  "gallery": {
+    "collected": 5,
+    "rewardFreeReplay": true,
+    "wallpaperPersisted": true,
+    "resetWallpaper": true
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "dock": [
+      "建造",
+      "商店",
+      "背包",
+      "兼职",
+      "专注",
+      "聊天"
+    ],
+    "singleRow": true,
+    "menuTouchTargets": 5,
+    "scrollWidth": 390
+  },
+  "passed": true
+}
