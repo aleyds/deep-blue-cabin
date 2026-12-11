@@ -1,9 +1,12 @@
 import { useEffect,useRef,useState,useSyncExternalStore } from 'react'
-import {Armchair,Check,Clock3,Cookie,FlaskConical,Gem,Heart,Lamp,LoaderCircle,MessageSquare,Mic,MicOff,Music2,PanelTopClose,PanelTopOpen,ScanFace,Send,ShoppingBag,Sun,Volume2} from 'lucide-react'
+import {Armchair,Check,ChevronRight,Clock3,Cookie,FlaskConical,Gem,Heart,Lamp,LoaderCircle,MessageSquare,Mic,MicOff,Music2,NotebookPen,PanelTopClose,PanelTopOpen,ScanFace,Send,ShoppingBag,Sun,Volume2} from 'lucide-react'
 import type {ToolTrace} from '../core/ai/cabinTools'
 import * as store from '../bridge/gameStore'
 import {testConnection,type AiSettings,type Line} from '../core/ai/aiClient'
 import type {SlotId} from '../core/memorySlots'
+import {roomThemeCatalog} from '../data/roomThemeCatalog'
+import {APP_VERSION} from '../data/changelog'
+import type {ReleaseNotesEntryProps} from './ReleaseNotesModal'
 import {AudioSettings} from './title/AudioSettings'
 import {MemorySlots} from './title/MemorySlots'
 import {voicePlayer} from '../engine/audio/voicePlayer'
@@ -225,7 +228,9 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
   )
 }
 
-export function SettingsPanel({v,onLoad,onCreate}:{v:store.Snapshot;onLoad:(id:SlotId)=>void;onCreate:(id:SlotId)=>void}){
+export function SettingsPanel({v,onLoad,onCreate,onOpenReleaseNotes,releaseNotesUnread}:{
+  v:store.Snapshot;onLoad:(id:SlotId)=>void;onCreate:(id:SlotId)=>void
+}&ReleaseNotesEntryProps){
   const [tab,setTab]=useState<'room'|'audio'|'ai'|'save'>('room')
   const [form,setForm]=useState<AiSettings>({...v.ai}),[testing,setTesting]=useState(false),[result,setResult]=useState('')
   const [confirm,setConfirm]=useState(false)
@@ -238,7 +243,23 @@ export function SettingsPanel({v,onLoad,onCreate}:{v:store.Snapshot;onLoad:(id:S
     {([['room','画面与小屋'],['audio','音频与 BGM'],['ai','AI 连接'],['save','记忆存档']] as const).map(([key,label])=><button type="button" key={key} aria-pressed={tab===key} onClick={()=>{setTab(key);setConfirm(false)}}>{label}</button>)}
   </div>
   {tab==='room'?<div className="settings-fields">
+    <button type="button" className="option-row settings-release-notes" aria-haspopup="dialog"
+      aria-description={releaseNotesUnread?'有未读更新':undefined} onClick={onOpenReleaseNotes}>
+      <NotebookPen size={20} aria-hidden="true"/><span>版本更新公告</span><small>v{APP_VERSION}</small>
+      {releaseNotesUnread&&<i className="release-notes-unread" aria-hidden="true"/>}
+      <ChevronRight size={16} aria-hidden="true"/>
+    </button>
     <label className="option-row"><Sun size={20}/><span>小屋氛围</span><select value={prefs.atmosphere} onChange={e=>store.dispatch({type:'prefs',patch:{atmosphere:e.target.value as typeof prefs.atmosphere}})}><option value="auto">自动</option><option value="day">晴昼</option><option value="dusk">黄昏</option><option value="night">深夜</option></select></label>
+    <fieldset className="room-theme-field">
+      <legend>小屋壁纸主题</legend>
+      <div className="room-theme-cards">{Object.values(roomThemeCatalog).map(theme=><button
+        type="button" key={theme.id} aria-pressed={(prefs.roomTheme??'classic')===theme.id} title={theme.description}
+        onClick={()=>store.dispatch({type:'prefs',patch:{roomTheme:theme.id}})}>
+        <span className="room-theme-swatch" aria-hidden="true" style={{background:`linear-gradient(148deg,${theme.preview[0]} 50%,${theme.preview[1]} 50%)`}}/>
+        {theme.name}
+      </button>)}</div>
+      <small>{roomThemeCatalog[prefs.roomTheme??'classic'].description}</small>
+    </fieldset>
     <label className="option-row"><Lamp size={20}/><span>床头灯</span><select value={prefs.lamp} onChange={e=>store.dispatch({type:'prefs',patch:{lamp:e.target.value as typeof prefs.lamp}})}><option value="auto">随氛围</option><option value="on">常亮</option><option value="off">熄灯</option></select></label>
     <label className="option-row"><ScanFace size={20}/><span>剧情立绘表现</span><select aria-label="剧情立绘表现" value={prefs.portraitMode??'mesh'} onChange={e=>store.dispatch({type:'prefs',patch:{portraitMode:e.target.value==='layered'?'layered':'mesh'}})}><option value="mesh">灵动 2.5D · Live2D（推荐）</option><option value="layered">经典原画（备用）</option></select></label>
     {([['plumbob','头顶棱晶',Gem],['autoTalk','自主聊天',MessageSquare]] as const).map(([key,label,I])=><label className="option-row" key={key}><I size={20}/><span>{label}{key==='autoTalk'&&<small>每次至少间隔 3 分钟</small>}</span><input type="checkbox" role="switch" checked={prefs[key]} onChange={()=>store.dispatch({type:'prefs',patch:{[key]:!prefs[key]}})}/></label>)}

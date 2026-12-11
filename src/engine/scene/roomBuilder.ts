@@ -1,5 +1,5 @@
 import { Group, MeshBasicMaterial, Scene } from 'three'
-import type { FurnitureKind, GameState, Phase, Placement } from '../../core/types'
+import type { FurnitureKind, GameState, Phase, Placement, RoomThemeId } from '../../core/types'
 import { footprint } from '../../core/gridSystem'
 import { furnitureCatalog } from '../../data/furnitureCatalog'
 import { AssetRegistry } from '../assets/modelRegistry'
@@ -7,6 +7,7 @@ import { plane, releaseInstance, releasePrimitives } from '../assets/primitives'
 import { contactTexture, disposePaints } from '../textures/textureFactory'
 import { buildArchitecture } from './architecture'
 import { bindingFor, LightingRig, type VisualBinding } from './lightingRig'
+import { WeatherEffects } from './weatherEffects'
 
 let worlds=0
 
@@ -66,14 +67,18 @@ export class RoomWorld {
   private readonly pending=new Set<Promise<void>>()
   private readonly failures=new Map<string,Error>()
   private readonly rig:LightingRig
+  private readonly weatherEffects:WeatherEffects
   private shell?:Group
-  private windowKey?:string
+  private shellKey?:string
+  private lastTheme?:RoomThemeId
+  private windowId?:string
   private lastRoom?:GameState['room']
   private closed=false
 
   constructor(private readonly scene:Scene){
     worlds++
     this.rig=new LightingRig(scene)
+    this.weatherEffects=new WeatherEffects(scene)
     this.roomObjects.name='CabinContents'
     scene.add(this.roomObjects)
   }
@@ -108,15 +113,19 @@ export class RoomWorld {
   }
 
   sync(state:GameState){
-    if(this.closed||this.lastRoom===state.room)return
-    this.lastRoom=state.room
-    const room=new Map(state.room.map(p=>[p.id,p]))
+    const theme=state.prefs.roomTheme??'classic'
+    const roomChanged=this.lastRoom!==state.room
+    if(this.closed||(!roomChanged&&this.lastTheme===theme))return
     const window=state.room.find(p=>p.kind==='window')
-    const key=window?[window.wall,window.x,window.z,window.rot].join(':'):''
-    if(this.windowKey!==key || !this.shell){
+    const key=window?[theme,window.wall,window.x,window.z,window.rot].join(':'):theme
+    if(this.shellKey!==key){
       if(this.shell)releaseInstance(this.shell)
-      this.shell=buildArchitecture(window);this.scene.add(this.shell);this.windowKey=key
+      this.shell=buildArchitecture(window,theme);this.scene.add(this.shell);this.shellKey=key
     }
+    this.lastTheme=theme
+    if(!roomChanged)return
+    this.lastRoom=state.room;this.windowId=window?.id
+    const room=new Map(state.room.map(p=>[p.id,p]))
     // Detach inter-object links first. Removing a table must not release a child reused in this update.
     for(const [id,root] of this.objects){
       const item=room.get(id)
@@ -132,6 +141,7 @@ export class RoomWorld {
 
   update(dtSeconds:number,elapsedSeconds:number,phase:Phase,state:GameState){
     this.sync(state)
+    this.weatherEffects.update(elapsedSeconds,state.prefs.weather??'clear',this.windowId===undefined?undefined:this.objects.get(this.windowId))
     this.rig.update(dtSeconds,elapsedSeconds,phase,state,this.bindings.values())
   }
 
@@ -139,7 +149,7 @@ export class RoomWorld {
     if(this.closed)return
     this.closed=true
     if(this.shell)releaseInstance(this.shell)
-    releaseInstance(this.roomObjects);this.rig.dispose()
+    releaseInstance(this.roomObjects);this.weatherEffects.dispose();this.rig.dispose()
     this.objects.clear();this.bindings.clear();this.failures.clear();this.kinds.clear()
     this.registry.dispose()
     worlds--

@@ -27,6 +27,7 @@ export function CgLightbox({ selected, unlocked, onClose }: { selected: CgId; un
     const ids = sequence.split(' ') as CgId[]
     function key(e: KeyboardEvent) {
       if (e.altKey || e.metaKey || e.ctrlKey) return
+      if (e.target instanceof Element && e.target.closest('dialog[open]')) return
       if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close.current(); return }
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault(); e.stopImmediatePropagation()

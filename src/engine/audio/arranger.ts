@@ -13,7 +13,7 @@ const tunes = {
   night: [72,79,76,83,81,76,74,71,69,76,72,79,76,74,71,67],
 }
 const hz=(midi:number)=>440*2**((midi-69)/12)
-export type SoundEffect = 'hover'|'click'|'panel'|'pet'|'enter'|'reward'|'stamp'|'coin'|'levelup'
+export type SoundEffect = 'hover'|'click'|'panel'|'pet'|'enter'|'reward'|'stamp'|'coin'|'levelup'|'chime'
 
 export class Arranger {
   private sand:AudioBuffer
@@ -112,6 +112,7 @@ export class Arranger {
     else if(effect==='panel'){this.tone(out,now,315,.32,.059,'sine',625,.045);this.tone(out,now+.06,485,.31,.030,'sine',715,.052)}
     else if(effect==='pet'){this.tone(out,now,337,.26,.086,'triangle',460,.03);this.tone(out,now+.16,458,.29,.067,'sine',386,.022)}
     else if(effect==='reward'){this.tone(out,now,hz(83),.27,.058,'sine');this.tone(out,now+.10,hz(90),.50,.057,'sine')}
+    else if(effect==='chime')this.titleChime(out,81)
     else if(effect==='stamp'){
       this.tone(out,now,135,.17,.115,'triangle',68,.005)
       this.tone(out,now+.014,880,.20,.042,'sine',660,.006)

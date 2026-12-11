@@ -175,6 +175,16 @@
 .title-secondary small {color:var(--ink-secondary);letter-spacing:0;font-size:10px}
 .title-secondary>svg {color:#6086AE}.title-memory-info {color:#ECF6FF}.title-version {background:#fffdf6e8;border:1.5px solid #C5DCEE;border-radius:15px;padding:5px 9px;color:var(--ink-secondary);text-shadow:none;box-shadow:0 3px 0 #9BBAD8}
 .title-version i {background:#B9CEE4}.title-bgm {background:var(--paper-bg);border:var(--paper-border);box-shadow:var(--paper-lip);color:var(--ink-primary)}
+.title-release-notes {
+  position:absolute;top:max(20px,env(safe-area-inset-top));right:max(4%,env(safe-area-inset-right));z-index:2;
+  display:flex;align-items:center;gap:7px;min-height:38px;padding:5px 11px;
+  border:1.5px solid #e6cb95;border-radius:12px;background:linear-gradient(180deg,#fffdf5,#f3ebd9);
+  box-shadow:0 3px 0 #b89b6c,0 6px 18px #21395c26;color:var(--ink-primary);font-size:13px;font-weight:750;
+  white-space:nowrap;
+}
+.title-release-notes svg {color:#527aa5}
+.title-release-notes:hover {background:#fffdf7;border-color:#c59e58}
+.title-screen .title-release-notes:focus-visible {outline-color:#2e5d87}
 .title-bgm button {color:var(--ink-primary)}.title-beats i {background:#7CABC9}.title-next-music:before {background:#C7DDED}
 .title-subpanel {background:var(--paper-bg);border:var(--paper-border);box-shadow:var(--paper-lip);color:var(--ink-primary)}
 .title-panel-head {margin:12px 12px 0;padding:8px 12px;background:var(--ribbon-bg);border:2px solid var(--ribbon-gold);box-shadow:0 3px 0 #182B52;border-radius:18px;gap:9px}

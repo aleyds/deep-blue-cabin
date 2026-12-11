@@ -1,0 +1,30 @@
+appId: com.deepbluecabin.dafeiyu
+productName: 大肥鱼的深蓝小屋
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - electron/assets/**/*
+  - package.json
+  - '!node_modules{,/**/*}'
+npmRebuild: false
+publish: null
+win:
+  icon: electron/assets/icon.ico
+  target:
+    - target: nsis
+      arch: x64
+    - target: portable
+      arch: x64
+nsis:
+  artifactName: DeepBlueCabin-${version}-${arch}-nsis.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 大肥鱼的深蓝小屋
+  installerIcon: electron/assets/icon.ico
+  uninstallerIcon: electron/assets/icon.ico
+portable:
+  artifactName: DeepBlueCabin-${version}-${arch}-portable.${ext}

@@ -16,7 +16,7 @@ interface DebugProjection {
   projectWorld(x: number, y: number, z: number): { x: number; y: number }
   projectPlacement(item: Placement): { x: number; y: number }
   roomCorners(): { surface: string | null; point: number[] | null; rgba: number[] }[]
-  inspect(): CharacterController['presentation'] & { mode: string; clip: string; position: number[]; standVisible: boolean; sleepVisible: boolean; sleepTriangles: number; objects: string[]; camera: number[]; zoom: number; orbitEnabled: boolean; crystalOpacity: number; overheadVisible: boolean; heldModel: string | null; heldBone: string | null; faceMap?: string; pillowMap?: string }
+  inspect(): CharacterController['presentation'] & { mode: string; clip: string; position: number[]; standVisible: boolean; sleepVisible: boolean; sleepTriangles: number; objects: string[]; camera: number[]; cameraType: 'perspective' | 'orthographic'; cameraDistance: number; zoom: number; orbitEnabled: boolean; crystalOpacity: number; overheadVisible: boolean; heldModel: string | null; heldBone: string | null; faceMap?: string; pillowMap?: string }
 }
 declare global { interface Window { __cabinScene?: DebugProjection } }
 
@@ -56,7 +56,7 @@ export async function mountScene(container: HTMLElement, port: ScenePort): Promi
     world.sync(port.read().game)
     const [model, quilt] = await Promise.all([loadCharacter(), loadFurnitureGLB('sleeping_quilt'), world.ready()])
     actor = new CharacterController(scene, model, quilt)
-    interaction = new InteractionController(canvas, camera.camera, world, actor, port, scene)
+    interaction = new InteractionController(canvas, () => camera.activeCamera, world, actor, port, scene)
     const character = actor, input = interaction
     let prior = performance.now(), elapsed = 0
     let roomRevision = port.read().roomRevision
@@ -85,14 +85,15 @@ export async function mountScene(container: HTMLElement, port: ScenePort): Promi
         project: id => input.project(id), projectWorld: (x, y, z) => input.projectWorld(x, y, z), projectPlacement: item => input.projectPlacement(item),
         roomCorners() {
           // Sample the same rendered frame before the browser clears its WebGL drawing buffer.
-          renderer.render(scene, camera.camera)
+          const activeCamera = camera.activeCamera
+          renderer.render(scene, activeCamera)
           const gl = renderer.getContext(), width = gl.drawingBufferWidth, height = gl.drawingBufferHeight
           const ray = new THREE.Raycaster()
           const roots = scene.children.filter(o => o.name === 'CutawayCabin' || o.name === 'CabinContents')
           return [[0, height-1], [width-1, height-1], [0, 0], [width-1, 0]].map(([x, y]) => {
             const rgba = new Uint8Array(4)
             gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, rgba)
-            ray.setFromCamera(new THREE.Vector2((x + .5) * 2 / width - 1, (y + .5) * 2 / height - 1), camera.camera)
+            ray.setFromCamera(new THREE.Vector2((x + .5) * 2 / width - 1, (y + .5) * 2 / height - 1), activeCamera)
             const hit = ray.intersectObjects(roots, true).find(({object}) => {
               if (object.name === 'DioramaGroundShadow') return false
               for (let node: THREE.Object3D | null = object; node; node = node.parent) if (!node.visible) return false
@@ -111,7 +112,10 @@ export async function mountScene(container: HTMLElement, port: ScenePort): Promi
           return {
             ...character.presentation, mode: port.read().game.character.mode, clip: character.clip,
             position: character.root.position.toArray(), standVisible: character.root.visible, sleepVisible: character.sleep.visible, sleepTriangles,
-            objects: [...world.objects.keys()], camera: camera.camera.position.toArray(), zoom: camera.camera.zoom, orbitEnabled: camera.controls.enabled,
+            objects: [...world.objects.keys()], camera: camera.activeCamera.position.toArray(),
+            cameraType: camera.isFollowActive ? 'perspective' : 'orthographic', cameraDistance: Number(camera.followDistance.toFixed(3)),
+            zoom: camera.isFollowActive ? camera.followCamera.zoom : camera.camera.zoom,
+            orbitEnabled: camera.isFollowActive ? camera.followControls.enabled : camera.controls.enabled,
             crystalOpacity: character.effects.crystalOpacity, overheadVisible: character.effects.group.visible,
             heldModel: hand?.visible ? hand.children.find(child => child.visible)?.name ?? null : null,
             heldBone: hand?.parent?.name ?? null, faceMap: (mesh.material as THREE.MeshStandardMaterial).map?.name,
@@ -127,10 +131,16 @@ export async function mountScene(container: HTMLElement, port: ScenePort): Promi
       prior = stamp; elapsed += dt
       const view = port.read(), game = view.game, phase = phaseOf(game)
       world.update(dt, elapsed, phase, stage(view)); updateCharacter(view, dt)
-      camera.update(dt, character.focus, view.camera === 'close', view.build, Boolean(view.story && !view.story.closing))
+      // Keep the orthographic shot through the story overlay's exit animation.
+      const cameraMode = view.story?.closing && view.camera === 'follow' ? 'wide' : view.camera
+      camera.update(dt, character.focus, cameraMode, view.build, Boolean(view.story && !view.story.closing), character.root.rotation.y)
       if (view.story) input.setOverlayVisible(false)
       else input.update()
-      renderer.render(scene, camera.camera); labels.render(scene, camera.camera)
+      if (camera.isFollowActive) {
+        const { width, height } = labels.getSize()
+        character.effects.frameFollowBubble(camera.activeCamera, width, height)
+      }
+      renderer.render(scene, camera.activeCamera); labels.render(scene, camera.activeCamera)
       if (canvas.dataset.state !== game.character.mode) canvas.dataset.state = game.character.mode
       if (canvas.dataset.phase !== phase) canvas.dataset.phase = phase
       const mode = view.story ? 'story' : view.build ? 'build' : view.camera
@@ -149,6 +159,9 @@ export async function mountScene(container: HTMLElement, port: ScenePort): Promi
     return {
       dispose, setActive,
       enterRoom() { if (!running) return; camera.enterRoom(); setActive(true) },
+      setFollowPreset(preset) { if (running) camera.setFollowPreset(preset) },
+      nudgeFollowZoom(direction) { if (running) camera.nudgeFollowDistance(direction === 'in' ? .78 : 1.28) },
+      faceCharacterFront() { if (running) camera.faceCharacterFront(character.focus, character.root.rotation.y) },
       captureThumbnail() {
         if (!running) return undefined
         const view = port.read(), game = view.game, phase = phaseOf(game)
@@ -157,7 +170,7 @@ export async function mountScene(container: HTMLElement, port: ScenePort): Promi
           return captureRoom(renderer, scene, phase)
         } finally {
           world.update(0, elapsed, phase, stage(view)); input.update()
-          if (active) renderer.render(scene, camera.camera)
+          if (active) renderer.render(scene, camera.activeCamera)
         }
       },
     }

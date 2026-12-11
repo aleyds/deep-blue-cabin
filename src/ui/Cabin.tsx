@@ -14,11 +14,12 @@ import {StoryStage} from './story/StoryStage'
 import {bondLevel} from '../core/bondSystem'
 import {UiJuiceLayer} from './effects/UiJuiceLayer'
 import {emitUiJuice,getJuiceTapOrigin} from './effects/uiJuice'
+import type {ReleaseNotesEntryProps} from './ReleaseNotesModal'
 
 type Engine=Awaited<ReturnType<typeof mountScene>>
 type Entry={id:SlotId;kind:'load'|'create'}
 
-export function Cabin(){
+export function Cabin(releaseNotes:ReleaseNotesEntryProps){
   const v=useSyncExternalStore(store.subscribe,store.read)
   const host=useRef<HTMLDivElement>(null)
   const engine=useRef<Engine|null>(null)
@@ -114,16 +115,31 @@ export function Cabin(){
       engine.current=instance
       const current=store.read()
       instance.setActive(current.screen==='room' || Boolean(current.story))
+      store.setSceneHandle(instance)
       store.setThumbnailProvider(()=>instance.captureThumbnail())
       const waiting=pending.current
       pending.current=null
       if(waiting)enter(waiting)
     }).catch(()=>{if(!disposed)setError('小屋暂时未能载入')})
-    return()=>{disposed=true;store.setThumbnailProvider(null);engine.current?.dispose();engine.current=null}
+    return()=>{disposed=true;store.setSceneHandle(null);store.setThumbnailProvider(null);engine.current?.dispose();engine.current=null}
   },[attempt,enter])
   useEffect(()=>{engine.current?.setActive(sceneActive)},[sceneActive])
+  useEffect(()=>{
+    function key(e:KeyboardEvent){
+      if(e.key.toLowerCase()!=='v'||e.defaultPrevented||e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+      if(e.target instanceof HTMLElement&&(e.target.isContentEditable||e.target.matches('input,textarea,select')))return
+      const current=store.read()
+      if(leaving||current.screen!=='room'||current.build||current.story||current.panel||current.work||current.memoryMode)return
+      e.preventDefault()
+      store.toggleThirdPerson()
+    }
+    window.addEventListener('keydown',key)
+    return()=>window.removeEventListener('keydown',key)
+  },[leaving])
   const musicScene=!room?'title':v.game.focus||v.game.character.mode==='Sleeping'?'night':v.build||v.panel==='shop'?'build':phase
   useEffect(()=>{soundManager.setScene(musicScene)},[musicScene])
+  const weather=room?v.game.prefs.weather??'clear':'clear'
+  useEffect(()=>{soundManager.setWeather(weather)},[weather])
   useEffect(()=>{
     if(room&&previousPanel.current!==v.panel)soundManager.play('panel')
     previousPanel.current=v.panel
@@ -146,9 +162,9 @@ export function Cabin(){
         if(button&&!button.closest('.action-dock,.drawer-header,.cabin-audio')&&!button.matches('[data-sfx="panel"],[aria-label^="投喂"]'))soundManager.play('click')
       }}>
       <RoomHud v={v} onHome={returnHome}/>
-      {v.build?<BuildRibbon v={v}/>:<RoomDrawer v={v} onLoad={load} onCreate={create}/>}
+      {v.build?<BuildRibbon v={v}/>:<RoomDrawer v={v} onLoad={load} onCreate={create} {...releaseNotes}/>}
     </div>}
-    {(!room||leaving)&&<TitleScreen v={titleFrame.current??v} leaving={leaving}
+    {(!room||leaving)&&<TitleScreen v={titleFrame.current??v} leaving={leaving} {...releaseNotes}
       onContinue={()=>{if(store.continueLatest()){engine.current?.setActive(true);void playTitleEntrance()}}}
       onNew={()=>{const i=v.slots.findIndex(s=>!s);if(i>=0)create((i+1) as SlotId)}}
       onLoad={load} onCreate={create} error={error} onRetry={()=>setAttempt(i=>i+1)}/>}

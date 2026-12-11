@@ -85,6 +85,7 @@ export function contextFor(state: GameState) {
     舒适度: comfortOf(state),
     状态: state.character.mode,
     近况: state.recent.slice(-5),
+    ...(state.prefs.weather && state.prefs.weather !== 'clear' ? { weather: state.prefs.weather } : {}),
   }
 }
 function endpoint(base: string) {

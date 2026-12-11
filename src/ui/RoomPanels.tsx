@@ -17,7 +17,9 @@ function ItemCard({name,art,detail,tone,disabled,action,accessible,children,pric
     <button className="item-action" data-price={price} disabled={disabled} aria-label={accessible} onClick={action}>{children}</button></article>
 }
 export function InventoryPanel({v,shop}:{v:store.Snapshot;shop:boolean}){
-  const [tab,setTab]=useState<'food'|'furniture'|'accessory'>('food')
+  const [shopTab,setShopTab]=useState<store.BagTab>('food')
+  const tab=shop?shopTab:v.bagTab??'food'
+  const setTab=shop?setShopTab:store.setBagTab
   const g=v.game
   const furniture=Object.values(furnitureCatalog).filter(f=>!f.locked&&(shop||g.inventory[f.kind]))
   const accessories=Object.values(accessoryCatalog).filter(item=>shop||g.wardrobe?.owned.includes(item.id))

@@ -152,7 +152,9 @@ function ChapterStage({ id, portraitMode, equippedAccessories, freshCg, onReveal
   }, [auto, paused, choosing, complete, line, next,voiceStatus,voiceEndedAt])
   useEffect(() => {
     function key(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !memoryOpen) { event.preventDefault(); event.stopImmediatePropagation(); finish() }
+      if (event.key === 'Escape' && !memoryOpen && dialog.current?.contains(event.target as Node)) {
+        event.preventDefault(); event.stopImmediatePropagation(); finish()
+      }
     }
     window.addEventListener('keydown', key, true)
     return () => window.removeEventListener('keydown', key, true)

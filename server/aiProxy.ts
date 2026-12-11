@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { isIPv4 } from 'node:net'
 import type { Plugin } from 'vite'
+import { aiProxyBodyLimit, completionTimeout, requestCompletion } from './aiCompletion'
 
 function fail(res: ServerResponse, status: number, message: string) {
   res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
@@ -14,24 +15,6 @@ function localHost(authority: string): boolean {
   if (!isIPv4(name)) return false
   const [a,b] = name.split('.').map(Number)
   return a === 127 || a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31)
-}
-
-async function requestCompletion(target: URL, authorization: string, body: string, timeout: number) {
-  const signal = AbortSignal.timeout(timeout)
-  let url = target
-  // Compatible gateways commonly normalize a completion's path, including via 301.
-  for (let hop = 0; hop <= 10; hop++) {
-    const headers = new Headers({ 'content-type': 'application/json' })
-    if (url.origin === target.origin) headers.set('authorization', authorization)
-    const response = await fetch(url, { method: 'POST', headers, body, signal, redirect: 'manual' })
-    const location = response.headers.get('location')
-    if (!location || ![301, 302, 307, 308].includes(response.status)) return response
-    await response.body?.cancel()
-    const next = new URL(location, url)
-    if (next.username || next.password || (next.protocol !== 'https:' && !(next.protocol === 'http:' && next.origin === url.origin))) throw new Error('上游重定向地址无效')
-    url = next
-  }
-  throw new Error('上游重定向循环')
 }
 
 async function handle(req: IncomingMessage, res: ServerResponse) {
@@ -57,14 +40,13 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     let size = 0
     for await (const part of req) {
       size += Buffer.byteLength(part)
-      if (size > 96 * 1024) return fail(res, 413, '对话太长了')
+      if (size > aiProxyBodyLimit) return fail(res, 413, '对话太长了')
       parts.push(Buffer.from(part))
     }
     const body = Buffer.concat(parts).toString('utf8')
     const payload = JSON.parse(body)
     if (!Array.isArray(payload.messages) || typeof payload.model !== 'string') return fail(res, 400, '请求格式有误')
-    const remaining = Number(req.headers['x-cabin-chat-budget-ms'])
-    const timeout = Number.isSafeInteger(remaining) && remaining > 0 ? Math.min(30000, remaining) : Array.isArray(payload.tools) ? 30000 : 25000
+    const timeout = completionTimeout(req.headers['x-cabin-chat-budget-ms'], payload.tools)
     const remote = await requestCompletion(target, key, body, timeout)
     if (!remote.ok) {
       await remote.body?.cancel()

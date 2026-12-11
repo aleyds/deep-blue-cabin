@@ -14,6 +14,7 @@ export class CharacterEffects {
   private label = document.createElement('span')
   private bubbleText = document.createElement('span')
   private bubble = new CSS2DObject(this.label)
+  private bubbleProjection = new THREE.Vector3()
   private particles: Particle[] = []
   private speechEnd = 0
   private speech = ''
@@ -34,6 +35,18 @@ export class CharacterEffects {
   }
 
   get crystalOpacity(): number { return this.material.opacity }
+
+  frameFollowBubble(camera: THREE.Camera, width: number, height: number): void {
+    if (!this.group.visible || !this.bubble.visible) return
+    const point = this.group.localToWorld(this.bubbleProjection.copy(this.bubble.position)).project(camera)
+    const horizontal = Math.max(0, 1 - (Math.min(210, width * .46) + 20) / width)
+    const top = Math.max(0, 1 - 136 / height)
+    // The normal overhead anchor can project past the frame during a close-up.
+    point.x = THREE.MathUtils.clamp(point.x, -horizontal, horizontal)
+    point.y = THREE.MathUtils.clamp(point.y, -.45, top)
+    point.z = THREE.MathUtils.clamp(point.z, -.98, .998)
+    this.bubble.position.copy(this.group.worldToLocal(point.unproject(camera)))
+  }
 
   reset(time: number): void {
     this.speechEnd = time

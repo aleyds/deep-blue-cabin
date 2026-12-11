@@ -11,11 +11,12 @@ import { soundManager } from '../engine/audio/soundManager'
 import { furnitureCatalog } from '../data/furnitureCatalog'
 import { localLine } from '../data/dialogueBank'
 import { phaseOf } from '../core/timeSystem'
-import type { CgId, Command, FoodId, FurnitureKind, GameState, JobId, Placement, StoryId } from '../core/types'
+import type { CgId, Command, FoodId, FurnitureKind, GameState, JobId, Placement, StoryId, WeatherKind } from '../core/types'
 import { composeCompanionCue, inferTextLive2DCue, type Live2DCue } from '../ui/story/live2d/emotionDirector'
-import type { PresentationEvent, ScenePort, SceneView } from './scenePort'
+import type { FollowPreset, FollowZoomDirection, PresentationEvent, RoomSceneHandle, ScenePort, SceneView } from './scenePort'
 
 export type Panel = 'build' | 'shop' | 'bag' | 'work' | 'bond' | 'focus' | 'chat' | 'settings' | null
+export type BagTab = 'food' | 'furniture' | 'accessory'
 export interface WorkResult { coins:number; xp:number; levelBefore:number; levelAfter:number; snack?:FoodId }
 export interface Snapshot extends SceneView {
   autosave: MemorySlot | null
@@ -25,6 +26,7 @@ export interface Snapshot extends SceneView {
   activeSlot: SlotId | null
   slots: (MemorySlot | null)[]
   panel: Panel
+  bagTab?: BagTab
   loaded: boolean
   toast: string
   chat: Line[]
@@ -40,6 +42,20 @@ export interface Snapshot extends SceneView {
   gallery: GlobalGalleryState
 }
 const AI = 'deep-blue-cabin.ai.v1'
+const weatherLines: Record<WeatherKind, string> = {
+  clear: '窗外放晴啦，晒一会儿太阳吧。',
+  rain: '雨丝轻轻的，泡杯茶一起听雨吧。',
+  mist: '海雾飘过来了，海面像盖了层薄纱。',
+  starfall: '有流星划过！我们一起许个愿吧。',
+}
+const furnitureCues: Partial<Record<FurnitureKind, Live2DCue>> = {
+  tea_table: { emotion: 'happy', gesture: 'nod' },
+  snack_tray: { emotion: 'happy', gesture: 'nod' },
+  plant: { emotion: 'happy', gesture: 'nod' },
+  whale_toy: { emotion: 'happy', gesture: 'tilt' },
+  window: { emotion: 'normal', gesture: 'tilt', gaze: 'up' },
+  wardrobe: { emotion: 'normal', gesture: 'tilt' },
+}
 const browserStorage: Pick<Storage,'getItem'|'setItem'|'removeItem'> = {
   getItem: key => localStorage.getItem(key),
   setItem: (key, value) => localStorage.setItem(key, value),
@@ -112,9 +128,11 @@ function present(event: { kind: 'feed'; food: FoodId } | { kind: 'sleepPet' | 'f
 let nextMusing = Date.now() + 55000
 let thumbnailProvider: (() => string | undefined) | null = null
 let interactionSound: ((kind: 'pet' | 'click' | 'reward') => void) | null = null
+let sceneHandle: RoomSceneHandle | null = null
 let lastThumbnail = 0
 export function setThumbnailProvider(provider: typeof thumbnailProvider) { thumbnailProvider = provider }
 export function setInteractionSound(callback: typeof interactionSound) { interactionSound = callback }
+export function setSceneHandle(handle: RoomSceneHandle | null) { sceneHandle = handle }
 function post(patch: Partial<Snapshot> = {}) {
   view = { ...view, ...patch, game, gallery: gallery.state, activeSlot: memory.activeSlot, slots: memory.slots, autosave:memory.autosave,
     focusSeconds: game.focus ? Math.max(0, Math.ceil((game.focus.endsAt - Date.now()) / 1000)) : 0 }
@@ -220,15 +238,19 @@ export function continueLatest(): boolean {
   const latest=memory.latest()
   return latest === memory.autosave ? loadAutoSlot() : latest ? loadSlot(latest.slotId) : false
 }
-export function completeWork() {
+export function completeWork(boostGreatSuccess = false) {
   const work=view.work
   if(!work || work.result)return
   const before=game
-  const result=command(game,{type:'completeJob'})
+  const result=command(game,{type:'completeJob',boostGreatSuccess})
   if(!result.ok)return
   game=result.state
   const snack=(Object.keys(game.foods) as FoodId[]).find(id=>game.foods[id]>before.foods[id])
-  post({work:{...work,result:{coins:game.coins-before.coins,xp:game.bonding.xp-before.bonding.xp,levelBefore:bondLevel(before.bonding.xp),levelAfter:bondLevel(game.bonding.xp),snack}}})
+  const reward: WorkResult = {
+    coins: game.coins - before.coins, xp: game.bonding.xp - before.bonding.xp,
+    levelBefore: bondLevel(before.bonding.xp), levelAfter: bondLevel(game.bonding.xp), snack,
+  }
+  post({work:{...work,greatSuccess:work.greatSuccess||boostGreatSuccess,result:reward}})
   store(false,true); interactionSound?.('reward'); checkMilestones(600)
 }
 export function closeWork() {
@@ -261,6 +283,7 @@ export function dispatch(cmd: Command) {
     catch (error) { storageFailure(error); return false }
   }
   const wasSleeping = game.character.mode === 'Sleeping'
+  const previousWeather = game.prefs.weather ?? 'clear'
   const result = command(game, cmd.type === 'startJob' ? {...cmd,theatrical:true} : cmd, Date.now())
   if (result.focusReward) {
     game = result.state
@@ -279,13 +302,18 @@ export function dispatch(cmd: Command) {
   if(cmd.type === 'feed') present({kind:'feed',food:cmd.id})
   else if(cmd.type === 'pet' && wasSleeping && game.character.mode === 'Sleeping') present({kind:'sleepPet'})
   if (cmd.type === 'place' || cmd.type === 'store') view = { ...view, selection: null }
+  const furniture = cmd.type === 'interact' ? game.room.find(item => item.id === cmd.id)?.kind : undefined
+  if (furniture === 'wardrobe') view = { ...view, panel: 'bag', bagTab: 'accessory', build: false, selection: null }
   const actionCue: Live2DCue | undefined =
     cmd.type === 'pet' || cmd.type === 'toggleAccessory'
       ? { emotion: 'shy', gesture: 'shy_look_away', gaze: 'shy_away', blush: 0.95 }
       : cmd.type === 'feed' || cmd.type === 'buyAccessory'
         ? { emotion: 'happy', gesture: 'cheer', joy: 0.95 }
-        : undefined
-  if (result.message && ['interact', 'pet', 'feed', 'focus', 'roam', 'sleepUntilMorning'].includes(cmd.type)) {
+        : furniture && furnitureCues[furniture]
+  const weather = game.prefs.weather ?? 'clear'
+  if (cmd.type === 'prefs' && weather !== previousWeather) {
+    speak(weatherLines[weather])
+  } else if (result.message && ['interact', 'pet', 'feed', 'focus', 'roam', 'sleepUntilMorning'].includes(cmd.type)) {
     speak(result.message, actionCue)
   } else {
     if (actionCue) {
@@ -303,14 +331,21 @@ export function dispatch(cmd: Command) {
 export function openPanel(panel: Panel) {
   const next = view.panel === panel ? null : panel
   if (next === 'build' && game.bonding.activeJob) dispatch({type:'cancelJob'})
-  post({ panel: next, build: next === 'build', selection: null, camera: next === 'build' ? 'wide' : view.camera })
+  post({ panel: next, bagTab: undefined, build: next === 'build', selection: null, camera: next === 'build' ? 'wide' : view.camera })
 }
+export function setBagTab(bagTab: BagTab) { post({ bagTab }) }
 export function closePanel() {
   post({ panel: null, build: false, selection: null })
 }
 export function toggleCamera() {
   post({ camera: view.camera === 'wide' ? 'close' : 'wide', build: false, selection: null, panel: null })
 }
+export function toggleThirdPerson() {
+  post({ camera: view.camera === 'follow' ? 'wide' : 'follow', build: false, selection: null, panel: null })
+}
+export function setFollowPreset(preset: FollowPreset) { sceneHandle?.setFollowPreset?.(preset) }
+export function nudgeFollowZoom(direction: FollowZoomDirection) { sceneHandle?.nudgeFollowZoom?.(direction) }
+export function faceCharacterFront() { sceneHandle?.faceCharacterFront?.() }
 export function select(item: Placement | null) {
   post({ selection: item })
 }
@@ -360,7 +395,7 @@ function replace(newGame: GameState, screen: Snapshot['screen'], progress?: Stor
   game = newGame
   availableStories = eligibleStories()
   gallery.sync([game.bonding])
-  view = { ...view, screen, roomRevision: revision, panel: null, memoryMode:null, work: newGame.bonding.activeJob?.theatrical ? {id:newGame.bonding.activeJob.id,greatSuccess:!!newGame.bonding.activeJob.greatSuccess} : null, story: progress && screen==='room' ? {id:progress.id,source:'room',freshCg:false,progress} : null, thinking: false, chat: [], pendingActions:[], online: null, suggestion: null,
+  view = { ...view, screen, roomRevision: revision, panel: null, bagTab: undefined, memoryMode:null, work: newGame.bonding.activeJob?.theatrical ? {id:newGame.bonding.activeJob.id,greatSuccess:!!newGame.bonding.activeJob.greatSuccess} : null, story: progress && screen==='room' ? {id:progress.id,source:'room',freshCg:false,progress} : null, thinking: false, chat: [], pendingActions:[], online: null, suggestion: null,
     avatarCue: null, avatarCueText: '', avatarCueStartedAt: 0, avatarCueUntil: 0,
     toast: '', bubble: null, presentationEvent:null, camera: 'wide', build: false, selection: null }
   talkSince = Date.now()

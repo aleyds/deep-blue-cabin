@@ -35,7 +35,7 @@ export class InteractionController {
   private hoverId: string | null = null
   private abort = new AbortController()
 
-  constructor(private canvas: HTMLCanvasElement, private camera: THREE.Camera, private world: RoomWorld, private actor: CharacterController, private port: ScenePort, scene: THREE.Scene) {
+  constructor(private canvas: HTMLCanvasElement, private getCamera: () => THREE.Camera, private world: RoomWorld, private actor: CharacterController, private port: ScenePort, scene: THREE.Scene) {
     this.preview = new PlacementPreview(scene)
     this.hover.visible = false; this.hover.rotation.x = -Math.PI / 2; this.hover.renderOrder = 4; scene.add(this.hover)
     const options = { signal: this.abort.signal }
@@ -48,7 +48,7 @@ export class InteractionController {
   private cast(event: PointerPosition): void {
     const bounds = this.canvas.getBoundingClientRect()
     this.uv.set((event.clientX - bounds.left) / bounds.width * 2 - 1, -(event.clientY - bounds.top) / bounds.height * 2 + 1)
-    this.ray.setFromCamera(this.uv, this.camera)
+    this.ray.setFromCamera(this.uv, this.getCamera())
   }
 
   private hit(event: PointerPosition): string | null {
@@ -160,7 +160,7 @@ export class InteractionController {
   }
 
   private toClient(pos: THREE.Vector3): { x: number; y: number } {
-    const q = pos.clone().project(this.camera), r = this.canvas.getBoundingClientRect()
+    const q = pos.clone().project(this.getCamera()), r = this.canvas.getBoundingClientRect()
     return { x: r.left + (q.x + 1) * r.width * .5, y: r.top + (1 - q.y) * r.height * .5 }
   }
 

@@ -42,3 +42,76 @@
 .work-voice-replay{position:absolute;right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;padding:0;border:1.5px solid #bdd6eb;border-radius:50%;background:var(--paper-bg,#fffdf6);color:var(--ink-primary,#21395c);box-shadow:0 3px 0 #b0cce4;cursor:pointer}
 .work-voice-replay[aria-pressed=true]{background:#d9f0ff;color:#337bb7}
 .work-voice-replay:focus-visible{outline:3px solid #f3c96b;outline-offset:3px}
+
+.work-rhythm {
+  grid-column:1;
+  min-width:0;
+  color:#466583;
+  font-size:12px;
+  line-height:1.4;
+  user-select:none;
+}
+.work-live-caption>progress {grid-column:1}
+.work-rhythm-track {position:relative;height:42px}
+.work-rhythm-track::before {
+  content:'';
+  position:absolute;
+  inset:50% 0 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#b1d0eb 18%,#b1d0eb 82%,transparent);
+}
+.work-rhythm-beat {
+  position:absolute;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:1.5px solid #a5c6e4;
+  border-radius:50%;
+  background:linear-gradient(#f9fcff,#e0eefb);
+  color:#547c9e;
+  box-shadow:0 2px 0 #b2cde5;
+  cursor:pointer;
+}
+.work-rhythm-beat[data-active=true],.work-rhythm-beat[data-hit=true] {
+  border-color:#d6a74a;
+  background:linear-gradient(#fff9e9,#ffe9b1);
+  color:#80571b;
+  box-shadow:0 2px 0 #d9b762,0 0 12px #f4d18b9c;
+}
+.work-rhythm-beat[data-active=true]::before {
+  content:'';
+  position:absolute;
+  inset:-4px;
+  border:1px solid #e3b553;
+  border-radius:50%;
+  animation:work-rhythm-ring .85s ease-out infinite;
+  pointer-events:none;
+}
+.work-rhythm-feedback {
+  position:absolute;
+  top:-5px;
+  left:calc(100% + 4px);
+  padding:2px 5px;
+  border-radius:7px;
+  background:#fff2cc;
+  color:#815613;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.1;
+  box-shadow:0 1px 4px #a974272c;
+  animation:work-rhythm-score .78s ease-out both;
+  pointer-events:none;
+}
+@keyframes work-rhythm-ring {
+  from {opacity:.9;transform:scale(.94)}
+  to {opacity:.15;transform:scale(1.15)}
+}
+@keyframes work-rhythm-score {
+  0% {opacity:1;transform:translateY(3px) scale(.85)}
+  24%,60% {opacity:1;transform:translateY(-4px) scale(1)}
+  100% {opacity:0;transform:translateY(-11px)}
+}

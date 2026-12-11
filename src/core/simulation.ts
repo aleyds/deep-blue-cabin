@@ -122,7 +122,8 @@ export function command(game: GameState, cmd: Command, now = Date.now()): Outcom
       const active = state.bonding.activeJob
       if (!active?.theatrical) return reject('委托已经结算啦。')
       const job = jobCatalog[active.id]
-      const earned = Math.round(jobPayout(job.baseCoins, comfortOf(state)) * (active.greatSuccess ? 1.25 : 1))
+      const greatSuccess = active.greatSuccess || cmd.boostGreatSuccess
+      const earned = Math.round(jobPayout(job.baseCoins, comfortOf(state)) * (greatSuccess ? 1.25 : 1))
       stats.energy = clamp(stats.energy - job.energyCost); stats.hunger = clamp(stats.hunger - job.hungerCost)
       stats.mood = clamp(stats.mood + job.mood)
       state.minutes += job.seconds * 1.5
@@ -132,7 +133,7 @@ export function command(game: GameState, cmd: Command, now = Date.now()): Outcom
         state.foods = {...state.foods, [snack]:state.foods[snack]+1}
       }
       state.bonding.activeJob = null; setRoaming(state)
-      if (active.greatSuccess) recordDiaryEvent(state, `「${job.name}」大成功，想把这一颗海盐星星带回家和你分享。`, 'happy')
+      if (greatSuccess) recordDiaryEvent(state, `「${job.name}」大成功，想把这一颗海盐星星带回家和你分享。`, 'happy')
       return {...remember(state,job.line),jobReward:job.id}
     }
     case 'sleepUntilMorning': {
@@ -316,7 +317,32 @@ export function command(game: GameState, cmd: Command, now = Date.now()): Outcom
         if (!approach(state, 'work', item)) return reject('请把椅子摆在有电脑的书桌前，留出能走到的位置。')
         return remember(state, '大肥鱼准备坐下敲键盘。')
       }
-      return done(furnitureCatalog[item.kind].name)
+      switch (item.kind) {
+        case 'tea_table':
+        case 'snack_tray':
+          stats.mood = clamp(stats.mood + 4)
+          stats.social = clamp(stats.social + 3)
+          return remember(state, '海盐花茶泡好啦，来陪我歇一小会儿吧。')
+        case 'plant':
+          stats.mood = clamp(stats.mood + 3)
+          state.bonding.xp += 2
+          return remember(state, '给小小的海盐多肉浇点水，陪它慢慢长大。')
+        case 'whale_toy':
+          stats.mood = clamp(stats.mood + 3)
+          stats.social = clamp(stats.social + 3)
+          return remember(state, '晴蓝小鲸被捏得鼓鼓的，像要吐泡泡啦！')
+        case 'window':
+          stats.mood = clamp(stats.mood + 2)
+          return done({
+            day: '趴在窗边吹吹海风，今天的天空好亮呀。',
+            dusk: '夕阳把海面染成蜜糖色了，陪我看一会儿吧。',
+            night: '夜风凉凉的，海上的星星还醒着呢。',
+          }[phaseOf(state)])
+        case 'wardrobe':
+          return done('打开衣柜看看，今天想戴哪件配饰呀？')
+        default:
+          return done(furnitureCatalog[item.kind].name)
+      }
     }
   }
 }

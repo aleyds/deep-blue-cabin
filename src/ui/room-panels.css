@@ -119,9 +119,23 @@
 select option {color:#24425c;background:#e7f0fa}
 .settings-fields fieldset {border:0;padding:0;min-width:0;font-size:13px}
 .settings-fields legend {margin-bottom:6px}
+.room-theme-field legend {font-weight:700}
+.room-theme-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.room-theme-cards button {display:grid;gap:5px;min-width:0;padding:5px 3px 7px;border:1px solid #c5d9eb;border-radius:12px;background:#fff;color:#375670;font-size:12px;line-height:1.3;text-align:center}
+.room-theme-cards button:hover,.room-theme-cards button[aria-pressed=true] {background:#e3f4fc;border-color:#6399bd}
+.room-theme-cards button:focus-visible {outline:2px solid #3f7c98;outline-offset:1px}
+.room-theme-swatch {display:block;height:25px;border:1px solid #fff;border-radius:7px}
+.room-theme-field small {display:block;margin-top:5px;color:var(--ink-secondary);font-size:11px}
 .option-row {width:100%;gap:10px;min-height:34px;font-size:14px}
 .option-row svg {color:#c8e6fd}.option-row span {flex:1}
 .option-row small {display:block;font-size:11px;color:var(--text-secondary)}
+.settings-release-notes {
+  min-height:42px;padding:7px 10px;border:1px solid #dfcda7;border-radius:12px;
+  background:#fffbef;color:var(--ink-primary);text-align:left;font-weight:700;
+}
+.settings-release-notes small {color:#795c32;font-size:12px}
+.settings-release-notes:hover {background:#fff3da;border-color:#c9a871}
+.settings-release-notes:focus-visible {outline:2px solid #386b9c;outline-offset:2px}
 .option-row input[role=switch] {appearance:none;width:39px;height:23px;cursor:pointer;border-radius:var(--radius-pill);border:1px solid #e0f3ffa6;background:#17314b73;position:relative}
 .option-row input[role=switch]::before {content:"";position:absolute;width:15px;height:15px;top:3px;left:3px;border-radius:50%;background:#f8fcff;transition:transform .18s}
 .option-row input[role=switch]:checked {background:#6bbca78c}.option-row input[role=switch]:checked::before {transform:translateX(16px)}

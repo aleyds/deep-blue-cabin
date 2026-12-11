@@ -1,6 +1,8 @@
 export type Mode = 'Roaming' | 'Sleeping' | 'Working' | 'Eating' | 'Petting' | 'Focusing'
 export type Phase = 'day' | 'dusk' | 'night'
 export type Atmosphere = 'auto' | Phase
+export type WeatherKind = 'clear' | 'rain' | 'mist' | 'starfall'
+export type RoomThemeId = 'classic' | 'starlight' | 'sakura_salt'
 export type Speed = 0 | 1 | 3
 export type Rotation = 0 | 1 | 2 | 3
 export type Layer = 'floor' | 'wall' | 'surface'
@@ -30,7 +32,10 @@ export interface FoodDef { id: FoodId; name: string; price: number; hunger: numb
 // Rotation is a positive Three.js Y-axis quarter turn. Slot coordinates are local meters.
 export interface Placement extends Cell { id: string; kind: FurnitureKind; rot: Rotation; wall?: Wall; parentId?: string; slot?: string }
 export interface Stats { energy: number; hunger: number; social: number; mood: number }
-export interface Preferences { atmosphere: Atmosphere; speed: Speed; sound: boolean; plumbob: boolean; autoTalk: boolean; lamp: 'auto' | 'on' | 'off'; portraitMode?: PortraitMode }
+export interface Preferences {
+  atmosphere: Atmosphere; speed: Speed; sound: boolean; plumbob: boolean; autoTalk: boolean; lamp: 'auto' | 'on' | 'off'
+  portraitMode?: PortraitMode; weather?: WeatherKind; roomTheme?: RoomThemeId
+}
 export interface Character {
   mode: Mode; pos: Cell; path: Cell[]; facing: number; targetId?: string
   intent?: 'sleep' | 'work' | 'focus'; actionLeft: number; roamIn: number
@@ -71,7 +76,8 @@ export type Command =
   | { type: 'chat'; moodDelta: number; earnBond?: boolean }
   | { type: 'updateDiary'; playerName?: string; addFact?: string; removeFact?: string; addEntry?: string; removeEntryId?: string }
   | { type: 'startJob'; id: JobId; theatrical?: boolean; greatSuccess?: boolean }
-  | { type: 'completeJob' | 'sleepUntilMorning' }
+  | { type: 'completeJob'; boostGreatSuccess?: boolean }
+  | { type: 'sleepUntilMorning' }
   | { type: 'cancelJob' }
   | { type: 'finishStory'; id: StoryId; branch?: 0 | 1 }
   | { type: 'unlockStoryCg'; id: StoryId }

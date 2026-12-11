@@ -1,3 +1,5 @@
+import type { WeatherKind } from '../../core/types'
+import { AmbientWeatherAudio } from './ambientWeather'
 import { Arranger, scores, type ScoreId, type SoundEffect } from './arranger'
 import { audioFolder, audioManifest, audioNames } from './catalog'
 export { scores, type ScoreId, type SoundEffect } from './arranger'
@@ -39,6 +41,8 @@ export class SoundManager {
   private bgm?:GainNode
   private sfx?:GainNode
   private voiceGain?:GainNode
+  private weather:WeatherKind='clear'
+  private weatherAudio?:AmbientWeatherAudio
   private voiceDucking=false
   private duckRestoreUntil=0
   private arranger?:Arranger
@@ -112,7 +116,9 @@ export class SoundManager {
         this.sfx=this.ctx.createGain();this.sfx.connect(this.master)
         this.voiceGain=this.ctx.createGain();this.voiceGain.connect(this.master)
         this.arranger=new Arranger(this.ctx)
-        this.ctx.onstatechange=()=>this.publish({unlocked:this.ctx?.state==='running'})
+        this.ctx.onstatechange=()=>{
+          this.publish({unlocked:this.ctx?.state==='running'});this.applyWeather()
+        }
       }
       const ctx=this.ctx
       this.gate=ctx.resume().then(()=>{
@@ -132,6 +138,20 @@ export class SoundManager {
     else this.bgm.gain.setTargetAtTime(this.state.bgmVolume*(this.voiceDucking?.75:1),now,.04)
     this.sfx.gain.setTargetAtTime(this.state.sfxVolume,now,.04)
     this.voiceGain?.gain.setTargetAtTime(this.state.voiceVolume,now,.025)
+    this.applyWeather()
+  }
+  private applyWeather(){
+    const level=this.state.muted?0:this.state.bgmVolume*.22
+    if(this.ctx?.state!=='running'||!this.master||this.weather==='clear'||!level){
+      this.weatherAudio?.setWeather('clear',0)
+      return
+    }
+    const audio=this.weatherAudio??=new AmbientWeatherAudio(this.ctx,this.master)
+    audio.setWeather(this.weather,level)
+  }
+  setWeather=(weather:WeatherKind)=>{
+    if(weather===this.weather)return
+    this.weather=weather;this.applyWeather()
   }
   setMuted=(muted:boolean)=>{this.publish({muted});this.applyVolumes();this.save()}
   toggleMuted=()=>this.setMuted(!this.state.muted)

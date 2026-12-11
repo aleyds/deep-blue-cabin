@@ -94,12 +94,16 @@ function parseRoom(value: unknown, inventory: GameState['inventory']): Placement
 
 export function parsePreferences(value: unknown): Preferences {
   const p = object(value), d = defaultPreferences
+  const weather = member(p.weather, ['clear', 'rain', 'mist', 'starfall'])
+  const roomTheme = member(p.roomTheme, ['classic', 'starlight', 'sakura_salt'])
   return {
     atmosphere: member(p.atmosphere, ['auto', 'day', 'dusk', 'night']) ?? d.atmosphere,
     speed: member(p.speed, [0, 1, 3]) ?? d.speed, lamp: member(p.lamp, ['auto', 'on', 'off']) ?? d.lamp,
     sound: typeof p.sound === 'boolean' ? p.sound : d.sound, plumbob: typeof p.plumbob === 'boolean' ? p.plumbob : d.plumbob,
     autoTalk: typeof p.autoTalk === 'boolean' ? p.autoTalk : d.autoTalk,
     portraitMode: member(p.portraitMode, ['mesh', 'layered']) ?? d.portraitMode,
+    ...(weather ? { weather } : {}),
+    ...(roomTheme ? { roomTheme } : {}),
   }
 }
 

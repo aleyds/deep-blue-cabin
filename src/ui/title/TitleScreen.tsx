@@ -1,6 +1,6 @@
 import { UiSprite } from '../UiSprite'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ArrowLeft, BookOpen, Expand, Images, Minimize, MoonStar, Music2, Play, Settings2, SkipForward, Star, Sun, VolumeX } from 'lucide-react'
+import { ArrowLeft, BookOpen, Expand, Images, Minimize, MoonStar, Music2, NotebookPen, Play, Settings2, SkipForward, Star, Sun, VolumeX } from 'lucide-react'
 import type { SlotId } from '../../core/memorySlots'
 import { clockLabel, timeOfDay } from '../../core/timeSystem'
 import type { Snapshot } from '../../bridge/gameStore'
@@ -11,10 +11,12 @@ import { LivingIllustration } from './LivingIllustration'
 import { TitleLogo } from './TitleLogo'
 import { GalleryPanel } from './GalleryPanel'
 import { cgUrl } from '../../data/storyChapters'
+import { APP_VERSION } from '../../data/changelog'
+import type { ReleaseNotesEntryProps } from '../ReleaseNotesModal'
 import './title.css'
 
 type Section = 'menu' | 'load' | 'new' | 'gallery' | 'settings'
-export interface TitleScreenProps {
+export interface TitleScreenProps extends ReleaseNotesEntryProps {
   v: Snapshot
   leaving: boolean
   onContinue(): void
@@ -49,7 +51,7 @@ function BgmPill() {
   </div>
 }
 
-export function TitleScreen({v,leaving,onContinue,onNew,onLoad,onCreate,onRetry,error}:TitleScreenProps) {
+export function TitleScreen({v,leaving,onContinue,onNew,onLoad,onCreate,onRetry,error,onOpenReleaseNotes,releaseNotesUnread}:TitleScreenProps) {
   const [section,setSection]=useState<Section>('menu')
   const wideGallery=useSyncExternalStore(watchGalleryLayout,()=>splitGallery.matches) && section==='gallery'
   const [full,setFull]=useState(Boolean(document.fullscreenElement))
@@ -132,6 +134,11 @@ export function TitleScreen({v,leaving,onContinue,onNew,onLoad,onCreate,onRetry,
     <LivingIllustration active={section==='menu'&&!leaving&&!v.story} wallpaper={v.gallery.titleWallpaper ? cgUrl(v.gallery.titleWallpaper):undefined}/>
     <div className="title-edge-wash" aria-hidden="true"/>
     <h1 className="title-brand"><TitleLogo/></h1>
+    {section==='menu'&&<button type="button" className="title-release-notes" aria-haspopup="dialog"
+      aria-description={releaseNotesUnread?'有未读更新':undefined} onClick={onOpenReleaseNotes}>
+      <NotebookPen size={16} aria-hidden="true"/>更新公告
+      {releaseNotesUnread&&<i className="release-notes-unread" aria-hidden="true"/>}
+    </button>}
     <nav className="title-menu" ref={nav} aria-label="主菜单" inert={(section!=='menu'&&!wideGallery)||leaving} aria-hidden={(section!=='menu'&&!wideGallery)||leaving||undefined} onPointerOver={e=>{const b=(e.target as HTMLElement).closest('button');if(b&&!b.contains(e.relatedTarget as Node|null))soundManager.play('hover')}}>
       <button type="button" className="title-choice title-primary" onClick={e=>slot?requestEntry(onContinue):newGame(e.currentTarget)}>
         <span className="title-command"><UiSprite kind="bow"/><strong>{slot?'继续陪伴':'新的开始'}</strong><small>{slot?'继续旅程':'初入小屋'}</small></span>
@@ -148,9 +155,9 @@ export function TitleScreen({v,leaving,onContinue,onNew,onLoad,onCreate,onRetry,
     </nav>
     {section!=='menu'&&!leaving&&<aside className={'title-subpanel'+(section==='gallery'?' title-gallery-panel':'')} role="dialog" aria-modal={!wideGallery} aria-labelledby="title-panel-heading" ref={panel} key={section}>
       <header className="title-panel-head"><button type="button" className="title-back" aria-label="返回主菜单" title="返回主菜单" onClick={back}><ArrowLeft size={19}/></button><UiSprite kind="bow"/><h2 id="title-panel-heading">{names[section]}</h2></header>
-      <div className="title-panel-body">{section==='settings'?<SettingsPanel v={v} onLoad={load} onCreate={create}/>:section==='gallery'?<GalleryPanel v={v}/>:<MemorySlots v={v} purpose={section==='new'?'new':'load'} onLoad={load} onCreate={create}/>}</div>
+      <div className="title-panel-body">{section==='settings'?<SettingsPanel v={v} onLoad={load} onCreate={create} releaseNotesUnread={releaseNotesUnread} onOpenReleaseNotes={onOpenReleaseNotes}/>:section==='gallery'?<GalleryPanel v={v}/>:<MemorySlots v={v} purpose={section==='new'?'new':'load'} onLoad={load} onCreate={create}/>}</div>
     </aside>}
-    <footer className="title-footer"><span className="title-version"><span>↑↓ 键盘导航 · Enter 确认</span><i/>v0.3.4 DeepSeek Whale Maid</span><BgmPill/></footer>
+    <footer className="title-footer"><span className="title-version"><span>↑↓ 键盘导航 · Enter 确认</span><i/>v{APP_VERSION} DeepSeek Whale Maid</span><BgmPill/></footer>
     <div className="title-arrival" aria-hidden="true"/>
   </section>
 }

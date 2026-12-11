@@ -12,14 +12,33 @@
 .clock-speed button {width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#ecf6ffdb}
 .clock-speed button[aria-pressed=true] {background:#b1d8f34d;color:white;box-shadow:inset 0 0 0 1px #fff8}
 .top-tools {top:var(--bottom);right:var(--edge);display:flex;gap:8px}
+.cabin:has(.follow-camera-bar) {
+  --follow-bar-top:var(--bottom);
+  --follow-bar-height:42px;
+}
+.cabin:has(.follow-camera-bar) .world {top:calc(var(--follow-bar-top) + var(--follow-bar-height) + 8px)}
+.follow-camera-bar {
+  position:absolute;z-index:2;top:var(--follow-bar-top);left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:3px;padding:4px;max-width:calc(100% - 2 * var(--edge));
+  color:#304e64;background:#fffbefde;border:1px solid #fff9;border-radius:var(--radius-pill);
+  box-shadow:inset 0 1px 0 #fff9,0 5px 18px #163a5926;backdrop-filter:blur(14px);
+}
+.follow-camera-bar button {min-height:32px;padding:0 9px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;white-space:nowrap}
+.follow-camera-bar button:hover,.follow-camera-bar button:focus-visible {background:#daedf4}
+.follow-camera-bar button:focus-visible {outline:2px solid #3f7c98;outline-offset:-2px}
+.follow-camera-bar .follow-exit {background:#f1e6d2;color:#66563d}
+.follow-zoom {display:flex;gap:2px;padding:0 4px;border-inline:1px solid #36536a33}
+.follow-zoom button {min-width:29px;padding:0 5px;font-size:17px;line-height:1}
 .water-tool {height:42px;width:42px;display:grid;place-items:center;transition:transform .18s ease,background .2s}
 .water-tool svg {height:19px;width:19px}
 .water-tool:hover {transform:translateY(-2px)}
 .water-tool[aria-pressed=true] {color:#baffde}
-.sky-menu {position:absolute;top:calc(100% + 9px);left:0;display:grid;min-width:140px;padding:7px;border-radius:24px;background:var(--glass-panel-bg)}
+.sky-menu {position:absolute;top:calc(100% + 9px);left:0;display:grid;min-width:150px;max-height:calc(100dvh - 95px);overflow-y:auto;overscroll-behavior:contain;padding:7px;border-radius:24px;background:var(--glass-panel-bg)}
 .sky-menu button {display:flex;align-items:center;gap:9px;padding:8px 11px;min-height:34px;border-radius:var(--radius-pill);font-size:13px;text-align:left}
 .sky-menu button[aria-pressed=true],.sky-menu button:hover {background:#d6ebff2d}
 .sky-menu button svg:last-child:not(:first-child) {margin-left:auto;color:var(--accent-mint)}
+.sky-weather {display:grid;border-top:1px solid #c5d9eb;margin-top:5px;padding-top:5px}
+.sky-weather-label {padding:4px 11px;color:var(--ink-secondary);font-size:11px;font-weight:700}
 .profile {left:var(--edge);bottom:var(--bottom);height:76px;display:flex;align-items:center;pointer-events:auto}
 .profile-portrait {position:absolute;left:0;top:2px;width:72px;height:72px;border-radius:50%;overflow:hidden;z-index:1;cursor:pointer;object-fit:cover;background:#b9d3e8;border:3px solid #fff8eb;box-shadow:0 0 0 2px #90c8f4,inset 0 1px 1px #fff,0 1px 13px #85ccedab}
 .live-avatar-canvas,.live-avatar-fallback {position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -119,4 +138,16 @@
 @media(max-width:700px){.resources .ui-sprite-coin,.resources .ui-sprite-heart{width:18px;height:18px}.cabin .hud-bond{padding:0 4px;min-height:22px}.cabin .action-dock button svg{width:25px;height:25px;padding:4px}.need progress{height:9px}}
 
 .cabin:has(.room-drawer) .needs {opacity:0;pointer-events:none;transition:opacity .15s ease}
-@media(max-width:700px){.cabin .top-tools{max-width:calc(100vw - 200px)}}
+@media(max-width:1250px) {.cabin:has(.follow-camera-bar) {--follow-bar-top:calc(var(--bottom) + 74px)}}
+@media(max-width:700px) {
+  .cabin .top-tools {max-width:calc(100vw - 200px)}
+  .cabin:has(.follow-camera-bar) {--follow-bar-top:calc(max(13px,env(safe-area-inset-top)) + 81px);--follow-bar-height:46px}
+  .follow-camera-bar {gap:2px}
+  .follow-camera-bar button {min-height:36px;padding:0 7px;font-size:12px}
+  .follow-zoom button {padding:0 5px;font-size:16px}
+}
+@media(max-width:536px) {
+  .cabin .top-tools[data-desktop] {flex-wrap:wrap;justify-content:flex-end}
+  .cabin:has(.top-tools[data-desktop]) .focus-chip {top:91px}
+}
+@media(max-width:365px) {.cabin:has(.follow-camera-bar) {--follow-bar-top:calc(max(13px,env(safe-area-inset-top)) + 119px)}}
