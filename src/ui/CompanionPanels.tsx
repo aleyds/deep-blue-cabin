@@ -9,6 +9,8 @@ import {MemorySlots} from './title/MemorySlots'
 import {voicePlayer} from '../engine/audio/voicePlayer'
 import {barkVoiceUrl} from '../engine/audio/voiceCatalog'
 import {fishTts} from '../engine/audio/fishTts'
+import {LiveAvatar} from './LiveAvatar'
+import {resolveRoomAvatarExpression} from './story/live2d/emotionDirector'
 import './title/fish-voice.css'
 
 const actionIcons = {set_cabin_ambience:Lamp, control_cabin_music:Music2, have_snack:Cookie, do_room_activity:Heart, manage_schedule:Clock3, arrange_decor:Armchair}
@@ -32,6 +34,20 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
   const fish=useSyncExternalStore(fishTts.subscribe,fishTts.getSnapshot)
   useSyncExternalStore(voicePlayer.subscribe,chatVoiceState)
   const voice=voicePlayer.getSnapshot()
+  const latestReply = activeReply ?? [...v.chat].reverse().find(m => m.role === 'assistant') ?? null
+  const avatarState = resolveRoomAvatarExpression({
+    game: v.game,
+    thinking: v.thinking,
+    bubbleText: v.bubble?.text ?? null,
+    activeCue: v.avatarCue,
+    cueText: v.avatarCueText,
+    cueStartedAt: v.avatarCueStartedAt,
+    cueUntil: v.avatarCueUntil,
+    voicePlaying: Boolean(voice.owner?.startsWith('chat-voice:')) && voice.playing,
+    voiceText: latestReply?.text,
+    voiceCue: latestReply?.live2d,
+    now: Date.now(),
+  })
   useEffect(()=>{
     mounted.current=true
     return ()=>{mounted.current=false;request.current++;fishTts.cancel(owner);voicePlayer.stop(owner)}
@@ -73,9 +89,14 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
   return (
     <div className="chat-panel">
       <div className="chat-identity">
-        <img src="/assets/portrait.webp" alt="" />
+        <LiveAvatar v={v} className="chat-avatar" variant="chat" activeLine={latestReply} />
         <div>
-          <h3>大肥鱼</h3>
+          <div className="chat-name-row">
+            <h3>大肥鱼</h3>
+            <span className="chat-emotion-pill" data-emotion={v.thinking ? 'thinking' : avatarState.emotion}>
+              {avatarState.label}
+            </span>
+          </div>
           <small className="online-chip">{v.thinking ? '正在想…' : v.online === false || !v.ai.key ? '本地陪伴' : '鲸语连线'}</small>
         </div>
         <Waves size={23} />
@@ -151,7 +172,7 @@ export function SettingsPanel({v,onLoad,onCreate}:{v:store.Snapshot;onLoad:(id:S
   {tab==='room'?<div className="settings-fields">
     <label className="option-row"><Sun size={20}/><span>小屋氛围</span><select value={prefs.atmosphere} onChange={e=>store.dispatch({type:'prefs',patch:{atmosphere:e.target.value as typeof prefs.atmosphere}})}><option value="auto">自动</option><option value="day">晴昼</option><option value="dusk">黄昏</option><option value="night">深夜</option></select></label>
     <label className="option-row"><Lamp size={20}/><span>床头灯</span><select value={prefs.lamp} onChange={e=>store.dispatch({type:'prefs',patch:{lamp:e.target.value as typeof prefs.lamp}})}><option value="auto">随氛围</option><option value="on">常亮</option><option value="off">熄灯</option></select></label>
-    <label className="option-row"><ScanFace size={20}/><span>剧情立绘表现</span><select aria-label="剧情立绘表现" value={prefs.portraitMode??'mesh'} onChange={e=>store.dispatch({type:'prefs',patch:{portraitMode:e.target.value==='layered'?'layered':'mesh'}})}><option value="mesh">灵动 2.5D（推荐）</option><option value="layered">经典原画（备用）</option></select></label>
+    <label className="option-row"><ScanFace size={20}/><span>剧情立绘表现</span><select aria-label="剧情立绘表现" value={prefs.portraitMode??'mesh'} onChange={e=>store.dispatch({type:'prefs',patch:{portraitMode:e.target.value==='layered'?'layered':'mesh'}})}><option value="mesh">灵动 2.5D · Live2D（推荐）</option><option value="layered">经典原画（备用）</option></select></label>
     {([['plumbob','头顶棱晶',Gem],['autoTalk','自主聊天',MessageSquare]] as const).map(([key,label,I])=><label className="option-row" key={key}><I size={20}/><span>{label}{key==='autoTalk'&&<small>每次至少间隔 3 分钟</small>}</span><input type="checkbox" role="switch" checked={prefs[key]} onChange={()=>store.dispatch({type:'prefs',patch:{[key]:!prefs[key]}})}/></label>)}
   </div>:tab==='audio'?<AudioSettings/>:tab==='ai'?(<form
           className="settings-fields"

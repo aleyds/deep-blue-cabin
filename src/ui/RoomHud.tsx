@@ -8,6 +8,7 @@ import {clockText,weekdayText,phaseOf,minuteOfDay} from '../core/timeSystem'
 import * as store from '../bridge/gameStore'
 import {soundManager} from '../engine/audio/soundManager'
 import {ChatPanel,SettingsPanel} from './CompanionPanels'
+import {LiveAvatar} from './LiveAvatar'
 import {FocusPanel,InventoryPanel} from './RoomPanels'
 import { WorkPanel } from './work/WorkPanel'
 import { BondPanel } from './work/BondPanel'
@@ -58,7 +59,7 @@ export function RoomHud({v,onHome}:{v:store.Snapshot;onHome:()=>void}){
         {(g.character.mode==='Sleeping'||g.character.mode==='Working')&&<button type="button" className="wake" onClick={()=>store.dispatch({type:'roam'})}>{g.character.mode==='Sleeping'?'唤醒':'小憩'}</button>}{g.character.mode==='Sleeping'&&(minuteOfDay(g.minutes)>=1260||minuteOfDay(g.minutes)<330)&&<button className="wake morning-wake" onClick={()=>store.dispatch({type:'sleepUntilMorning'})}>☀️ 睡到天亮</button>}</div>
         <div className="resources"><span title="金币" data-hud="coins"><UiSprite kind="coin"/>{Math.floor(g.coins)}</span><span title="房间舒适度"><Sparkles/>{comfortOf(g)}</span>
           <button type="button" className="hud-bond" data-hud="bond" aria-label="羁绊手账" aria-pressed={v.panel==='bond'} title={bondTitles[level]+(next?' · 距下一级 '+(next-bond.xp)+' XP':' · 羁绊满级')} onClick={()=>store.openPanel('bond')}><UiSprite kind="heart"/>Lv.{level}</button></div></div>
-      <img className="profile-portrait" src="/assets/portrait.webp" alt="大肥鱼"/></section>
+      <LiveAvatar v={v} className="profile-portrait" variant="hud"/></section>
       <div className="room-actions"><section className="needs glass" aria-label="角色需求">{needs.map(([k,label,I,a,b])=><div className="need" key={k} title={label+' '+Math.round(g.stats[k])+'%'} style={{'--jelly-a':a,'--jelly-b':b} as CSSProperties}><I size={15}/><span>{label}</span><progress aria-label={label} max={100} value={g.stats[k]}/><output>{Math.round(g.stats[k])}%</output></div>)}</section>
         <nav className="action-dock" role="toolbar" aria-label="小屋操作">{docks.map(([id,label,name,I])=><button key={id} title={name} aria-label={name} aria-pressed={v.panel===id} onClick={()=>store.openPanel(id)}><I/><span>{label}</span>{id==='focus'&&g.focus&&<i/>}</button>)}</nav></div></>}
     {g.focus&&!v.build&&v.panel!=='focus'&&<button className="focus-chip glass" onClick={()=>store.openPanel('focus')}><Clock3 size={14}/>{String(Math.floor(v.focusSeconds/60)).padStart(2,'0')}:{String(v.focusSeconds%60).padStart(2,'0')}</button>}

@@ -2,7 +2,7 @@ import { soundManager, type VoiceRoute } from './soundManager'
 
 export type VoiceEndReason='ended'|'cancelled'|'failed'|'muted'
 export interface VoiceSnapshot {
-  owner:string|null;src:string|null;playing:boolean;level:number;analysed:boolean;endedAt:number
+  owner:string|null;src:string|null;playing:boolean;level:number;zcr:number;brightness:number;analysed:boolean;endedAt:number
   status:'idle'|'loading'|'playing'|VoiceEndReason;requestId:number
 }
 export interface VoiceSoundPort {
@@ -23,8 +23,29 @@ export function voiceLevelFromSamples(samples:Float32Array):number {
   return Math.max(0,Math.min(1,(rms-.006)*6))
 }
 
+export function voiceSpectralCuesFromSamples(samples:Float32Array):{zcr:number;brightness:number} {
+  if(samples.length<2)return {zcr:0,brightness:0}
+  let sq=0,crossings=0,diffSq=0,prev=samples[0]
+  for(let i=0;i<samples.length;i++){
+    const s=samples[i]
+    sq+=s*s
+    if(i>0){
+      if((s>=0 && prev<0) || (s<0 && prev>=0))crossings++
+      const d=s-prev
+      diffSq+=d*d
+      prev=s
+    }
+  }
+  const rms=Math.sqrt(sq/samples.length)
+  if(rms<=0.008)return {zcr:0,brightness:0}
+  const zcr=Math.max(0,Math.min(1,crossings/(samples.length*0.25)))
+  const diffRms=Math.sqrt(diffSq/(samples.length-1))
+  const brightness=Math.max(0,Math.min(1,diffRms/(rms*1.4)))
+  return {zcr,brightness}
+}
+
 export class VoicePlayer {
-  private snapshot:VoiceSnapshot={owner:null,src:null,playing:false,level:0,analysed:false,endedAt:0,status:'idle',requestId:0}
+  private snapshot:VoiceSnapshot={owner:null,src:null,playing:false,level:0,zcr:0,brightness:0,analysed:false,endedAt:0,status:'idle',requestId:0}
   private listeners=new Set<()=>void>()
   private current:Playback|null=null
   private requestId=0
@@ -63,7 +84,7 @@ export class VoicePlayer {
       playback.audio.removeAttribute('src');playback.audio.load();playback.audio=undefined
     }
     this.sound.setVoiceDucking(false)
-    this.publish({playing:false,level:0,analysed:false,status:reason,endedAt:Date.now()})
+    this.publish({playing:false,level:0,zcr:0,brightness:0,analysed:false,status:reason,endedAt:Date.now()})
     playback.resolve(reason)
   }
   stop=(owner?:string)=>{
@@ -73,7 +94,7 @@ export class VoicePlayer {
   play=(src:string,owner:string):Promise<VoiceEndReason>=>{
     this.stop()
     const requestId=++this.requestId
-    this.publish({owner,src,playing:false,level:0,analysed:false,endedAt:0,status:'loading',requestId})
+    this.publish({owner,src,playing:false,level:0,zcr:0,brightness:0,analysed:false,endedAt:0,status:'loading',requestId})
     const {muted,voiceVolume}=this.sound.getSnapshot()
     if(muted || voiceVolume===0){this.publish({status:'muted',endedAt:Date.now()});return Promise.resolve('muted')}
     if(!src){this.publish({status:'failed',endedAt:Date.now()});return Promise.resolve('failed')}
@@ -110,8 +131,9 @@ export class VoicePlayer {
           if(typeof analyser.getFloatTimeDomainData==='function')analyser.getFloatTimeDomainData(samples)
           else{analyser.getByteTimeDomainData(bytes);for(let index=0;index<bytes.length;index++)samples[index]=(bytes[index]-128)/128}
           const target=voiceLevelFromSamples(samples),delta=Math.min(.1,Math.max(0,(now-last)/1000));last=now
+          const cues=voiceSpectralCuesFromSamples(samples)
           level+=(target-level)*(1-Math.exp(-delta/(target>level?.04:.065)))
-          this.publish({level});playback.raf=requestAnimationFrame(read)
+          this.publish({level,zcr:cues.zcr,brightness:cues.brightness});playback.raf=requestAnimationFrame(read)
         }
         playback.raf=requestAnimationFrame(read)
         return
@@ -127,7 +149,7 @@ export class VoicePlayer {
       await audio.play()
       if(this.current!==playback)return
       clearTimeout(playback.loadTimer);this.sound.setVoiceDucking(true)
-      this.publish({status:'playing',playing:true,analysed:false,level:0})
+      this.publish({status:'playing',playing:true,analysed:false,level:0,zcr:0,brightness:0})
     }catch{this.finish(playback,'failed')}
   }
   dispose=()=>{this.stop();this.unsubscribeSound();this.listeners.clear()}

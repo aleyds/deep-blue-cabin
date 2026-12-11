@@ -1,5 +1,5 @@
 import { UiSprite } from '../UiSprite'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { BookOpen, ChevronRight, Eye, FastForward, History, Pause, Play, Save, FolderOpen, Sparkle, Volume2, Waves, X } from 'lucide-react'
 import type { PortraitMode, StoryId } from '../../core/types'
 import { cgUrl, storyChapters } from '../../data/storyChapters'
@@ -7,6 +7,7 @@ import { soundManager } from '../../engine/audio/soundManager'
 import { voicePlayer } from '../../engine/audio/voicePlayer'
 import { storyVoiceUrl } from '../../engine/audio/voiceCatalog'
 import { LivePortrait } from './LivePortrait'
+import { inferTextLive2DCue } from './live2d/emotionDirector'
 import { storyAutoDelay, type StoryVoiceStatus } from './storyVoice'
 import './story.css'
 
@@ -58,6 +59,8 @@ function ChapterStage({ id, portraitMode, freshCg, onReveal, onBeginExit, onFini
   const paused = overlay !== null || closing || !!memoryOpen
   pausedRef.current=paused
   const speaking = !complete && !paused && !punctuation.test(line.text.charAt(typed - 1))
+  const lineCue = useMemo(() => inferTextLive2DCue(line.text, line.emotion), [line.text, line.emotion])
+  const lineProgress = line.text.length > 0 ? typed / line.text.length : 0
   const voiceSrc=storyVoiceUrl(id,index,answer)
   const matchesVoice=voice.owner===voiceOwner && voice.src===voiceSrc
   const voiceStatus:StoryVoiceStatus=matchesVoice ? voice.status : delivery?.src===voiceSrc && delivery.reason ? delivery.reason : 'idle'
@@ -172,7 +175,12 @@ function ChapterStage({ id, portraitMode, freshCg, onReveal, onBeginExit, onFini
     {cg && <><div className="story-cg-ambient" style={{ backgroundImage: 'url("' + cgUrl(chapter.cg) + '")' }}/><img className="story-cg" src={cgUrl(chapter.cg)} alt={chapter.title}/></>}
     <div className={'story-actor' + (cg ? ' story-actor-out' : '')} aria-hidden={cg}>
       <LivePortrait emotion={line.emotion} speaking={speaking && !cg} mode={portraitMode}
-        audioPlaying={voiceAvailable ? playing && !cg : undefined} audioLevel={playing && voice.analysed ? voiceLevel : undefined} audioAnalysed={playing && voice.analysed}/>
+        text={line.text} typed={typed} cue={lineCue} lineProgress={lineProgress}
+        audioPlaying={voiceAvailable ? playing && !cg : undefined}
+        audioLevel={playing && voice.analysed ? voiceLevel : undefined}
+        audioZcr={playing && voice.analysed ? voice.zcr : undefined}
+        audioBrightness={playing && voice.analysed ? voice.brightness : undefined}
+        audioAnalysed={playing && voice.analysed}/>
     </div>
     {hidden
       ? <button className="story-restore" aria-label="恢复剧情界面" onClick={resumeDialogue}/>

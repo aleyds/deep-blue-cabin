@@ -11,6 +11,7 @@ import { furnitureCatalog } from '../data/furnitureCatalog'
 import { localLine } from '../data/dialogueBank'
 import { phaseOf } from '../core/timeSystem'
 import type { CgId, Command, FoodId, FurnitureKind, GameState, JobId, Placement, StoryId } from '../core/types'
+import { composeCompanionCue, inferTextLive2DCue, type Live2DCue } from '../ui/story/live2d/emotionDirector'
 import type { PresentationEvent, ScenePort, SceneView } from './scenePort'
 
 export type Panel = 'build' | 'shop' | 'bag' | 'work' | 'bond' | 'focus' | 'chat' | 'settings' | null
@@ -30,6 +31,10 @@ export interface Snapshot extends SceneView {
   ai: AiSettings
   online: boolean | null
   suggestion: Reply['suggestedAction'] | null
+  avatarCue: Live2DCue | null
+  avatarCueText: string
+  avatarCueStartedAt: number
+  avatarCueUntil: number
   focusSeconds: number
   gallery: GlobalGalleryState
 }
@@ -77,6 +82,10 @@ let view: Snapshot = {
   ai: readAi(),
   online: null,
   suggestion: null,
+  avatarCue: null,
+  avatarCueText: '',
+  avatarCueStartedAt: 0,
+  avatarCueUntil: 0,
   focusSeconds: 0,
   gallery: gallery.sync(slotCollections()),
   story: null,
@@ -230,9 +239,18 @@ export function notice(text: string) {
   toastUntil = Date.now() + 3200
   post({ toast: text })
 }
-function speak(text: string) {
-  bubbleUntil = Date.now() + 4900
-  post({ bubble: { id: ++bubbleId, text: bubbleExcerpt(text) } })
+function speak(text: string, cue?: Live2DCue) {
+  const now = Date.now()
+  bubbleUntil = now + 4900
+  const fallbackEmo = game.character.mode === 'Sleeping' ? 'sleepy' : game.character.mode === 'Petting' ? 'shy' : 'normal'
+  const resolvedCue = cue ?? inferTextLive2DCue(text, fallbackEmo)
+  post({
+    bubble: { id: ++bubbleId, text: bubbleExcerpt(text) },
+    avatarCue: resolvedCue,
+    avatarCueText: text,
+    avatarCueStartedAt: now,
+    avatarCueUntil: now + 8500,
+  })
 }
 export function dispatch(cmd: Command) {
   if (view.story || view.memoryMode || view.work) return false
@@ -260,9 +278,18 @@ export function dispatch(cmd: Command) {
   if(cmd.type === 'feed') present({kind:'feed',food:cmd.id})
   else if(cmd.type === 'pet' && wasSleeping && game.character.mode === 'Sleeping') present({kind:'sleepPet'})
   if (cmd.type === 'place' || cmd.type === 'store') view = { ...view, selection: null }
+  const actionCue: Live2DCue | undefined =
+    cmd.type === 'pet'
+      ? { emotion: 'shy', gesture: 'shy_look_away', gaze: 'shy_away', blush: 0.95 }
+      : cmd.type === 'feed'
+        ? { emotion: 'happy', gesture: 'cheer', joy: 0.95 }
+        : undefined
   if (result.message) {
-    if (['interact', 'pet', 'feed', 'focus', 'roam', 'sleepUntilMorning'].includes(cmd.type)) speak(result.message)
+    if (['interact', 'pet', 'feed', 'focus', 'roam', 'sleepUntilMorning'].includes(cmd.type)) speak(result.message, actionCue)
     else if (cmd.type !== 'chat') notice(result.message)
+  } else if (actionCue) {
+    const now = Date.now()
+    view = { ...view, avatarCue: actionCue, avatarCueText: '', avatarCueStartedAt: now, avatarCueUntil: now + 6500 }
   }
   if (cmd.type === 'pet' || cmd.type === 'feed') interactionSound?.('pet')
   store(false, true)
@@ -331,6 +358,7 @@ function replace(newGame: GameState, screen: Snapshot['screen'], progress?: Stor
   availableStories = eligibleStories()
   gallery.sync([game.bonding])
   view = { ...view, screen, roomRevision: revision, panel: null, memoryMode:null, work: newGame.bonding.activeJob?.theatrical ? {id:newGame.bonding.activeJob.id,greatSuccess:!!newGame.bonding.activeJob.greatSuccess} : null, story: progress && screen==='room' ? {id:progress.id,source:'room',freshCg:false,progress} : null, thinking: false, chat: [], pendingActions:[], online: null, suggestion: null,
+    avatarCue: null, avatarCueText: '', avatarCueStartedAt: 0, avatarCueUntil: 0,
     toast: '', bubble: null, presentationEvent:null, camera: 'wide', build: false, selection: null }
   talkSince = Date.now()
   lastSave = talkSince
@@ -434,16 +462,23 @@ async function reply(purpose: 'chat' | 'focus' | 'ambient') {
   const result = await getReply(view.ai, game, view.chat, purpose, purpose === 'chat' ? cabin : undefined)
   if (epoch !== revision) return
   const { payload } = result
+  const cue = composeCompanionCue({
+    aiEmotion: payload.emotion,
+    live2d: payload.live2d,
+    text: payload.reply,
+    toolNames: payload.actions?.map(a => a.tool),
+    isFocusReward: purpose === 'focus',
+  })
   const applied = command(game, { type: 'chat', moodDelta: payload.moodDelta, earnBond: purpose === 'chat' }, Date.now())
   game = applied.state
   if (applied.focusReward) {present({kind:'focusComplete'});queuedReward = true}
   post({
     thinking: false, pendingActions: [],
     online: result.online,
-    chat: [...view.chat, { role: 'assistant', text: payload.reply, actions:payload.actions, proposals:payload.proposals }].slice(-40) as Line[],
+    chat: [...view.chat, { role: 'assistant', text: payload.reply, emotion: payload.emotion, live2d: cue, actions:payload.actions, proposals:payload.proposals }].slice(-40) as Line[],
     suggestion: payload.actions?.length || payload.proposals?.length ? null : payload.suggestedAction ?? null,
   })
-  speak(payload.reply)
+  speak(payload.reply, cue)
   store(false, purpose === 'chat')
   checkMilestones()
   if (queuedReward) {

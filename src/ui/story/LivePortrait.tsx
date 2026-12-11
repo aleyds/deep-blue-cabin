@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { PortraitEmotion, PortraitMode } from '../../core/types'
-import { createPortraitMesh, type PortraitMesh } from './portraitMesh'
+import type { PortraitMesh } from './portraitMesh'
+import type { Live2DCue } from './live2d/emotionDirector'
+import { createLive2DPortrait, preloadLive2DPortrait } from './live2d/createLive2DPortrait'
 import { portraitFrames, celMouthFrame, canBlinkEmotion, loadPortrait, portraitUrl, useFaceCue, type FaceCue } from './portraitFrames'
 import { audioFaceCue } from './storyVoice'
 
@@ -38,7 +40,9 @@ function LayeredSpriteFallback({ emotion, cue }: { emotion: PortraitEmotion; cue
   </div>
 }
 
-function LivePortraitMesh({ emotion, speaking, audioLevel, onFail }: { emotion: PortraitEmotion; speaking: boolean; audioLevel?:number; onFail: () => void }) {
+function LivePortraitMesh({ emotion, speaking, audioLevel, text, typed, audioZcr, audioBrightness, cue, lineProgress, onFail }: {
+  emotion: PortraitEmotion; speaking: boolean; audioLevel?:number; text?: string; typed?: number; audioZcr?: number; audioBrightness?: number; cue?: Live2DCue; lineProgress?: number; onFail: () => void
+}) {
   const canvas = useRef<HTMLCanvasElement>(null), engine = useRef<PortraitMesh | undefined>(undefined)
   const [ready, setReady] = useState(false)
   useEffect(() => {
@@ -47,7 +51,7 @@ function LivePortraitMesh({ emotion, speaking, audioLevel, onFail }: { emotion: 
     const lost = (event: Event) => { event.preventDefault(); if (live) onFail() }
     element.addEventListener('webglcontextlost', lost)
     try {
-      engine.current = createPortraitMesh(element, () => { if (live) setReady(true) })
+      engine.current = createLive2DPortrait(element, () => { if (live) setReady(true) })
       void engine.current.ready.catch(() => { if (live) onFail() })
     } catch { onFail() }
     return () => {
@@ -56,15 +60,17 @@ function LivePortraitMesh({ emotion, speaking, audioLevel, onFail }: { emotion: 
       engine.current?.dispose(); engine.current = undefined
     }
   }, [onFail])
-  useEffect(() => { engine.current?.frame(emotion, speaking, audioLevel) }, [emotion, speaking, audioLevel])
+  useEffect(() => {
+    engine.current?.frame(emotion, speaking, audioLevel, { text, typed, audioZcr, audioBrightness, cue, lineProgress })
+  }, [emotion, speaking, audioLevel, text, typed, audioZcr, audioBrightness, cue, lineProgress])
   return <>
     {!ready && <img className="story-art-start" src={portraitUrl(emotion)} alt=""/>}
     <canvas ref={canvas} className="story-art-mesh" data-ready={ready} aria-hidden="true"/>
   </>
 }
 
-export function LivePortrait({ emotion, speaking:textSpeaking, mode = 'mesh', audioLevel, audioPlaying, audioAnalysed }: {
-  emotion:PortraitEmotion; speaking:boolean; mode?:PortraitMode; audioLevel?:number; audioPlaying?:boolean; audioAnalysed?:boolean
+export function LivePortrait({ emotion, speaking:textSpeaking, mode = 'mesh', audioLevel, audioPlaying, audioAnalysed, text, typed, audioZcr, audioBrightness, cue, lineProgress }: {
+  emotion:PortraitEmotion; speaking:boolean; mode?:PortraitMode; audioLevel?:number; audioPlaying?:boolean; audioAnalysed?:boolean; text?:string; typed?:number; audioZcr?:number; audioBrightness?:number; cue?:Live2DCue; lineProgress?:number
 }) {
   const [failed, setFailed] = useState(false)
   const fallback = useRef(() => setFailed(true)).current
@@ -73,9 +79,12 @@ export function LivePortrait({ emotion, speaking:textSpeaking, mode = 'mesh', au
   const speaking=audioPlaying ?? textSpeaking
   const fallbackCue=useFaceCue(emotion,speaking)
   const voiceLevel=audioPlaying===true && audioAnalysed ? audioLevel : undefined
-  const cue=audioFaceCue(voiceLevel,speaking,fallbackCue)
-  useEffect(() => { for (const name of portraitFrames) void loadPortrait(name).catch(() => {}) }, [])
-  return <div className="story-portrait" role="img" aria-label="大肥鱼" data-portrait={channel} data-emotion={emotion} data-cue={cue} data-speaking={speaking}>
-    {channel === 'mesh' ? <LivePortraitMesh emotion={emotion} speaking={speaking} audioLevel={voiceLevel} onFail={fallback}/> : <LayeredSpriteFallback emotion={emotion} cue={cue}/>}
+  const faceCue=audioFaceCue(voiceLevel,speaking,fallbackCue)
+  useEffect(() => {
+    preloadLive2DPortrait()
+    for (const name of portraitFrames) void loadPortrait(name).catch(() => {})
+  }, [])
+  return <div className="story-portrait" role="img" aria-label="大肥鱼" data-portrait={channel} data-emotion={emotion} data-cue={faceCue} data-speaking={speaking}>
+    {channel === 'mesh' ? <LivePortraitMesh emotion={emotion} speaking={speaking} audioLevel={voiceLevel} text={text} typed={typed} audioZcr={audioZcr} audioBrightness={audioBrightness} cue={cue} lineProgress={lineProgress} onFail={fallback}/> : <LayeredSpriteFallback emotion={emotion} cue={faceCue}/>}
   </div>
 }

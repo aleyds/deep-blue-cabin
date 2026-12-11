@@ -4,6 +4,11 @@ import { comfortOf } from '../simulation'
 import { localLine } from '../../data/dialogueBank'
 import { cabinTools, type ToolTrace, type FurnitureProposal, type ToolResult } from './cabinTools'
 import { allowsSnackPurchase, cabinIntents } from './cabinIntent'
+import {
+  mapAiEmotionToPortrait,
+  sanitizeLive2DCue,
+  type Live2DCue,
+} from '../../ui/story/live2d/emotionDirector'
 export { allowsSnackPurchase } from './cabinIntent'
 
 export interface AiSettings {
@@ -13,7 +18,7 @@ export interface AiSettings {
   proxy: boolean
 }
 export const defaultAi: AiSettings = { baseUrl: 'https://api.deepseek.com/v1', key: '', model: 'deepseek-chat', proxy: true }
-export type Emotion = 'happy' | 'shy' | 'sleepy' | 'thinking' | 'hungry'
+export type Emotion = 'normal' | 'happy' | 'laugh' | 'shy' | 'surprised' | 'sleepy' | 'thinking' | 'hungry'
 interface ChatActions {
   actions?: ToolTrace[]
   proposals?: FurnitureProposal[]
@@ -23,17 +28,20 @@ export interface Reply extends ChatActions {
   moodDelta: number
   emotion: Emotion
   suggestedAction?: 'roam' | 'sleep' | 'work' | 'eat'
+  live2d?: Live2DCue
 }
 export interface Line extends ChatActions {
   role: 'user' | 'assistant'
   text: string
+  emotion?: Emotion
+  live2d?: Live2DCue
 }
 export interface CabinChatPort {
   snapshot(): unknown
   execute(name: string, args: unknown): ToolResult
   isCurrent(): boolean
 }
-const emotions = new Set<Emotion>(['happy', 'shy', 'sleepy', 'thinking', 'hungry'])
+const emotions = new Set<Emotion>(['normal', 'happy', 'laugh', 'shy', 'surprised', 'sleepy', 'thinking', 'hungry'])
 const actions = new Set(['roam', 'sleep', 'work', 'eat'])
 const chatText = (text: string) => Array.from(text.trim()).slice(0, 300).join('')
 export function bubbleExcerpt(text: string): string {
@@ -52,11 +60,15 @@ export function parseReply(text: string): Reply {
   if (!cleaned) throw new Error('空回复')
   const obj = replyObject(cleaned)
   if (typeof obj?.reply === 'string' && obj.reply.trim()) {
+    const emotion: Emotion = emotions.has(obj.emotion) ? obj.emotion : 'happy'
+    const rawCue = obj.live2d ?? obj.expression
+    const live2d = rawCue !== undefined ? sanitizeLive2DCue(rawCue, mapAiEmotionToPortrait(emotion)) : undefined
     return {
       reply: chatText(obj.reply),
       moodDelta: typeof obj.moodDelta === 'number' && Number.isFinite(obj.moodDelta) ? Math.min(15, Math.max(-5, obj.moodDelta)) : 3,
-      emotion: emotions.has(obj.emotion) ? obj.emotion : 'happy',
+      emotion,
       ...(actions.has(obj.suggestedAction) ? { suggestedAction: obj.suggestedAction } : {}),
+      ...(live2d ? { live2d } : {}),
     }
   }
   return { reply: chatText(cleaned), moodDelta: 3, emotion: 'happy' }
@@ -190,7 +202,7 @@ class TurnTools {
   }
 }
 
-const instruction = '你是大肥鱼，温柔俏皮的蓝鲸女仆。用自然中文回应玩家，按话题长短写完整的句子，最多300字。返回 JSON 对象，字段 reply、moodDelta(-5至15)、emotion(happy/shy/sleepy/thinking/hungry)、可选 suggestedAction(roam/sleep/work/eat)。'
+const instruction = '你是大肥鱼，温柔俏皮的蓝鲸女仆。用自然中文回应玩家，按话题长短写完整的句子，最多300字。返回 JSON 对象，字段 reply、moodDelta(-5至15)、emotion(normal/happy/laugh/shy/surprised/sleepy/thinking/hungry)、可选 suggestedAction(roam/sleep/work/eat)，并可附带 live2d 演出指令控制实时立绘与头像：{emotion(normal/happy/laugh/shy/surprised/sleepy), gesture(none/tilt/nod/shake/cheer/shy_look_away/drowsy_nod/ear_perk), gaze(center/left/right/up/down/shy_away), blush(0..1), eyeStarry(0..1), tear(0..1), joy(0..1), beats:[{at(0..1), emotion, gesture, gaze}]}（句中情绪转折时使用 beats）。'
 const toolInstruction = '可以用小屋工具回应玩家最新一句。依次完成其要求，每轮最多4个调用，最多两轮。按照实际工具结果说话，只在玩家当句明确让你买或吃时才允许零食空库存补购。'
 
 function describeResults(results: ToolResult[]) {
@@ -276,7 +288,12 @@ export async function getReply(
     else if (/累|困|晚安|睡/.test(player)) reply = '把今天的事情轻轻放在床头吧。窗边的月光和我，都在这儿陪你。'
     else if (/你好|在吗|早安|早上/.test(player)) reply = '在呀，我刚把窗帘系好了。你来的时候，小屋就热闹了一点。'
     else if (/难过|伤心|烦|不开心/.test(player)) reply = '我挪过来一点，把尾巴借你靠一会儿。慢慢说，我听着呢。'
-    const emotion: Emotion = state.character.mode === 'Sleeping' ? 'sleepy' : state.stats.hunger < 30 ? 'hungry' : 'happy'
+    let emotion: Emotion = state.character.mode === 'Sleeping' ? 'sleepy' : state.stats.hunger < 30 ? 'hungry' : 'happy'
+    if (purpose === 'focus') emotion = 'laugh'
+    else if (/累|困|晚安|睡/.test(player) || /晚安|睡|困/.test(reply)) emotion = 'sleepy'
+    else if (/难过|伤心|烦|不开心|喜欢|抱|摸|害羞/.test(player) || /蹭|挨着|害羞|唔/.test(reply)) emotion = 'shy'
+    else if (/哇|惊喜|真的吗|[？！!?]{2,}/.test(player + reply)) emotion = 'surprised'
+    else if (/哈哈|嘿嘿|太棒/.test(reply)) emotion = 'laugh'
     const payload = { reply, moodDelta: 4, emotion }
     return { payload: turn?.attach(payload) ?? payload, online: false }
   }

@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { PortraitEmotion } from '../../core/types'
+import type { Live2DCue } from './live2d/emotionDirector'
 import {
   portraitFrames,
   mouthTarget,
@@ -95,9 +96,19 @@ void main() {
   #include <colorspace_fragment>
 }`
 
+export interface SpeechSyncInfo {
+  text?: string
+  typed?: number
+  audioZcr?: number
+  audioBrightness?: number
+  cue?: Live2DCue
+  lineProgress?: number
+}
+
 export interface PortraitMesh {
   ready: Promise<void>
-  frame(emotion: PortraitEmotion, speaking: boolean, audioLevel?:number): void
+  frame(emotion: PortraitEmotion, speaking: boolean, audioLevel?:number, speech?:SpeechSyncInfo): void
+  setPaused?(paused: boolean): void
   dispose(): void
 }
 
