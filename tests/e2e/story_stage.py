@@ -7,6 +7,8 @@ from playwright.sync_api import sync_playwright
 
 URL = (sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:5192').rstrip('/')
 IDS = ['ch01_morning', 'ch02_desk_cocoa', 'ch03_payday_parfait', 'ch04_rainy_quilt', 'ch05_starlight_promise']
+PORTRAIT_FRAMES = {'normal', 'happy', 'laugh', 'shy', 'surprised', 'sleepy', 'talk', 'blink'}
+RIG_PATH = '/assets/live2d/dafeiyu/'
 
 
 def boot(browser, mobile=False, reduced=False, disable_gl=False):
@@ -75,12 +77,21 @@ def run():
                                   args=['--enable-unsafe-swiftshader'],headless=True)
         ctx,page,errors=boot(browser)
         portrait_requests=[]
-        page.on('request',lambda r: portrait_requests.append(r.url) if '/assets/portraits/' in r.url else None)
-        start(page,IDS[0],'mesh')
+        rig_requests=[]
+        def record_assets(request):
+            if '/assets/portraits/' in request.url:
+                portrait_requests.append(request.url.split('/assets/portraits/', 1)[1])
+            if RIG_PATH in request.url:
+                rig_requests.append(request.url.split(RIG_PATH, 1)[1])
+        page.on('request', record_assets)
+        with page.expect_response(lambda response: response.url.endswith(RIG_PATH + 'rig.json')) as rig_response:
+            start(page,IDS[0],'mesh')
         page.wait_for_selector('.story-art-mesh[data-ready=true]')
         page.wait_for_function("""cues.some(r=>r[1]==='closed-mouth') && cues.some(r=>r[1]==='open-mouth')""")
         complete=page.locator('.story-stage[data-complete=true]')
         complete.wait_for()
+        # Finishing the text does not stop the voice. The idle cue starts after speech ends.
+        page.wait_for_selector('.story-portrait[data-speaking=false]',timeout=12000)
         page.wait_for_function("""cues.some(r=>r[1]==='blink')""",timeout=8500)
         page.wait_for_function("""cues.at(-1)[1]==='rest'""")
         sample=page.evaluate("""() => {
@@ -91,7 +102,12 @@ def run():
             cacheLoads:[...performance.getEntriesByType('resource')].filter(e=>e.name.includes('/assets/portraits/')).length}
         }""")
         assert 65<=sample['blinkMs']<=350, sample
-        assert len(set(portrait_requests))==7
+        assert set(portrait_requests)=={f'dafeiyu_{frame}.webp' for frame in PORTRAIT_FRAMES}, portrait_requests
+        rig = rig_response.value.json()
+        part_requests = {part['src'] for part in rig['parts']}
+        assert len(rig['parts'])==len(part_requests)==56
+        assert sorted(rig_requests)==sorted({'rig.json', *part_requests}), rig_requests
+        sample['live2dParts'] = len(part_requests)
         page.get_by_role('button',name='自动',exact=True).click()
         page.wait_for_function("document.querySelector('.story-stage').dataset.step==='1'",timeout=6500)
         page.get_by_role('button',name='自动',exact=True).click()

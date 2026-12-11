@@ -1,6 +1,7 @@
 import type { GameState } from '../types'
 import { phaseOf, clockLabel } from '../timeSystem'
 import { comfortOf } from '../simulation'
+import { formatDiaryContext, normalizeMemoryFact } from '../memoryDiary'
 import { localLine } from '../../data/dialogueBank'
 import { cabinTools, type ToolTrace, type FurnitureProposal, type ToolResult } from './cabinTools'
 import { allowsSnackPurchase, cabinIntents } from './cabinIntent'
@@ -29,6 +30,7 @@ export interface Reply extends ChatActions {
   emotion: Emotion
   suggestedAction?: 'roam' | 'sleep' | 'work' | 'eat'
   live2d?: Live2DCue
+  memory?: string
 }
 export interface Line extends ChatActions {
   role: 'user' | 'assistant'
@@ -63,12 +65,14 @@ export function parseReply(text: string): Reply {
     const emotion: Emotion = emotions.has(obj.emotion) ? obj.emotion : 'happy'
     const rawCue = obj.live2d ?? obj.expression
     const live2d = rawCue !== undefined ? sanitizeLive2DCue(rawCue, mapAiEmotionToPortrait(emotion)) : undefined
+    const memory = Object.hasOwn(obj, 'memory') ? normalizeMemoryFact(obj.memory, 36) : undefined
     return {
       reply: chatText(obj.reply),
       moodDelta: typeof obj.moodDelta === 'number' && Number.isFinite(obj.moodDelta) ? Math.min(15, Math.max(-5, obj.moodDelta)) : 3,
       emotion,
       ...(actions.has(obj.suggestedAction) ? { suggestedAction: obj.suggestedAction } : {}),
       ...(live2d ? { live2d } : {}),
+      ...(memory ? { memory } : {}),
     }
   }
   return { reply: chatText(cleaned), moodDelta: 3, emotion: 'happy' }
@@ -203,6 +207,7 @@ class TurnTools {
 }
 
 const instruction = '你是大肥鱼，温柔俏皮的蓝鲸女仆。用自然中文回应玩家，按话题长短写完整的句子，最多300字。返回 JSON 对象，字段 reply、moodDelta(-5至15)、emotion(normal/happy/laugh/shy/surprised/sleepy/thinking/hungry)、可选 suggestedAction(roam/sleep/work/eat)，并可附带 live2d 演出指令控制实时立绘与头像：{emotion(normal/happy/laugh/shy/surprised/sleepy), gesture(none/tilt/nod/shake/cheer/shy_look_away/drowsy_nod/ear_perk), gaze(center/left/right/up/down/shy_away), blush(0..1), eyeStarry(0..1), tear(0..1), joy(0..1), beats:[{at(0..1), emotion, gesture, gaze}]}（句中情绪转折时使用 beats）。'
+  + '若玩家提到自己的称呼、喜好或重要约定，可在 JSON 中附带 memory（不超过36字的短句）记入长期记忆。'
 const toolInstruction = '可以用小屋工具回应玩家最新一句。依次完成其要求，每轮最多4个调用，最多两轮。按照实际工具结果说话，只在玩家当句明确让你买或吃时才允许零食空库存补购。'
 
 function describeResults(results: ToolResult[]) {
@@ -268,7 +273,8 @@ export async function getReply(
   try {
     if (!config.key.trim()) throw new Error('本地陪伴')
     turn?.check()
-    const context = instruction + '小屋当前情况 ' + JSON.stringify(contextFor(state))
+    const diary = formatDiaryContext(state.diary)
+    const context = instruction + '小屋当前情况 ' + JSON.stringify(contextFor(state)) + (diary ? ' 长期记忆 ' + JSON.stringify(diary) : '')
     const messages: ProviderMessage[] = [{ role: 'system', content: turn ? context + '\n' + toolInstruction + '\n' + JSON.stringify(turn.port.snapshot()) : context }, ...recent]
     const payload = turn
       ? turn.attach(await toolChat(config, messages, turn, budget))

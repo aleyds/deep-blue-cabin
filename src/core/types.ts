@@ -9,6 +9,8 @@ export type FurnitureKind = 'whale_bed' | 'oak_desk' | 'cloud_chair' | 'oak_nigh
 export type FoodId = 'dried_fish' | 'whale_cake' | 'soda' | 'cocoa'
 export type PortraitEmotion = 'normal' | 'happy' | 'laugh' | 'shy' | 'surprised' | 'sleepy'
 export type PortraitMode = 'mesh' | 'layered'
+export type AccessoryId = 'star_hairclip' | 'pearl_pin' | 'round_glasses' | 'whale_headphones' | 'cozy_scarf'
+export type AccessorySlot = 'hairpin' | 'eyewear' | 'headwear' | 'neckwear'
 export type JobId = 'aquarium_proofread' | 'jellyfish_radio' | 'seabed_illust' | 'tide_patisserie'
 export type StoryId = 'ch01_morning' | 'ch02_desk_cocoa' | 'ch03_payday_parfait' | 'ch04_rainy_quilt' | 'ch05_starlight_promise'
 export type CgId = 'cg_01_morning_sunlight' | 'cg_02_desk_cocoa' | 'cg_03_payday_parfait' | 'cg_04_rainy_quilt' | 'cg_05_starlight_promise'
@@ -33,11 +35,26 @@ export interface Character {
   mode: Mode; pos: Cell; path: Cell[]; facing: number; targetId?: string
   intent?: 'sleep' | 'work' | 'focus'; actionLeft: number; roamIn: number
 }
+export interface DiaryEntry {
+  id: string
+  day: number
+  time: string
+  text: string
+  emotion?: PortraitEmotion
+  source: 'chat' | 'event' | 'manual'
+}
+export interface CabinDiary {
+  playerName?: string
+  facts: string[]
+  entries: DiaryEntry[]
+}
 export interface GameState {
   version: 1; minutes: number; coins: number; stats: Stats; room: Placement[]
   foods: Record<FoodId, number>; inventory: Partial<Record<FurnitureKind, number>>
   character: Character; prefs: Preferences; focus: { endsAt: number; minutes: number } | null
   bonding: BondingState
+  diary?: CabinDiary
+  wardrobe?: { owned: AccessoryId[]; equipped: AccessoryId[] }
   recent: string[]; lastNight?: number; coinProgress?: number
 }
 export type Command =
@@ -45,11 +62,14 @@ export type Command =
   | { type: 'pet' | 'roam' | 'cancelFocus' }
   | { type: 'feed' | 'buyFood'; id: FoodId }
   | { type: 'buyFurniture'; kind: FurnitureKind }
+  | { type: 'buyAccessory'; id: AccessoryId }
+  | { type: 'toggleAccessory'; id: AccessoryId }
   | { type: 'place'; item: Placement }
   | { type: 'store'; id: string }
   | { type: 'focus'; minutes: 15 | 25 | 45 }
   | { type: 'prefs'; patch: Partial<Preferences> }
   | { type: 'chat'; moodDelta: number; earnBond?: boolean }
+  | { type: 'updateDiary'; playerName?: string; addFact?: string; removeFact?: string; addEntry?: string; removeEntryId?: string }
   | { type: 'startJob'; id: JobId; theatrical?: boolean; greatSuccess?: boolean }
   | { type: 'completeJob' | 'sleepUntilMorning' }
   | { type: 'cancelJob' }

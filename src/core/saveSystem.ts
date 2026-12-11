@@ -1,12 +1,14 @@
+import { accessoryCatalog } from '../data/accessoryCatalog'
 import { defaultRoom } from '../data/defaultRoom'
 import { furnitureCatalog } from '../data/furnitureCatalog'
 import { jobCatalog } from '../data/jobCatalog'
 import { storyCgs, storyIds } from './bondSystem'
 import { setRoaming, usableChairs } from './characterFsm'
 import { blockedCells, footprint, geometryCheck, gridCell, interactionAnchors, occupiedCells, safeStandingCell, WALL_HEIGHT } from './gridSystem'
+import { normalizeDiary } from './memoryDiary'
 import { cellKey, GRID_SIZE, insideGrid, neighbors } from './pathfinding'
 import { createGame, defaultPreferences } from './simulation'
-import type { BondingState, Cell, Character, FoodId, FurnitureKind, GameState, JobId, Placement, Preferences } from './types'
+import type { AccessoryId, AccessorySlot, BondingState, Cell, Character, FoodId, FurnitureKind, GameState, JobId, Placement, Preferences } from './types'
 
 type Obj = Record<string, unknown>
 const kinds = Object.keys(furnitureCatalog) as FurnitureKind[]
@@ -112,6 +114,20 @@ function parseBonding(value: unknown): BondingState {
   }
 }
 
+function parseWardrobe(value: unknown): GameState['wardrobe'] {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
+  const wardrobe = object(value)
+  const owned = knownList(wardrobe.owned, Object.keys(accessoryCatalog) as AccessoryId[])
+  const slots = new Set<AccessorySlot>()
+  const equipped = knownList(wardrobe.equipped, owned).filter(id => {
+    const { slot } = accessoryCatalog[id]
+    if (slots.has(slot)) return false
+    slots.add(slot)
+    return true
+  })
+  return { owned, equipped }
+}
+
 /** Even an old layout with every bed entrance sealed can be recovered by packing the obstructions. */
 function restoreStandingCell(state: GameState): Cell {
   const current = safeStandingCell(state, state.room)
@@ -204,6 +220,9 @@ export function importSave(raw: string): GameState {
   state.coins = Math.trunc(numeric(p.coins, state.coins))
   state.prefs = parsePreferences(p.prefs)
   state.bonding = parseBonding(p.bonding)
+  const diary = normalizeDiary(p.diary), wardrobe = parseWardrobe(p.wardrobe)
+  if (diary) state.diary = diary
+  if (wardrobe) state.wardrobe = wardrobe
   state.recent = Array.isArray(p.recent) ? p.recent.filter((note): note is string => typeof note === 'string').slice(-8) : []
   if (p.lastNight !== undefined) state.lastNight = Math.trunc(numeric(p.lastNight, -1, -1))
   if (p.coinProgress !== undefined) state.coinProgress = numeric(p.coinProgress, 0, 0, 1)

@@ -153,7 +153,7 @@ export function Cabin(){
       onNew={()=>{const i=v.slots.findIndex(s=>!s);if(i>=0)create((i+1) as SlotId)}}
       onLoad={load} onCreate={create} error={error} onRetry={()=>setAttempt(i=>i+1)}/>}
     {leaving&&<div aria-hidden="true" className="entry-mist"/>}
-    {v.story&&<StoryStage id={v.story.id} portraitMode={v.game.prefs.portraitMode ?? 'mesh'} freshCg={v.story.freshCg} progress={v.story.progress} revision={v.roomRevision} memoryOpen={!!v.memoryMode} canSave={v.story.source==='room'} onMemory={store.openMemory} onProgress={store.updateStoryProgress}
+    {v.story&&<StoryStage id={v.story.id} portraitMode={v.game.prefs.portraitMode ?? 'mesh'} equippedAccessories={v.game.wardrobe?.equipped} freshCg={v.story.freshCg} progress={v.story.progress} revision={v.roomRevision} memoryOpen={!!v.memoryMode} canSave={v.story.source==='room'} onMemory={store.openMemory} onProgress={store.updateStoryProgress}
       onReveal={store.revealStoryCg} onBeginExit={store.beginStoryExit} onFinish={store.finishStory}/>}
     {v.work&&<WorkStageModal v={v}/>}
     {v.memoryMode&&<SaveLoadModal v={v}/>}

@@ -1,4 +1,4 @@
-import type { PortraitEmotion } from '../../../core/types'
+import type { AccessoryId, PortraitEmotion } from '../../../core/types'
 import {
   canBlinkEmotion,
   mouthTarget,
@@ -14,6 +14,10 @@ import { Live2DWebGLRenderer } from './webglRenderer'
 export interface CreateLive2DOptions {
   view?: Partial<RenderViewOptions>
   interactive?: boolean
+}
+
+export interface Live2DPortrait extends PortraitMesh {
+  setEquippedAccessories(equipped: AccessoryId[] | undefined): void
 }
 
 const RIG_BASE = () => import.meta.env.BASE_URL + 'assets/live2d/dafeiyu/'
@@ -58,7 +62,7 @@ export function createLive2DPortrait(
   canvas: HTMLCanvasElement,
   onReady: () => void,
   options?: CreateLive2DOptions,
-): PortraitMesh {
+): Live2DPortrait {
   const physics = new DafeiyuPhysicsRig()
   const params = createNeutralParams()
   const viewOptions: RenderViewOptions = { ...createDefaultViewOptions(), ...options?.view }
@@ -88,12 +92,12 @@ export function createLive2DPortrait(
   let smoothPointerY = 0
 
   const resize = () => {
-    const side = Math.max(1, canvas.clientWidth)
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const targetPx = Math.max(1, Math.round(side * dpr))
-    if (canvas.width !== targetPx || canvas.height !== targetPx) {
-      canvas.width = targetPx
-      canvas.height = targetPx
+    const width = Math.max(1, Math.round(canvas.clientWidth * dpr))
+    const height = Math.max(1, Math.round(canvas.clientHeight * dpr))
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
     }
   }
   const observer = new ResizeObserver(resize)
@@ -217,6 +221,9 @@ export function createLive2DPortrait(
       speaking = action
       audioLevel = level
       speechInfo = speech
+    },
+    setEquippedAccessories(equipped) {
+      viewOptions.equippedAccessories = equipped
     },
     setPaused(nextPaused) {
       if (paused === nextPaused) return

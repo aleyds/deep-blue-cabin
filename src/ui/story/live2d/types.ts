@@ -1,3 +1,5 @@
+import type { AccessoryId } from '../../../core/types'
+
 export type RigPartGroup = 'hair' | 'body' | 'head' | 'face' | 'accessory'
 
 export interface RigBounds {
@@ -138,6 +140,7 @@ export interface RenderViewOptions {
   panY: number
   showWireframe: boolean
   partStates?: Record<string, { visible?: boolean; opacity?: number }>
+  equippedAccessories?: AccessoryId[]
 }
 
 export function createDefaultPhysicsTuning(): PhysicsTuningConfig {

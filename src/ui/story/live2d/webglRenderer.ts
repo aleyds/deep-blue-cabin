@@ -1,3 +1,5 @@
+import type { AccessoryId } from '../../../core/types'
+import { createAccessoryOverlay } from './accessoryOverlays'
 import { evalBezier1D, evalBezierPath1D, evalCubicWarpDeltaInto, type Vec2 } from './bezierWarp'
 import type { Live2DParams, PhysicsOutputs, RenderViewOptions, RigDefinition, RigPartDef } from './types'
 
@@ -53,8 +55,17 @@ void main() {
 }
 `
 
+const accessoryLayers: { id: AccessoryId; depth: number }[] = [
+  { id: 'whale_headphones', depth: 0.48 },
+  { id: 'cozy_scarf', depth: 1.06 },
+  { id: 'round_glasses', depth: 0.86 },
+  { id: 'star_hairclip', depth: 0.90 },
+  { id: 'pearl_pin', depth: 0.90 },
+]
+
 interface RuntimePart {
   def: RigPartDef
+  accessory?: typeof accessoryLayers[number]
   texture: WebGLTexture
   cols: number
   rows: number
@@ -134,9 +145,8 @@ export function evalBrowCurveY(browY: number, browAng: number, innerToOuter: num
 
 /**
  * Pure opacity evaluation for each Live2D rig part with crisp non-overlapping state switches:
- * - Closed-mouth parts (`mouth_closed`, `mouth_sleepy`, `mouth_shy`) vanish before open-mouth parts appear.
- * - Open-mouth modes are mutually exclusive between `mouth_pout` (O/U), `mouth_talk` (calm E/neutral),
- *   and `mouth_cavity + tongue + teeth + lip_open` (A/I/smile).
+ * - Closed and open mouths use the dominant opacity during the transition.
+ * - Open-mouth modes are mutually exclusive: rounded pout, small talk, or wide smile.
  */
 export function computePartOpacity(id: string, params: Live2DParams): number {
   if (id === 'face_blush') return clamp(params.blush, 0, 1)
@@ -179,17 +189,20 @@ export function computePartOpacity(id: string, params: Live2DParams): number {
 
   if (id.startsWith('mouth_')) {
     const open = clamp(params.mouthOpenY, 0, 1)
-    const closedVis = smoothstep(0.06, 0.02, open)
-    const openVis = smoothstep(0.06, 0.11, open)
+    const closedVis = smoothstep(0.10, 0.05, open)
+    const openVis = smoothstep(0.08, 0.14, open)
+    // The ramps overlap briefly. Draw only the stronger silhouette to avoid ghosting.
+    const showClosed = closedVis >= openVis
 
     const sleepyW = clamp(params.sleepyMouth, 0, 1)
     const shyW = clamp(params.shyMouth, 0, 1)
     const normW = Math.max(0, 1 - sleepyW - shyW)
-    const wSum = Math.max(1, normW + sleepyW + shyW)
+    const closedAlpha = showClosed ? closedVis / Math.max(1, normW + sleepyW + shyW) : 0
 
-    if (id === 'mouth_closed') return closedVis * (normW / wSum)
-    if (id === 'mouth_sleepy') return closedVis * (sleepyW / wSum)
-    if (id === 'mouth_shy') return closedVis * (shyW / wSum)
+    if (id === 'mouth_closed') return closedAlpha * normW
+    if (id === 'mouth_sleepy') return closedAlpha * sleepyW
+    if (id === 'mouth_shy') return closedAlpha * shyW
+    if (showClosed) return 0
 
     const isPout =
       params.mouthForm < -0.45 ||
@@ -198,8 +211,7 @@ export function computePartOpacity(id: string, params: Live2DParams): number {
     if (id === 'mouth_pout') return isPout ? openVis : 0
     if (isPout) return 0
 
-    // Mutually exclusive open mouth styles: never ghost mouth_talk over mouth_cavity!
-    const useSmileMouth = params.mouthForm >= 0.45
+    const useSmileMouth = params.mouthForm >= 0.50 && open >= 0.45
     if (id === 'mouth_talk') return useSmileMouth ? 0 : openVis
     if (!useSmileMouth) return 0
     if (id === 'mouth_teeth') return openVis * clamp(1 - params.mouthFunnel * 0.5, 0.2, 1)
@@ -256,7 +268,6 @@ export class Live2DWebGLRenderer {
   private readonly neckPx: Vec2
   private readonly headPx: Vec2
   private readonly mouthUpperLipY: number
-  private readonly mouthCavitySpan: number
   private readonly eyeLAnchorY: number
   private readonly eyeRAnchorY: number
   private readonly eyeLBounds: { x: number; w: number; topY: number; h: number }
@@ -318,20 +329,39 @@ export class Live2DWebGLRenderer {
     const aPos = gl.getAttribLocation(this.program, 'a_pos')
     const aUv = gl.getAttribLocation(this.program, 'a_uv')
 
-    const sorted = [...rig.parts].sort((a, b) => a.zIndex - b.zIndex)
-    this.parts = sorted.map(def => {
+    const parts = rig.parts.map(def => {
       const img = images.get(def.id)
       if (!img) throw new Error(`Missing image for Live2D part: ${def.id}`)
       const part = this.buildRuntimePart(def, img, aPos, aUv)
       this.partById.set(def.id, part)
       return part
     })
+    // Place purchased layers over the fringe and maid headband, under the free ahoge.
+    const accessoryZ = Math.max(
+      this.partById.get('hair_bangs')?.def.zIndex ?? 0,
+      this.partById.get('maid_headdress')?.def.zIndex ?? 0,
+    )
+    accessoryLayers.forEach((accessory, index) => {
+      const overlay = createAccessoryOverlay(accessory.id, rig)
+      if (!overlay) return
+      const def: RigPartDef = {
+        id: accessory.id,
+        group: 'accessory',
+        src: '',
+        zIndex: accessoryZ + (index + 1) / (accessoryLayers.length + 1),
+        bounds: overlay.bounds,
+        pivot: accessory.id === 'cozy_scarf' ? rig.neckPivot : rig.headPivot,
+        meshCols: 4,
+        meshRows: 4,
+      }
+      const part = this.buildRuntimePart(def, overlay.canvas, aPos, aUv)
+      part.accessory = accessory
+      parts.push(part)
+    })
+    this.parts = parts.sort((a, b) => a.def.zIndex - b.def.zIndex)
 
     const mouthCavity = this.partById.get('mouth_cavity') ?? this.partById.get('mouth_lip_open')
     this.mouthUpperLipY = mouthCavity ? mouthCavity.def.pivot.y * this.H : this.H * 0.4552
-    this.mouthCavitySpan = mouthCavity
-      ? Math.max(20, mouthCavity.def.bounds.y + mouthCavity.def.bounds.h - this.mouthUpperLipY)
-      : 56
 
     const eyeLSclera = this.partById.get('eye_L_sclera')
     const eyeRSclera = this.partById.get('eye_R_sclera')
@@ -398,7 +428,7 @@ export class Live2DWebGLRenderer {
 
   private buildRuntimePart(
     def: RigPartDef,
-    img: HTMLImageElement,
+    img: TexImageSource,
     aPos: number,
     aUv: number,
   ): RuntimePart {
@@ -711,7 +741,7 @@ export class Live2DWebGLRenderer {
     clockSec: number,
     shadowOffset?: Vec2,
   ): void {
-    const { def, basePos, localUV, vertexData, vertexCount } = part
+    const { def, accessory, basePos, localUV, vertexData, vertexCount } = part
     const id = def.id
     const pivotX = def.pivot.x * this.W
     const pivotY = def.pivot.y * this.H
@@ -726,7 +756,11 @@ export class Live2DWebGLRenderer {
       const v = localUV[i * 2 + 1]
       let pt: Vec2
 
-      if (id === 'back_hair') {
+      if (accessory) {
+        pt = id === 'cozy_scarf'
+          ? this.evalBodyPoint(x, y, params, accessory.depth)
+          : this.applyHeadTransform(x, y, liveHead, params, accessory.depth, accessory.depth, 0.05)
+      } else if (id === 'back_hair') {
         evalCubicWarpDeltaInto(u, v, this.backHairWarpDx, this.backHairWarpDy, this.warpOut)
         const basePt = this.applyHeadTransform(x + this.warpOut[0], y + this.warpOut[1], liveHead, params, -0.45, -0.32, 0.04)
         const lowerBlend = smoothstep(0.45, 0.92, v)
@@ -927,46 +961,29 @@ export class Live2DWebGLRenderer {
         const funnel = clamp(params.mouthFunnel, 0, 1)
         const pucker = clamp(params.mouthPucker, 0, 1)
         const mouthX = clamp(params.mouthX, -1, 1)
-        const upperLipY = this.mouthUpperLipY
-        const openScale = 0.20 + open * 0.80 + funnel * 0.18 - pucker * 0.12
-
-        const aiueoWidth = clamp(
-          0.90 + form * 0.22 - funnel * 0.28 - pucker * 0.34,
-          0.50,
-          1.18,
-        )
-        const widthScale =
-          id === 'mouth_pout'
-            ? clamp(0.76 + funnel * 0.34 - pucker * 0.18, 0.56, 1.12)
-            : id === 'mouth_talk'
-              ? clamp(0.86 + form * 0.18 - funnel * 0.18 - pucker * 0.22, 0.62, 1.12)
-              : id === 'mouth_closed' || id === 'mouth_sleepy' || id === 'mouth_shy'
-                ? clamp(0.92 + form * 0.14 - pucker * 0.26, 0.65, 1.12)
-                : aiueoWidth
-
-        const shiftX = mouthX * 6.5
-        const mx = pivotX + (x - pivotX) * widthScale + shiftX
-        let my = y
+        let widthScale: number
+        let my: number
         if (id === 'mouth_closed' || id === 'mouth_sleepy' || id === 'mouth_shy') {
+          widthScale = clamp(0.92 + form * 0.14 - pucker * 0.26, 0.65, 1.12)
           const curl = evalBezierPath1D(u, 1.0, -0.15, -0.15, 1.0)
-          my = y - form * 3.2 * curl - mouthX * (u - 0.5) * 4.5
-        } else if (id === 'mouth_teeth') {
-          const teethScale = 0.88 + open * 0.12
-          const dy = y - upperLipY
-          my = (dy > 0 ? upperLipY + dy * teethScale : y) - mouthX * (u - 0.5) * 3.0
-        } else if (id === 'mouth_tongue') {
-          my = y - (1 - openScale) * this.mouthCavitySpan * 0.68 - mouthX * (u - 0.5) * 3.0
+          my = y - form * 2.2 * curl - mouthX * (u - 0.5) * 4.5
         } else if (id === 'mouth_pout') {
-          const poutScale = clamp(0.55 + open * 0.45 + funnel * 0.12 - pucker * 0.10, 0.45, 1.15)
+          widthScale = clamp(0.76 + open * 0.20 + funnel * 0.16 - pucker * 0.16, 0.62, 1.08)
+          const poutScale = clamp(0.66 + open * 0.38 + funnel * 0.08 - pucker * 0.08, 0.62, 1.12)
+          const upperLipY = this.mouthUpperLipY
           const dy = y - upperLipY
           my = (dy > 0 ? upperLipY + dy * poutScale : y) - mouthX * (u - 0.5) * 3.0
         } else if (id === 'mouth_talk') {
-          const talkScale = clamp(0.45 + open * 0.65 - pucker * 0.12, 0.40, 1.12)
+          widthScale = clamp(0.76 + open * 0.24 + form * 0.08 - funnel * 0.14 - pucker * 0.18, 0.64, 1.06)
+          const talkScale = clamp(0.68 + open * 0.36 - pucker * 0.08, 0.64, 1.08)
           my = pivotY + (y - pivotY) * talkScale - mouthX * (u - 0.5) * 3.5
         } else {
-          const dy = y - upperLipY
-          my = (dy > 0 ? upperLipY + dy * openScale : y) - mouthX * (u - 0.5) * 3.6
+          widthScale = clamp(0.80 + open * 0.20 + form * 0.10 - funnel * 0.22 - pucker * 0.26, 0.58, 1.10)
+          const openScale = clamp(0.55 + open * 0.45 + funnel * 0.10 - pucker * 0.08, 0.52, 1.08)
+          // Each smile layer uses the same pivot and shear in rig coordinates.
+          my = pivotY + (y - pivotY) * openScale - mouthX * (x - pivotX) * 0.05
         }
+        const mx = pivotX + (x - pivotX) * widthScale + mouthX * 6.5
         pt = this.applyHeadTransform(mx, my, liveHead, params, 0.76, 0.70, 0.05)
       } else if (id === 'brow_L' || id === 'brow_R') {
         const isL = id === 'brow_L'
@@ -1105,11 +1122,13 @@ export class Live2DWebGLRenderer {
     gl.uniform2f(this.uPan, this.lastPanX, this.lastPanY)
 
     const partStates = view?.partStates
+    const equipped = view?.equippedAccessories
     const overBangsQueue: Array<{ part: RuntimePart; passAlpha: number }> = []
     const visibleParts: RuntimePart[] = []
     const bangsPart = this.partById.get('hair_bangs')
 
     for (const part of this.parts) {
+      if (part.accessory && !equipped?.includes(part.accessory.id)) continue
       const def = part.def
       const override = partStates?.[def.id]
       if (override?.visible === false) continue

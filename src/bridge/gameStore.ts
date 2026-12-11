@@ -2,6 +2,7 @@ import { advance, command, comfortOf } from '../core/simulation'
 import { bondLevel, storyCgs, storyEligible, storyIds } from '../core/bondSystem'
 import { GALLERY_KEY, GalleryStorage, type GlobalGalleryState } from './galleryStorage'
 import { readBackup, type StoryCursor, type MemorySlot, type SlotId } from '../core/memorySlots'
+import { extractMemoryFromUtterance, mergeDiary } from '../core/memoryDiary'
 import { RoomMemory, storageMessage } from './roomMemory'
 import { localId, MEMORY_PREFIX } from './slotStorage'
 import { allowsSnackPurchase, bubbleExcerpt, defaultAi, getReply, type AiSettings, type CabinChatPort, type Line, type Reply } from '../core/ai/aiClient'
@@ -279,17 +280,19 @@ export function dispatch(cmd: Command) {
   else if(cmd.type === 'pet' && wasSleeping && game.character.mode === 'Sleeping') present({kind:'sleepPet'})
   if (cmd.type === 'place' || cmd.type === 'store') view = { ...view, selection: null }
   const actionCue: Live2DCue | undefined =
-    cmd.type === 'pet'
+    cmd.type === 'pet' || cmd.type === 'toggleAccessory'
       ? { emotion: 'shy', gesture: 'shy_look_away', gaze: 'shy_away', blush: 0.95 }
-      : cmd.type === 'feed'
+      : cmd.type === 'feed' || cmd.type === 'buyAccessory'
         ? { emotion: 'happy', gesture: 'cheer', joy: 0.95 }
         : undefined
-  if (result.message) {
-    if (['interact', 'pet', 'feed', 'focus', 'roam', 'sleepUntilMorning'].includes(cmd.type)) speak(result.message, actionCue)
-    else if (cmd.type !== 'chat') notice(result.message)
-  } else if (actionCue) {
-    const now = Date.now()
-    view = { ...view, avatarCue: actionCue, avatarCueText: '', avatarCueStartedAt: now, avatarCueUntil: now + 6500 }
+  if (result.message && ['interact', 'pet', 'feed', 'focus', 'roam', 'sleepUntilMorning'].includes(cmd.type)) {
+    speak(result.message, actionCue)
+  } else {
+    if (actionCue) {
+      const now = Date.now()
+      view = { ...view, avatarCue: actionCue, avatarCueText: '', avatarCueStartedAt: now, avatarCueUntil: now + 6500 }
+    }
+    if (result.message && cmd.type !== 'chat') notice(result.message)
   }
   if (cmd.type === 'pet' || cmd.type === 'feed') interactionSound?.('pet')
   store(false, true)
@@ -471,6 +474,7 @@ async function reply(purpose: 'chat' | 'focus' | 'ambient') {
   })
   const applied = command(game, { type: 'chat', moodDelta: payload.moodDelta, earnBond: purpose === 'chat' }, Date.now())
   game = applied.state
+  if (payload.memory) game = { ...game, diary: mergeDiary(game.diary, { addFacts: [payload.memory] }) }
   if (applied.focusReward) {present({kind:'focusComplete'});queuedReward = true}
   post({
     thinking: false, pendingActions: [],
@@ -489,6 +493,11 @@ async function reply(purpose: 'chat' | 'focus' | 'ambient') {
 export function sendChat(text: string) {
   const value = text.trim().slice(0, 700)
   if (view.screen !== 'room' || view.story || view.memoryMode || !value || view.thinking) return
+  const { playerName, facts } = extractMemoryFromUtterance(value)
+  if (playerName || facts.length) {
+    game = { ...game, diary: mergeDiary(game.diary, { playerName, addFacts: facts }) }
+    store(false, true)
+  }
   post({ chat: [...view.chat, { role: 'user', text: value }].slice(-40) as Line[], suggestion: null })
   void reply('chat')
 }

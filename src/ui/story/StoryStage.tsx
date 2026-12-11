@@ -1,7 +1,7 @@
 import { UiSprite } from '../UiSprite'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { BookOpen, ChevronRight, Eye, FastForward, History, Pause, Play, Save, FolderOpen, Sparkle, Volume2, Waves, X } from 'lucide-react'
-import type { PortraitMode, StoryId } from '../../core/types'
+import type { AccessoryId, PortraitMode, StoryId } from '../../core/types'
 import { cgUrl, storyChapters } from '../../data/storyChapters'
 import { soundManager } from '../../engine/audio/soundManager'
 import { voicePlayer } from '../../engine/audio/voicePlayer'
@@ -22,6 +22,7 @@ export interface StoryStageProps {
   onProgress?(cursor: StoryCursor, choosing: boolean): void
   id: StoryId
   portraitMode: PortraitMode
+  equippedAccessories?: AccessoryId[]
   freshCg: boolean
   onReveal(): void
   onBeginExit?(): void
@@ -34,7 +35,7 @@ export function StoryStage(props: StoryStageProps) {
   return <ChapterStage key={props.id+':'+(props.revision ?? 0)} {...props}/>
 }
 
-function ChapterStage({ id, portraitMode, freshCg, onReveal, onBeginExit, onFinish, progress, memoryOpen, canSave, onMemory, onProgress }: StoryStageProps) {
+function ChapterStage({ id, portraitMode, equippedAccessories, freshCg, onReveal, onBeginExit, onFinish, progress, memoryOpen, canSave, onMemory, onProgress }: StoryStageProps) {
   const chapter = storyChapters[id]
   const [index, setIndex] = useState(progress?.index ?? 0), [typed, setTyped] = useState(progress?.typed ?? 0)
   const [answer, setAnswer] = useState<0 | 1 | null>(progress?.answer ?? null)
@@ -174,7 +175,7 @@ function ChapterStage({ id, portraitMode, freshCg, onReveal, onBeginExit, onFini
     </div>
     {cg && <><div className="story-cg-ambient" style={{ backgroundImage: 'url("' + cgUrl(chapter.cg) + '")' }}/><img className="story-cg" src={cgUrl(chapter.cg)} alt={chapter.title}/></>}
     <div className={'story-actor' + (cg ? ' story-actor-out' : '')} aria-hidden={cg}>
-      <LivePortrait emotion={line.emotion} speaking={speaking && !cg} mode={portraitMode}
+      <LivePortrait emotion={line.emotion} speaking={speaking && !cg} mode={portraitMode} equippedAccessories={equippedAccessories}
         text={line.text} typed={typed} cue={lineCue} lineProgress={lineProgress}
         audioPlaying={voiceAvailable ? playing && !cg : undefined}
         audioLevel={playing && voice.analysed ? voiceLevel : undefined}

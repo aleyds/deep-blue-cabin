@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type * as store from '../bridge/gameStore'
 import type { Line } from '../core/ai/aiClient'
+import type { AccessoryId } from '../core/types'
 import { voicePlayer } from '../engine/audio/voicePlayer'
-import { createLive2DPortrait, preloadLive2DPortrait } from './story/live2d/createLive2DPortrait'
+import { createLive2DPortrait, preloadLive2DPortrait, type Live2DPortrait } from './story/live2d/createLive2DPortrait'
 import { resolveRoomAvatarExpression } from './story/live2d/emotionDirector'
 import { portraitUrl } from './story/portraitFrames'
-import type { PortraitMesh } from './story/portraitMesh'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 const subscribeMotion = (callback: () => void) => {
@@ -19,16 +19,18 @@ export function LiveAvatar({
   className,
   variant = 'hud',
   activeLine,
+  equippedAccessories,
   voiceOwnerPrefix = 'chat-voice:',
 }: {
   v: store.Snapshot
   className?: string
-  variant?: 'hud' | 'chat'
+  variant?: 'hud' | 'chat' | 'stage'
   activeLine?: Line | null
+  equippedAccessories?: AccessoryId[]
   voiceOwnerPrefix?: string
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const engineRef = useRef<PortraitMesh | undefined>(undefined)
+  const engineRef = useRef<Live2DPortrait | undefined>(undefined)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const [nowMs, setNowMs] = useState(() => Date.now())
@@ -86,7 +88,9 @@ export function LiveAvatar({
           if (live) setReady(true)
         },
         {
-          view: { zoom: 1.82, panX: 0.02, panY: -0.34 },
+          view: variant === 'stage'
+            ? { zoom: 1.24, panX: 0.0, panY: -0.10 }
+            : { zoom: 1.82, panX: 0.02, panY: -0.34 },
           interactive: true,
         },
       )
@@ -101,12 +105,16 @@ export function LiveAvatar({
       engineRef.current = undefined
       setReady(false)
     }
-  }, [channel])
+  }, [channel, variant])
+
+  useEffect(() => {
+    engineRef.current?.setEquippedAccessories(equippedAccessories)
+  }, [channel, variant, equippedAccessories])
 
   const paused = Boolean(v.story || v.work || v.screen !== 'room')
   useEffect(() => {
     engineRef.current?.setPaused?.(paused)
-  }, [paused])
+  }, [channel, variant, paused])
 
   useEffect(() => {
     const level = voicePlaying && voice.analysed ? voice.level : undefined
@@ -121,6 +129,8 @@ export function LiveAvatar({
       lineProgress: state.progress,
     })
   }, [
+    channel,
+    variant,
     state.emotion,
     state.speaking,
     state.text,
@@ -152,6 +162,7 @@ export function LiveAvatar({
       )}
       {channel === 'mesh' && (
         <canvas
+          key={variant}
           ref={canvasRef}
           className="live-avatar-canvas"
           data-avatar-ready={ready}

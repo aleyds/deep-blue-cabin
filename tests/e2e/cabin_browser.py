@@ -15,6 +15,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwrig
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'docs' / 'qa'
 OUT.mkdir(parents=True, exist_ok=True)
+AUTO = 'deep-blue-cabin.memory.autosave'
 
 
 class BrowserCheck:
@@ -82,7 +83,7 @@ class BrowserCheck:
         self.simulate_pointer(self.point(name))
 
     def saved(self):
-        return self.page.evaluate('''() => {const p='deep-blue-cabin.memory.', id=localStorage.getItem(p+'active');const key=p+'slot.'+id;return JSON.parse(localStorage.getItem(key+'.'+localStorage.getItem(key))).state}''')
+        return self.page.evaluate('key => JSON.parse(localStorage.getItem(key)).state', AUTO)
 
     def placement(self, item):
         return self.page.evaluate('item => window.__cabinScene.projectPlacement(item)', item)
@@ -149,8 +150,10 @@ class BrowserCheck:
         upload = self.page.locator('input[type=file]')
         upload.set_input_files({'name': 'qa-fixture.json', 'mimeType': 'application/json',
                                 'buffer': json.dumps(data, ensure_ascii=False).encode()})
+        overwrites_slot = self.page.locator('.memory-row.memory-filled[data-slot="1"]').count() == 1
         self.click('导入槽位 1')
-        self.click('确认覆盖槽位 1')
+        if overwrites_slot:
+            self.click('确认覆盖槽位 1')
         self.page.get_by_text('小屋存档已导入', exact=True).wait_for()
         if self.page.get_by_role('dialog').count():
             self.close_drawer()
@@ -396,7 +399,8 @@ def fixtures(c):
 
 def expressions(c):
     base = c.saved()
-    base['stats']['mood'] = 95
+    # Leave room for all four snacks while exercising their distinct held models.
+    base['stats'].update(mood=95, hunger=36)
     base['character']['roamIn'] = 55
     c.imported(base)
     c.click('头顶棱晶')
@@ -448,7 +452,8 @@ def touch(c):
     c.drag(c.point('tea'),c.placement({**original,'x':8,'z':4}))
     assert next(p for p in c.saved()['room'] if p['id']=='tea')==original
     c.click('确认放置')
-    c.page.wait_for_function('''() => {const p='deep-blue-cabin.memory.',id=localStorage.getItem(p+'active'),key=p+'slot.'+id; return JSON.parse(localStorage.getItem(key+'.'+localStorage.getItem(key))).state.room.find(p=>p.id==='tea')?.z===4}''', timeout=4500)
+    c.page.wait_for_function("key => JSON.parse(localStorage.getItem(key)).state.room.find(p=>p.id==='tea')?.z===4",
+                             arg=AUTO, timeout=4500)
     c.click('退出建造')
     c.click('投喂/背包'); c.click('投喂深海小鱼干')
     c.mode('Eating')

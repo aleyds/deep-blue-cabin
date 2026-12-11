@@ -14,11 +14,13 @@ import {
 import { applyEmotionPreset, createNeutralParams, emotionPreset, updateLive2DParams } from '../src/ui/story/live2d/expressions'
 import { DafeiyuPhysicsRig } from '../src/ui/story/live2d/physics'
 import type { RigDefinition } from '../src/ui/story/live2d/types'
-import { buildTextVisemeTimeline, charToViseme, evaluateSpeechMouth } from '../src/ui/story/live2d/viseme'
+import { buildTextVisemeTimeline, charToViseme, evaluateSpeechMouth, VOWEL_TARGETS } from '../src/ui/story/live2d/viseme'
 import { computePartOpacity, evalBrowCurveY, smoothstep } from '../src/ui/story/live2d/webglRenderer'
 import { emotions } from '../src/ui/story/portraitFrames'
 
 describe('Live2D Dafeiyu portrait rig & engine', () => {
+  const smileParts = ['mouth_cavity', 'mouth_tongue', 'mouth_teeth', 'mouth_lip_open']
+
   it('ships a valid 56-part rig.json with existing WebP textures, bust metadata, and normalized pivots', () => {
     const rigUrl = new URL('../public/assets/live2d/dafeiyu/rig.json', import.meta.url)
     const rig = JSON.parse(readFileSync(rigUrl, 'utf8')) as RigDefinition
@@ -39,7 +41,7 @@ describe('Live2D Dafeiyu portrait rig & engine', () => {
         expect(g.upperClosed[i]).toBeLessThan(g.lowerOpen[i])
       }
     }
-    expect(rig.parts.length).toBeGreaterThanOrEqual(55)
+    expect(rig.parts).toHaveLength(56)
 
     const ids = new Set<string>()
     for (const part of rig.parts) {
@@ -269,7 +271,7 @@ describe('Live2D Dafeiyu portrait rig & engine', () => {
     expect(Math.abs(p.breath - beforeBreath)).toBeLessThan(0.05)
   })
 
-  it('removes mouth speaking floor, enforces mutually exclusive mouth/pout opacity, and fast direct audio response', () => {
+  it('removes the speaking floor and responds quickly to pre-smoothed audio', () => {
     const p = createNeutralParams()
     p.mouthOpenY = 0.8
     for (let i = 0; i < 60; i++) {
@@ -304,18 +306,51 @@ describe('Live2D Dafeiyu portrait rig & engine', () => {
       mouthTau: 0.015,
     })
     expect(fast.mouthOpenY).toBeGreaterThan(0.6)
+  })
 
-    // Mutually exclusive closed vs open mouth & pout vs smile mouth
+  it('routes AIUEO vowels to their own visible mouth parts', () => {
     const probe = createNeutralParams()
-    for (let open = 0; open <= 1.001; open += 0.01) {
-      probe.mouthOpenY = open
-      for (const form of [-0.92, -0.52, -0.45, -0.44, 0.0, 0.85]) {
-        probe.mouthForm = form
-        const closedA = computePartOpacity('mouth_closed', probe)
-        const cavityA = computePartOpacity('mouth_cavity', probe)
-        const poutA = computePartOpacity('mouth_pout', probe)
-        expect(closedA > 0 && (cavityA > 0 || poutA > 0)).toBe(false)
-        expect(poutA > 0 && cavityA > 0).toBe(false)
+    applyEmotionPreset(probe, 'shy')
+    const parts = ['mouth_shy', 'mouth_talk', 'mouth_pout', ...smileParts]
+    for (const [vowel, expected] of [
+      ['A', smileParts], ['I', ['mouth_talk']], ['U', ['mouth_pout']],
+      ['E', ['mouth_talk']], ['O', ['mouth_pout']],
+    ] as const) {
+      const { open, form, funnel, pucker } = VOWEL_TARGETS[vowel]
+      Object.assign(probe, { mouthOpenY: open, mouthForm: form, mouthFunnel: funnel, mouthPucker: pucker })
+      expect(parts.filter(id => computePartOpacity(id, probe) > 0), vowel).toEqual(expected)
+    }
+  })
+
+  it('requires both a raised mouth form and a large opening for the smile layers', () => {
+    const probe = createNeutralParams()
+    applyEmotionPreset(probe, 'happy')
+    expect(probe.mouthOpenY).toBe(0.72)
+    const parts = ['mouth_talk', 'mouth_pout', ...smileParts]
+    for (const [open, form, expected] of [
+      [probe.mouthOpenY, probe.mouthForm, smileParts],
+      [0.25, 0.92, ['mouth_talk']],
+      [0.449, 0.50, ['mouth_talk']],
+      [0.45, 0.499, ['mouth_talk']],
+      [0.45, 0.50, smileParts],
+    ] as const) {
+      Object.assign(probe, { mouthOpenY: open, mouthForm: form })
+      expect(parts.filter(id => computePartOpacity(id, probe) > 0)).toEqual(expected)
+    }
+  })
+
+  it('draws only one mouth style across the overlapping low-volume opacity ramps', () => {
+    const probe = createNeutralParams()
+    const styles = [['mouth_closed', 'mouth_shy', 'mouth_sleepy'], ['mouth_talk'], ['mouth_pout'], smileParts]
+    for (const emotion of ['normal', 'shy', 'sleepy'] as const) {
+      applyEmotionPreset(probe, emotion)
+      for (let step = 0; step <= 200; step++) {
+        probe.mouthOpenY = step / 200
+        for (const form of [-0.92, -0.45, 0.0, 0.85]) {
+          probe.mouthForm = form
+          const visible = styles.filter(ids => ids.some(id => computePartOpacity(id, probe) > 0))
+          expect(visible).toHaveLength(1)
+        }
       }
     }
   })

@@ -1,5 +1,5 @@
 import { useEffect,useRef,useState,useSyncExternalStore } from 'react'
-import {Armchair,Check,Clock3,Cookie,FlaskConical,Gem,Heart,Lamp,LoaderCircle,MessageSquare,Music2,ScanFace,Send,ShoppingBag,Sun,Volume2,Waves} from 'lucide-react'
+import {Armchair,Check,Clock3,Cookie,FlaskConical,Gem,Heart,Lamp,LoaderCircle,MessageSquare,Mic,MicOff,Music2,PanelTopClose,PanelTopOpen,ScanFace,Send,ShoppingBag,Sun,Volume2} from 'lucide-react'
 import type {ToolTrace} from '../core/ai/cabinTools'
 import * as store from '../bridge/gameStore'
 import {testConnection,type AiSettings,type Line} from '../core/ai/aiClient'
@@ -9,6 +9,7 @@ import {MemorySlots} from './title/MemorySlots'
 import {voicePlayer} from '../engine/audio/voicePlayer'
 import {barkVoiceUrl} from '../engine/audio/voiceCatalog'
 import {fishTts} from '../engine/audio/fishTts'
+import {createSpeechInputSession,isSpeechInputSupported,type SpeechInputSession} from '../engine/audio/speechInput'
 import {LiveAvatar} from './LiveAvatar'
 import {resolveRoomAvatarExpression} from './story/live2d/emotionDirector'
 import './title/fish-voice.css'
@@ -24,10 +25,24 @@ function ChatActions({actions}: {actions?: ToolTrace[]}) {
 
 let chatVoiceSequence=0
 const chatVoiceState=()=>{const state=voicePlayer.getSnapshot();return (state.owner??'')+':'+state.status+':'+state.requestId}
+const draftLimit = 700
+const speechErrors: Record<string, string> = {
+  'not-allowed': '请在浏览器中允许麦克风权限后重试。',
+  'service-not-allowed': '浏览器未允许使用语音识别服务。',
+  'audio-capture': '找不到可用的麦克风。',
+  'no-speech': '没有听清，再试一次吧。',
+  network: '语音识别服务暂时连接不上。',
+}
 
 export function ChatPanel({ v }: { v: store.Snapshot }) {
-  const [draft, setDraft] = useState(''),
-    tail = useRef<HTMLDivElement>(null)
+  const [draft, setDraft] = useState('')
+  const [stageOpen, setStageOpen] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [speechNotice, setSpeechNotice] = useState('')
+  const speechInput = useRef<SpeechInputSession | null>(null)
+  const conversation = useRef<HTMLDivElement>(null)
+  const canDictate = isSpeechInputSupported()
+  const equippedAccessories = v.game.wardrobe?.equipped
   const [owner]=useState(()=>'chat-voice:'+ ++chatVoiceSequence)
   const [reading,setReading]=useState<Line|null>(null),[activeReply,setActiveReply]=useState<Line|null>(null),[voiceNotice,setVoiceNotice]=useState('')
   const previous=useRef({chat:v.chat,revision:v.roomRevision}),mounted=useRef(false),request=useRef(0)
@@ -50,7 +65,11 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
   })
   useEffect(()=>{
     mounted.current=true
-    return ()=>{mounted.current=false;request.current++;fishTts.cancel(owner);voicePlayer.stop(owner)}
+    return ()=>{
+      mounted.current=false;request.current++;fishTts.cancel(owner);voicePlayer.stop(owner)
+      speechInput.current?.dispose()
+      speechInput.current = null
+    }
   },[owner])
   useEffect(()=>{
     const before=previous.current,last=v.chat.at(-1),oldTail=before.chat.at(-1)
@@ -65,6 +84,7 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
   useEffect(()=>{
     if(v.screen!=='room' || v.panel!=='chat' || v.story || v.work){
       request.current++;fishTts.cancel(owner);voicePlayer.stop(owner);setReading(null)
+      cancelSpeechInput()
     }
   },[v.roomRevision,v.screen,v.panel,Boolean(v.story),Boolean(v.work),owner])
   async function readReply(line:Line) {
@@ -79,17 +99,52 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
     } finally {if(mounted.current && id===request.current)setReading(null)}
   }
   useEffect(() => {
-    tail.current?.scrollIntoView({ block: 'nearest' })
-  }, [v.chat, v.thinking, v.pendingActions])
+    const log = conversation.current
+    if (log) log.scrollTop = log.scrollHeight
+  }, [stageOpen, v.chat, v.thinking, v.pendingActions])
+  function cancelSpeechInput() {
+    if (!speechInput.current) return
+    speechInput.current.dispose()
+    speechInput.current = null
+    setListening(false)
+  }
+  function toggleSpeechInput() {
+    if (speechInput.current) {
+      speechInput.current.stop()
+      return
+    }
+    if (!canDictate) return
+    setSpeechNotice('')
+    const prefix = draft && !/\s$/.test(draft) ? draft + ' ' : draft
+    const session = createSpeechInputSession({
+      onTranscript: text => setDraft(text ? (prefix + text).slice(0, draftLimit) : draft),
+      onError: error => setSpeechNotice(speechErrors[error] ?? '语音输入暂时不可用。'),
+      onEnd: () => {
+        speechInput.current = null
+        setListening(false)
+      },
+    })
+    if (!session) {
+      setSpeechNotice('语音输入暂时不可用。')
+      return
+    }
+    speechInput.current = session
+    setListening(true)
+    session.start()
+  }
   function send() {
     if (!draft.trim() || v.thinking) return
+    cancelSpeechInput()
+    setSpeechNotice('')
     store.sendChat(draft)
     setDraft('')
   }
+  const StageIcon = stageOpen ? PanelTopClose : PanelTopOpen
+  const MicrophoneIcon = canDictate && !listening ? Mic : MicOff
   return (
     <div className="chat-panel">
       <div className="chat-identity">
-        <LiveAvatar v={v} className="chat-avatar" variant="chat" activeLine={latestReply} />
+        <LiveAvatar v={v} className="chat-avatar" variant="chat" activeLine={latestReply} equippedAccessories={equippedAccessories} />
         <div>
           <div className="chat-name-row">
             <h3>大肥鱼</h3>
@@ -99,9 +154,15 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
           </div>
           <small className="online-chip">{v.thinking ? '正在想…' : v.online === false || !v.ai.key ? '本地陪伴' : '鲸语连线'}</small>
         </div>
-        <Waves size={23} />
+        <button type="button" className="chat-stage-toggle" aria-expanded={stageOpen}
+          aria-controls={stageOpen ? 'chat-companion-stage' : undefined} onClick={() => setStageOpen(!stageOpen)}>
+          <StageIcon size={15} aria-hidden="true" />{stageOpen ? '收起立绘' : '大屏陪伴'}
+        </button>
       </div>
-      <div className="conversation" role="log" aria-live="polite">
+      {stageOpen && <div className="chat-stage" id="chat-companion-stage">
+        <LiveAvatar v={v} variant="stage" activeLine={latestReply} equippedAccessories={equippedAccessories} />
+      </div>}
+      <div ref={conversation} className="conversation" role="log" aria-live="polite">
         {!v.chat.length && <p className="assistant-line">我在呀。今天想聊些什么？</p>}
         {v.chat.map((m, i) => m.role==='user' ? <p key={i} className="user-line">{m.text}</p> :
           <div key={i} className="assistant-turn">
@@ -120,7 +181,6 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
             思考中
           </span>
         )}
-        <div ref={tail} />
       </div>
       {v.suggestion && (
         <button className="soft-btn" onClick={store.followSuggestion}>
@@ -128,6 +188,7 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
         </button>
       )}
       {voiceNotice&&<p className="chat-voice-note" role="status">{voiceNotice}</p>}
+      {speechNotice&&<p className="chat-voice-note" role="status">{speechNotice}</p>}
       <form
         className="composer"
         onSubmit={(e) => {
@@ -138,10 +199,13 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
         <textarea
           aria-label="聊天内容"
           placeholder="和大肥鱼说说话…"
-          maxLength={700}
+          maxLength={draftLimit}
           rows={2}
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => {
+            cancelSpeechInput()
+            setDraft(e.target.value)
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault()
@@ -149,6 +213,10 @@ export function ChatPanel({ v }: { v: store.Snapshot }) {
             }
           }}
         />
+        <button type="button" className="chat-mic" aria-label="语音输入" aria-pressed={listening} disabled={!canDictate}
+          title={!canDictate ? '当前浏览器不支持语音输入' : listening ? '停止听写' : '开始听写'} onClick={toggleSpeechInput}>
+          <MicrophoneIcon size={18} aria-hidden="true" />
+        </button>
         <button className="send" aria-label="发送消息" disabled={!draft.trim() || v.thinking}>
           <Send size={18} />
         </button>

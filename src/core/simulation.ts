@@ -1,12 +1,15 @@
+import { accessoryCatalog } from '../data/accessoryCatalog'
 import { defaultRoom } from '../data/defaultRoom'
 import { foodCatalog } from '../data/foodCatalog'
 import { furnitureCatalog } from '../data/furnitureCatalog'
 import { jobCatalog, type JobDef } from '../data/jobCatalog'
+import { storyChapters } from '../data/storyChapters'
 import { bondLevel, storyCgs, storyEligible } from './bondSystem'
 import { approach, progressCharacter, reconcileRoom, routeToInteraction, setRoaming, travel } from './characterFsm'
 import { gridCell, replacePlacement, safeStandingCell, validatePlacement } from './gridSystem'
-import { MINUTES_PER_DAY, phaseOf, sleepHours, timeOfDay, minuteOfDay } from './timeSystem'
-import type { Command, GameState, JobId, Mode, Outcome, Preferences } from './types'
+import { mergeDiary } from './memoryDiary'
+import { MINUTES_PER_DAY, clockText, phaseOf, sleepHours, timeOfDay, minuteOfDay } from './timeSystem'
+import type { Command, DiaryEntry, GameState, JobId, Mode, Outcome, Preferences } from './types'
 
 export const defaultPreferences: Preferences = {
   atmosphere: 'auto', speed: 1, sound: true, plumbob: true, autoTalk: false, lamp: 'auto', portraitMode: 'mesh',
@@ -84,6 +87,14 @@ function remember(state: GameState, note: string): Outcome {
   return { ok: true, state, message: note }
 }
 
+function diaryTimestamp(minutes: number): Pick<DiaryEntry, 'day' | 'time'> {
+  return { day: Math.floor(minutes / MINUTES_PER_DAY) + 1, time: clockText(minutes) }
+}
+
+function recordDiaryEvent(state: GameState, text: string, emotion: DiaryEntry['emotion']) {
+  state.diary = mergeDiary(state.diary, { addEntry: { ...diaryTimestamp(state.minutes), text, emotion, source: 'event' } })
+}
+
 export function command(game: GameState, cmd: Command, now = Date.now()): Outcome {
   if (game.focus && now >= game.focus.endsAt) {
     const completed = advance(game, 0, now)
@@ -121,6 +132,7 @@ export function command(game: GameState, cmd: Command, now = Date.now()): Outcom
         state.foods = {...state.foods, [snack]:state.foods[snack]+1}
       }
       state.bonding.activeJob = null; setRoaming(state)
+      if (active.greatSuccess) recordDiaryEvent(state, `「${job.name}」大成功，想把这一颗海盐星星带回家和你分享。`, 'happy')
       return {...remember(state,job.line),jobReward:job.id}
     }
     case 'sleepUntilMorning': {
@@ -148,6 +160,7 @@ export function command(game: GameState, cmd: Command, now = Date.now()): Outcom
         stats.mood = clamp(stats.mood + (cmd.branch === 0 ? 2 : 3))
       }
       if (cmd.id === 'ch02_desk_cocoa') state.foods = { ...state.foods, cocoa: state.foods.cocoa + 1 }
+      recordDiaryEvent(state, `和你读完了《${storyChapters[cmd.id].title}》，我悄悄把这一页夹进了小屋日记。`, 'happy')
       return done()
     }
     case 'prefs':
@@ -167,6 +180,26 @@ export function command(game: GameState, cmd: Command, now = Date.now()): Outcom
       state.coins -= def.price
       state.inventory = { ...state.inventory, [cmd.kind]: (state.inventory[cmd.kind] ?? 0) + 1 }
       return done(def.name + '已放进背包。')
+    }
+    case 'buyAccessory': {
+      const accessory = accessoryCatalog[cmd.id]
+      const wardrobe = state.wardrobe ?? { owned: [], equipped: [] }
+      if (wardrobe.owned.includes(cmd.id)) return reject('背包里已经有这件配饰啦。')
+      if (state.coins < accessory.price) return reject('金币还不够，去书桌工作一会儿吧。')
+      state.coins -= accessory.price
+      state.wardrobe = { ...wardrobe, owned: [...wardrobe.owned, cmd.id] }
+      return done(accessory.name + '已放进背包。')
+    }
+    case 'toggleAccessory': {
+      const wardrobe = state.wardrobe
+      if (!wardrobe?.owned.includes(cmd.id)) return reject('背包里还没有这件配饰。')
+      const accessory = accessoryCatalog[cmd.id]
+      const wearing = wardrobe.equipped.includes(cmd.id)
+      const equipped = wearing
+        ? wardrobe.equipped.filter(id => id !== cmd.id)
+        : [...wardrobe.equipped.filter(id => accessoryCatalog[id].slot !== accessory.slot), cmd.id]
+      state.wardrobe = { ...wardrobe, equipped }
+      return done(wearing ? '卸下了' + accessory.name + '。' : '戴上了' + accessory.name + '。')
     }
     case 'place': {
       const { item } = cmd
@@ -233,6 +266,15 @@ export function command(game: GameState, cmd: Command, now = Date.now()): Outcom
       stats.social = clamp(stats.social + 5 + delta * 0.5)
       return remember(state, '和大肥鱼聊了一会儿天。')
     }
+    case 'updateDiary':
+      state.diary = mergeDiary(state.diary, {
+        playerName: cmd.playerName,
+        addFacts: cmd.addFact === undefined ? undefined : [cmd.addFact],
+        removeFact: cmd.removeFact,
+        addEntry: cmd.addEntry === undefined ? undefined : { ...diaryTimestamp(state.minutes), text: cmd.addEntry, source: 'manual' },
+        removeEntryId: cmd.removeEntryId,
+      })
+      return done()
     case 'focus':
       if (state.focus) return reject('这一轮专注还在进行。')
       if (!approach(state, 'focus')) return reject('需要一套能走到的书桌、电脑和椅子。')
@@ -352,13 +394,15 @@ export function advance(game: GameState, elapsedSeconds: number, now = Date.now(
   }
   if (jobReward) return { ...remember(state, jobCatalog[jobReward].line), jobReward }
   if (finished && state.focus) {
-    const reward = state.focus.minutes * 5
+    const { minutes } = state.focus
+    const reward = minutes * 5
     state.coins += reward
     state.focus = null
     state.stats.mood = clamp(state.stats.mood + 8)
     state.stats.social = clamp(state.stats.social + 6)
     state.bonding.xp += 15
     setRoaming(state, 7)
+    recordDiaryEvent(state, `一起安安静静专注了 ${minutes} 分钟，留给你的那杯热可可还暖着呢。`, 'happy')
     return { ...remember(state, '专注完成，收下 ' + reward + ' 枚金币吧！'), focusReward: true }
   }
   if (game.character.mode === 'Sleeping' && state.character.mode === 'Roaming') return remember(state, '小憩醒来啦，尾巴充满电咯！')
